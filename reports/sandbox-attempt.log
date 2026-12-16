@@ -1,4 +1,4 @@
-$ bash scripts/verify-comparator.sh
+$ bash scripts/verify-comparator.sh comparator.json
 Resolving dependencies
 Building Challenge
 bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted

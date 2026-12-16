@@ -1,5 +1,7 @@
 # Independent AI review of the six Comparator statements
 
+> This report covers the first commit, `68a7028`. For the expanded results, see the [new statement review](review-challenge-v2.md), [dyadic review](review-dyadic-v2.md), [continuous review](review-continuous-v2.md) and [finite grid review](review-grids.md).
+
 Reviewed on 16 December 2026 by a separate Codex AI agent. The reviewer worked on the supporting matrix estimates. The reviewer did not write the six statements, their definitions or their solution proofs. The matrix module is outside the solution's import closure. This review records a mathematical and source-code comparison. It is not human certification.
 
 **Finding.** The six statements give four unconditional estimates and two conditional reductions. Neither general inequality in §1 is proved by this collection. The displayed hypotheses in each of the last two statements contain the central remaining uniform estimate.

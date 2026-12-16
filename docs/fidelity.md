@@ -1,5 +1,7 @@
 # Independent AI review of the target statements
 
+> This report covers the first commit, `68a7028`. For the expanded results, see the [new statement review](review-challenge-v2.md), [dyadic review](review-dyadic-v2.md), [continuous review](review-continuous-v2.md) and [finite grid review](review-grids.md).
+
 **Reviewer and scope.** A separate Codex AI agent compared the 16 December 2026 manuscript by Vjekoslav Kovač, lines 53–219, with the definitions in `Entangled/Targets.lean`, `Common.lean`, `Interval.lean` and `Boxes.lean`. The reviewer wrote the mathematical blueprint, without authorship of these Lean definitions. This is a source comparison by AI. It provides neither a human endorsement nor a proof of either estimate.
 
 ## Shared hypotheses

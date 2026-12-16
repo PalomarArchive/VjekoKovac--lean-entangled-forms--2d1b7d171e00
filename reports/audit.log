@@ -1,0 +1,17 @@
+$ python3 scripts/check-entrypoints.py
+Matched 12 source theorem headers. Challenge imports only Mathlib.
+Checked imports and scanned 145 library files plus the umbrella and Solution.
+This text check supplements the compiler, axiom queries and Comparator.
+$ lake env lean Axioms.lean > axioms.log
+Exit status 0
+$ python3 scripts/audit.py --log axioms.log
+Audited 1144 declarations, including all 12 Comparator statements.
+Dependency union: Classical.choice, Quot.sound, propext
+Exit status 0
+$ lake env lean docs/examples/DyadicCases.lean
+'CheckCases.matched_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckCases.star_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckCases.root_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckCases.root_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CheckCases.wrong_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit status 0

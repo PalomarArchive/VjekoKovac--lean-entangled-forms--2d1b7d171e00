@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   verify:
-    name: Build, audit axioms and compare the six statements
+    name: Build, audit axioms and compare the statements
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     env:
@@ -20,6 +20,8 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - name: Compare entry points and check library imports
+        run: python3 scripts/check-entrypoints.py
       - name: Install the pinned Lean toolchain
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
         with:
@@ -38,6 +40,8 @@ jobs:
           set -o pipefail
           lake env lean Axioms.lean 2>&1 | tee axioms.log
           python3 scripts/audit.py --log axioms.log
+      - name: Replay star, matching and grid examples
+        run: lake env lean docs/examples/DyadicCases.lean
       - name: Install Bubblewrap on the disposable runner
         run: |
           sudo apt-get update -qq

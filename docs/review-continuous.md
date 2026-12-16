@@ -1,5 +1,7 @@
 # Independent AI review of the continuous arguments
 
+> This report covers the first commit, `68a7028`. For the expanded results, see the [new statement review](review-challenge-v2.md), [dyadic review](review-dyadic-v2.md), [continuous review](review-continuous-v2.md) and [finite grid review](review-grids.md).
+
 A Codex AI agent read the continuous statements in `Challenge.lean`, the proofs linked from `Solution.lean`, and the modules listed below. The reviewer did not write the reviewed modules. The reviewer contributed separate dyadic lemmas and `Parameters.lean`. This report gives no independent assessment of those contributions and carries no human endorsement.
 
 ## Findings

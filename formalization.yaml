@@ -1,39 +1,46 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
 version: "v0.4"
 project:
-  name: "Entangled graph forms: two-edge estimates, truncations and reductions"
+  name: "Entangled graph forms on stars, matchings and two-edge graphs"
   authors: ["Vjekoslav Kovač"]
   responsible_maintainers: ["Vjekoslav Kovač"]
   license: "Apache-2.0"
   description: >-
-    Partial formalization of Theorems 1 and 2. For a finite simple undirected graph
-    G=(V,E) with ordered endpoints, no isolated vertices and at least two edges,
-    write H(x)=∏_{e=ij}F_e(x_i,x_j), with complex L^{p_e} inputs, 1<p_e<∞ and
-    ∑_e 1/p_e=1. In the q-adic tree on [0,1)^V, q≥2, π is given by arbitrary
-    box-dependent probability laws with uniform pairs of child digits on each
-    edge. The local expectation is the independent uniform box average.
-    The child-constant multipliers σ are bounded by one, have mean zero at
-    selected vertices P and equal one elsewhere. For exactly two edges, p=(2,2)
-    and P contained in neither edge, the sum over all boxes, including the root,
-    of π(Q)|E_Q H∏_i σ_{i,Q}| is at most ∏_e ‖F_e‖₂ on [0,1)². For every G
-    and p as above the first n generations cost at most n∏_e ‖F_e‖_{p_e}.
-    On the plane take real linear forms L_i with Δ_e=det(L_i,L_j)≠0 on edges
-    and N=|V|. The continuous cost integrates
-    |∫ H(x) T^{-N} φ_{z,T}((x−Lz)/T) dx| over z∈ℝ² and scales with dz dT/T.
-    For 0<a≤b the cost on (a,b] is bounded by
-    B₊ log(b/a) ∏_e(|Δ_e|^{-1/p_e} ‖F_e‖_{p_e}) times
-    ∫_{ℝ^V} (2/(1+‖v‖∞))^{N+1} dv when all Schwartz seminorms of orders
-    0≤k,r≤N+1 are ≤B. Without joint measurability this uses lower integrals.
+    Partial formalization of Theorems 1 and 2. Let G=(V,E) be finite, simple and
+    undirected, with ordered endpoints, no isolated vertices and at least two
+    edges. Write H(x)=∏_{e=ij}F_e(x_i,x_j), with complex L^{p_e} inputs,
+    1<p_e<∞ and ∑_e 1/p_e=1. The selected set P is contained in no edge.
+    For integer q≥2, use the q-adic boxes of [0,1)^V with root mass 1 and
+    arbitrary box-dependent transition laws with uniform digit pairs on each
+    edge. Write π(Q) for the path probability. Inside Q use the independent
+    uniform average E_Q. Each σ_{i,Q} is constant on children, bounded by one,
+    has mean zero for i∈P and equals one otherwise. For every star (all edges
+    share one vertex), matching (pairwise disjoint edges), or two-edge graph,
+    ∑_Q π(Q)|E_Q[H ∏_i σ_{i,Q}]| ≤ C(G,q,p)∏_e ‖F_e‖_{L^{p_e}([0,1)²)},
+    including the root and all generations. For two edges and p=(2,2), C=1
+    suffices. For arbitrary G the first n generations cost at most n times
+    the same product.
+    For real linear forms L_i on ℝ² with Δ_e=det(L_i,L_j)≠0 on edges and
+    N=|V|, let D(I) be the integral over T∈I and z∈ℝ² of
+    |∫_{ℝ^V} H(x) T^{-N} φ_{z,T}((x−Lz)/T) dx| with measure dz dT/T.
+    For every two-edge graph, if the kernels are jointly measurable,
+    uniformly Schwartz and have zero integral in each coordinate of P
+    with all others fixed, D((0,∞)) ≤ C(G,L,B)‖F₁‖₂‖F₂‖₂ on ℝ², where B≥0
+    bounds the Schwartz seminorms with both indices at most N+3.
     For two disjoint edges both centered at z and a fixed product φ=ψ⊗χ
-    of planar Schwartz functions with ∫ψ=∫χ=0, the cost on (0,∞) is at most
-    C(ψ,χ)‖F₁‖₂‖F₂‖₂ for every pair of complex L² inputs on ℝ².
-    Two conditional results recover the full respective estimates from uniform
-    bounds A m log(4M/m)^C for simple inputs dominated by indicators of positive
-    finite areas, with m and M the smallest and largest areas. These hypotheses
-    range over all truncations and all admissible data, including selection
-    P⊈e for every edge and, in the continuous case, measurable uniformly
-    Schwartz families cancelling in each selected coordinate, with A depending
-    on a finite seminorm bound. The two uniform restricted estimates remain unproved.
+    of planar Schwartz functions with ∫ψ=∫χ=0, D((0,∞)) ≤ C(ψ,χ)‖F₁‖₂‖F₂‖₂.
+    For all G,p and 0<a≤b, D((a,b]) ≤ B₊ log(b/a) times
+    ∫_{ℝ^V} (2/(1+‖v‖∞))^{N+1} dv times ∏_e(|Δ_e|^{-1/p_e} ‖F_e‖_{p_e})
+    when both seminorm indices up to N+1 are controlled by B. This last
+    estimate allows lower integrals without joint measurability.
+    Four conditional results recover the full respective estimates from
+    bounds A m log(4M/m)^C uniform in the truncation and admissible data,
+    with A≥0, C>0 and m,M the least and greatest positive finite support areas.
+    It suffices to test simple inputs dominated by indicators, or just unit-bounded
+    tables on q^k by q^k grids on [0,1)² for the first n≤k generations, and on
+    2^k by 2^k grids of [−j,j)², j a positive integer, extended by zero for
+    the continuous form. The continuous constant A may depend on a bound for
+    finitely many uniform seminorms. The general grid estimates remain open here.
 classification:
   arxiv: ["math.CA"]
   msc2020: ["42B20", "42B25"]
@@ -50,7 +57,7 @@ related_formalizations:
     id: "https://github.com/roos-j/lean-triangular/tree/9edcdf82f32466c0275ba6d67f5b37876c23ed0c"
     note: "Related work on a particular triangular operator at the symmetric point. No result from this project is assumed."
 status:
-  scope: "Four unconditional estimates and two conditional reductions. Neither general all-scale theorem is claimed."
+  scope: "Eight unconditional estimates and four conditional reductions. The arbitrary-graph all-scale results are incomplete."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -91,6 +98,42 @@ status:
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
       literature_dependencies: []
+    - declaration: Entangled.dyadic_two_exponents
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: Entangled.dyadic_all_matchings
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: Entangled.continuous_two_general
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: Entangled.dyadic_all_stars
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: Entangled.dyadic_from_grids
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: Entangled.continuous_from_grids
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
 automation:
   methods:
     - method: agent
@@ -103,24 +146,24 @@ automation:
       tool_setup: "Lean 4.35.0, mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, Lake Comparator, NanoDa and con-ron. See reports and docs/verification.md."
     - method: agent
       models: ["OpenAI GPT-6 (Codex)"]
-      framework: "Separate AI reviews of the statements, dyadic proof, continuous proof and exposition."
+      framework: "Separate AI reviews of the statements, all-scale special cases, grid reductions, general dyadic reduction and exposition."
       tool_setup: "Read the source and Lean code, compared signatures, compiled examples and inspected transitive axiom reports."
   notes: "The requested human formalization author is Vjekoslav Kovač. AI agents wrote the Lean code. No independent human review is claimed."
 review:
   status: "agent-reviewed"
   reviewers: ["Codex AI statement reviewer", "Codex AI dyadic reviewer", "Codex AI continuous reviewer"]
-  notes: "The review boundaries are recorded in docs. Six deliberate Comparator specification holes in Challenge.lean are excluded from the solution counts."
+  notes: "The review boundaries are recorded in docs. Twelve deliberate Comparator specification holes in Challenge.lean are excluded from the solution counts."
 fidelity:
   divergences: >-
-    The two full conclusions appear in conditional implications. General
-    unconditional estimates retain a depth or log-window loss. The two-edge
-    dyadic proof uses quadratic variance. The continuous two-edge proof uses
-    Plancherel, with fixed separable factors and planar mean zero. This condition
-    is weaker than a vanishing marginal. The full target uses Borel joint
+    General all-scale estimates are conditional. The unconditional results
+    on arbitrary graphs have a depth or log-window loss. Stars and matchings
+    use scalar potentials and the interpolation of Section 2. The two-edge
+    continuous argument uses an odd exponential wavelet, integration by parts
+    and Plancherel. The separate fixed-product estimate allows planar mean
+    zero without coordinate cancellation. The full target uses Borel joint
     evaluation at positive scales and almost-everywhere measurable inputs.
-    The restricted hypotheses are for measurable simple inputs on arbitrary
-    measurable supports. A grid approximation step would be needed for a
-    proof originally established only on rectangular grids.
+    The finite-grid reductions prove the approximation steps. They require
+    uniform bounds on every indicated mesh, which remain hypotheses.
 alignment:
   namespace: Entangled
   statements:
@@ -130,6 +173,12 @@ alignment:
     - {source: "Theorem 2, fixed products on a matching with a common center", lean: Entangled.continuous_two_edges, module: Solution, status: proved}
     - {source: "Section 2.1, restricted estimate implies Theorem 1", lean: Entangled.dyadic_from_restricted, module: Solution, status: proved}
     - {source: "Section 2.1, restricted estimate implies Theorem 2", lean: Entangled.continuous_from_restricted, module: Solution, status: proved}
+    - {source: "Theorem 1, all two-edge graphs throughout the open Hölder range", lean: Entangled.dyadic_two_exponents, module: Solution, status: proved}
+    - {source: "Theorem 1, arbitrary finite matchings", lean: Entangled.dyadic_all_matchings, module: Solution, status: proved}
+    - {source: "Theorem 2, all two-edge graphs at (2,2), general kernels", lean: Entangled.continuous_two_general, module: Solution, status: proved}
+    - {source: "Theorem 1, arbitrary finite stars", lean: Entangled.dyadic_all_stars, module: Solution, status: proved}
+    - {source: "Section 2.1, finite q-adic tables imply Theorem 1", lean: Entangled.dyadic_from_grids, module: Solution, status: proved}
+    - {source: "Section 2.1, finite tables on expanding squares imply Theorem 2", lean: Entangled.continuous_from_grids, module: Solution, status: proved}
   remaining_goals: ["Entangled.TheoremOne", "Entangled.TheoremTwo"]
 acknowledgements: >-
   The proofs reuse mathlib's Hölder inequalities, product integration, Fourier

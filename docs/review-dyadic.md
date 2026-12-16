@@ -1,5 +1,7 @@
 # Dyadic proof review
 
+> This report covers the first commit, `68a7028`. For the expanded results, see the [new statement review](review-challenge-v2.md), [dyadic review](review-dyadic-v2.md), [continuous review](review-continuous-v2.md) and [finite grid review](review-grids.md).
+
 This is an AI review by a separate Codex agent. I compared the dyadic
 claims with §§1.1, 2.1, 3.2 and 5 of Vjekoslav Kovač's manuscript dated
 16 December 2026. I wrote `Uniform.lean` and excluded that file from my

@@ -294,4 +294,104 @@ theorem continuous_from_restricted [Nonempty E] (G : Graph V E) (L : Forms V) (p
     TheoremTwo G L p := by
   sorry
 
+/-- Theorem 1 on every two-edge graph, for every admissible exponent pair. -/
+theorem dyadic_two_exponents (G : Graph V E) (hcard : Fintype.card E = 2)
+    (q : ℕ) (p : E → ℝ) : TheoremOne G q p := by
+  sorry
+
+/-- Theorem 1 on arbitrary finite matchings. -/
+theorem dyadic_all_matchings (G : Graph V E)
+    (hd : ∀ i j, i ≠ j →
+      Disjoint ({G.left i, G.right i} : Set V) {G.left j, G.right j})
+    (q : ℕ) (p : E → ℝ) : TheoremOne G q p := by
+  sorry
+
+/-- Theorem 2 at (2,2) on every two-edge graph, with general kernels. -/
+theorem continuous_two_general (G : Graph V E) (L : Forms V)
+    (hcard : Fintype.card E = 2) : TheoremTwo G L (fun _ => 2) := by
+  sorry
+
+/-- Theorem 1 on arbitrary finite stars, in either endpoint order. -/
+theorem dyadic_all_stars (G : Graph V E) (i : V)
+    (hi : ∀ e, i ∈ ({G.left e, G.right e} : Set V))
+    (q : ℕ) (p : E → ℝ) : TheoremOne G q p := by
+  sorry
+
+namespace Grid
+
+def tag (m : ℕ) (x : ℝ) : Fin (m+1) :=
+  ⟨min ⌊((m : ℝ) + 1) * x⌋₊ m, Nat.lt_succ_of_le (min_le_right _ _)⟩
+
+def mass (m : ℕ) (t : Path V q) (i : V) (b : Fin (m+1)) : ℝ :=
+  (cell (base t i) (width t)).real (tag m ⁻¹' {b})
+
+def form {V E : Type} {q : ℕ} [Fintype V] [DecidableEq V] [Fintype E] (G : Graph V E) (σ : Path V q → V → Fin q → ℂ) (m : ℕ)
+    (U : E → Fin (m+1) × Fin (m+1) → ℂ) (t : Path V q) : ℂ :=
+  (Fintype.card (Digit V q) : ℝ)⁻¹ • ∑ d : Digit V q,
+    (∑ a : V → Fin (m+1), (∏ i, mass m (d :: t) i (a i)) •
+      (∏ e, U e (a (G.left e), a (G.right e)))) * ∏ i, σ t i (d i)
+
+def Restricted [Nonempty E] (G : Graph V E) (q : ℕ) (A C : ℝ) : Prop :=
+  ∀ P : Set V, Selected G P →
+  ∀ w : Path V q → Digit V q → ℝ, Law G w →
+  ∀ σ : Path V q → V → Fin q → ℂ, Signs P σ →
+  ∀ N k : ℕ, N ≤ k →
+    let m := q^k - 1
+    ∀ S : E → Finset (Fin (m+1) × Fin (m+1)), (∀ i, (S i).Nonempty) →
+    ∀ U : E → Fin (m+1) × Fin (m+1) → ℂ,
+      (∀ i x, ‖U i x‖ ≤ 1) → (∀ i x, x ∉ S i → U i x = 0) →
+      (∑ n ∈ Finset.range N, level w n [] (fun t => ‖form G σ m U t‖)) ≤
+        A * restrictedCost C (fun i => (S i).card * (((m:ℝ)+1)⁻¹ ^ 2))
+
+end Grid
+
+/-- Finite tables suffice for (1.4). Both the mesh and the truncation
+are arbitrary, and the restricted estimate is the hypothesis. -/
+theorem dyadic_from_grids [Nonempty E] (G : Graph V E) (q : ℕ) (p : E → ℝ)
+    (A C : ℝ) (hA : 0 ≤ A) (hC : 0 < C) (h : Grid.Restricted G q A C) :
+    TheoremOne G q p := by
+  sorry
+
+namespace Grid
+
+def project (m : ℕ) (x : Plane) : Fin (m+1) × Fin (m+1) :=
+  (tag m x.1, tag m x.2)
+
+end Grid
+
+namespace ContinuousGrid
+
+def box (n : ℕ) : Set Plane := Ico (-(n:ℝ)) n ×ˢ Ico (-(n:ℝ)) n
+
+def project (n m : ℕ) (x : Plane) : Fin (m+1) × Fin (m+1) :=
+  Grid.project m ((x.1 + (n:ℝ)) / (((2:ℕ):ℝ)*n), (x.2 + (n:ℝ)) / (((2:ℕ):ℝ)*n))
+
+def values (n m : ℕ) (U : E → Fin (m+1) × Fin (m+1) → ℂ) (i : E) : Plane → ℂ :=
+  (box n).indicator (U i ∘ project n m)
+
+/-- Uniform restricted estimate for the original kernel and arbitrary finite
+scale interval. The support bound on each edge is the area of its cells. -/
+def Tests [Nonempty E] (G : Graph V E) (L : Forms V) (φ : Family V) (A C : ℝ) : Prop :=
+  ∀ a b : ℝ, 0 < a → a ≤ b →
+  ∀ n k : ℕ, 0 < n →
+    let m := 2^k - 1
+    ∀ S : E → Finset (Fin (m+1) × Fin (m+1)), (∀ i, (S i).Nonempty) →
+    ∀ U : E → Fin (m+1) × Fin (m+1) → ℂ,
+      (∀ i x, ‖U i x‖ ≤ 1) → (∀ i x, x ∉ S i → U i x = 0) →
+      continuousCost G L φ (values n m U) (Ioc a b) ≤
+        ENNReal.ofReal (A * restrictedCost C
+          (fun i => (S i).card * (((2:ℕ):ℝ) * (n:ℝ) / ((m:ℝ) + 1)) ^ 2))
+
+end ContinuousGrid
+
+/-- Finite tables on expanding squares suffice for (1.7), assuming a
+uniform restricted estimate for the original continuous kernels. -/
+theorem continuous_from_grids [Nonempty E] (G : Graph V E) (L : Forms V) (p : E → ℝ)
+    (h : Transverse G L → Holder p → ∃ (d : ℕ) (C : ℝ), 0 < C ∧
+      ∀ B : ℝ, 0 ≤ B → ∃ A : ℝ, 0 ≤ A ∧
+      ∀ P : Set V, Selected G P →
+      ∀ φ : Family V, Admissible P φ → Controlled φ d B → ContinuousGrid.Tests G L φ A C) :
+    TheoremTwo G L p := by
+  sorry
+
 end Entangled

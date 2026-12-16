@@ -5,10 +5,16 @@ public import Entangled.Continuous
 public import Entangled.DyadicReduction
 public import Entangled.ContinuousReduction
 public import Entangled.AllScales
+public import Entangled.TwoAll
+public import Entangled.Star
+public import Entangled.ScalarMany
+public import Entangled.ContinuousTwo
+public import Entangled.Grid
+public import Entangled.ContinuousGrid
 
 @[expose] public section
 
-/-! Proofs of the six statements in the independent Comparator specification. -/
+/-! Proofs of the statements in the independent Comparator specification. -/
 noncomputable section
 namespace Entangled
 open MeasureTheory Set SchwartzMap
@@ -70,5 +76,45 @@ theorem continuous_from_restricted [Nonempty E] (G : Graph V E) (L : Forms V) (p
         ContinuousReduction.Restricted G L φ A C) :
     TheoremTwo G L p :=
   ContinuousReduction.theoremTwo_of_restricted G L p h
+
+/-- Theorem 1 on every two-edge graph, for every admissible exponent pair. -/
+theorem dyadic_two_exponents (G : Graph V E) (hcard : Fintype.card E = 2)
+    (q : ℕ) (p : E → ℝ) : TheoremOne G q p :=
+  dyadic_two_all G hcard q p
+
+/-- Theorem 1 on arbitrary finite matchings. -/
+theorem dyadic_all_matchings (G : Graph V E)
+    (hd : ∀ i j, i ≠ j →
+      Disjoint ({G.left i, G.right i} : Set V) {G.left j, G.right j})
+    (q : ℕ) (p : E → ℝ) : TheoremOne G q p :=
+  dyadic_matching_all G hd q p
+
+/-- Theorem 2 at (2,2) on every two-edge graph, with general kernels. -/
+theorem continuous_two_general (G : Graph V E) (L : Forms V)
+    (hcard : Fintype.card E = 2) : TheoremTwo G L (fun _ => 2) :=
+  continuous_pair_general G L hcard
+
+/-- Theorem 1 on arbitrary finite stars, in either endpoint order. -/
+theorem dyadic_all_stars (G : Graph V E) (i : V)
+    (hi : ∀ e, i ∈ ({G.left e, G.right e} : Set V))
+    (q : ℕ) (p : E → ℝ) : TheoremOne G q p :=
+  star_theorem G i hi q p
+
+/-- Finite tables suffice for (1.4). Both the mesh and the truncation
+are arbitrary, and the restricted estimate is the hypothesis. -/
+theorem dyadic_from_grids [Nonempty E] (G : Graph V E) (q : ℕ) (p : E → ℝ)
+    (A C : ℝ) (hA : 0 ≤ A) (hC : 0 < C) (h : Grid.Restricted G q A C) :
+    TheoremOne G q p :=
+  Grid.reduction G q p A C hA hC h
+
+/-- Finite tables on expanding squares suffice for (1.7), assuming a
+uniform restricted estimate for the original continuous kernels. -/
+theorem continuous_from_grids [Nonempty E] (G : Graph V E) (L : Forms V) (p : E → ℝ)
+    (h : Transverse G L → Holder p → ∃ (d : ℕ) (C : ℝ), 0 < C ∧
+      ∀ B : ℝ, 0 ≤ B → ∃ A : ℝ, 0 ≤ A ∧
+      ∀ P : Set V, Selected G P →
+      ∀ φ : Family V, Admissible P φ → Controlled φ d B → ContinuousGrid.Tests G L φ A C) :
+    TheoremTwo G L p :=
+  ContinuousGrid.theoremTwo_of_grids G L p h
 
 end Entangled

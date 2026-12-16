@@ -42,7 +42,7 @@ def audit_source():
 def check_log(log, expected):
     text = log.read_text()
     results = {}
-    for decl, axioms in re.findall(r"'([^']+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^]]*)\])", text):
+    for decl, axioms in re.findall(r"'(\S+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^]]*)\])", text):
         used = {a.strip() for a in axioms.split(",") if a.strip()}
         if used - ALLOWED:
             sys.exit(f"Forbidden dependency in {decl}: {used - ALLOWED}")
