@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Entangled.dyadic_two_edges",
+    "Entangled.dyadic_depth",
+    "Entangled.continuous_window",
+    "Entangled.continuous_two_edges",
+    "Entangled.dyadic_from_restricted",
+    "Entangled.continuous_from_restricted"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,60 @@
+name: Lean build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build, audit axioms and compare the six statements
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      LEAN_NUM_THREADS: "3"
+    steps:
+      - name: Check out the exact revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+          build: false
+      - name: Retrieve mathlib dependencies
+        run: bash scripts/cache.sh
+      - name: Build the library and both independent entry points
+        run: |
+          set -o pipefail
+          lake build Entangled Challenge Solution 2>&1 | tee build.log
+      - name: Check axiom reports
+        run: |
+          set -o pipefail
+          lake env lean Axioms.lean 2>&1 | tee axioms.log
+          python3 scripts/audit.py --log axioms.log
+      - name: Install Bubblewrap on the disposable runner
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y bubblewrap
+          if [[ -e /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]]; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+      - name: Run sandboxed Comparator with Lean, NanoDa and con-ron
+        run: |
+          set -o pipefail
+          bash scripts/verify-comparator.sh comparator.json 2>&1 | tee comparator.log
+      - name: Save verification logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lean-verification-${{ github.sha }}
+          path: |
+            build.log
+            axioms.log
+            comparator.log

@@ -1,0 +1,17 @@
+name = "EntangledForms"
+version = "0.1.0"
+defaultTargets = ["Entangled", "Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "Entangled"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Challenge"

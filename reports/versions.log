@@ -1,0 +1,33 @@
+$ lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+$ lake --version
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+$ elan --version
+elan 4.5.0 (36ddaff58 2026-11-30)
+$ bwrap --version
+bubblewrap 0.12.0
+$ git --version
+git version 2.56.1
+$ python3 --version
+Python 3.12.16
+$ git -C .lake/packages/mathlib rev-parse HEAD
+56a005855ea17e0b0958f73ec801ae140b0a1679
+$ sha256sum "$(lean --print-prefix)"/bin/{lake,lean,leanchecker,leanexport,nanoda_bin,con-ron}
+8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1  /home/agent/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lake
+bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38  /home/agent/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean
+12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6  /home/agent/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanchecker
+f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074  /home/agent/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanexport
+cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5  /home/agent/.elan/toolchains/leanprover--lean4---v4.35.0/bin/nanoda_bin
+60f4ca9fb9436c323789fa49aae33af6dcd1b9b54b43a66b461779ce79fd8eec  /home/agent/.elan/toolchains/leanprover--lean4---v4.35.0/bin/con-ron
+$ sha256sum Challenge.lean Solution.lean comparator.json lean-toolchain lake-manifest.json
+b0d21f474aa7b85705e0bea62d9921794b0c2253dd259b1082d20f6e3334af8e  Challenge.lean
+ce46712ce14de584a1db31ecd1376d7509255421ed2239981d1dc44ae5bc16d5  Solution.lean
+e6e815d56d20f99f2ccd7a751d14b4a740404d42d57f89ceee9a166f7f2dcb59  comparator.json
+ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c  lean-toolchain
+422791665e557f2de28e9e0ec62ac8a5c9136765c89a09735a5e804a3d14014e  lake-manifest.json
+$ ../actionlint -version
+1.7.12
+installed by downloading from release page
+built with go1.26.1 compiler for linux/amd64
+$ ../actionlint .github/workflows/lean.yml
+Exit status 0

@@ -1,0 +1,52 @@
+$ export LEAN_NUM_THREADS=3
+$ lake build Entangled Challenge Solution
+✔ [3174/3230] Built Entangled.Common (2.8s)
+✔ [3175/3230] Built Entangled.Interval (2.8s)
+✔ [3206/3305] Built Entangled.Summation (4.3s)
+✔ [3271/3305] Built Entangled.Boxes (2.3s)
+✔ [3274/3305] Built Entangled.Kernel (2.6s)
+✔ [3275/3305] Built Entangled.Independence (2.2s)
+✔ [3277/3305] Built Entangled.Interpolation (3.1s)
+✔ [3278/3306] Built Entangled.Marginal (2.7s)
+✔ [3280/3307] Built Entangled.Targets (2.6s)
+✔ [3283/3307] Built Entangled.BoxLp (2.1s)
+✔ [3284/3307] Built Entangled.Extension (3.4s)
+✔ [3285/3307] Built Entangled.Phase (2.2s)
+✔ [3286/3307] Built Entangled.Energy (2.0s)
+✔ [3287/3307] Built Entangled.Continuous (2.5s)
+✔ [3288/3307] Built Entangled.Uniform (2.1s)
+✔ [3291/3307] Built Entangled.Centered (2.9s)
+✔ [3292/3307] Built Entangled.Dyadic (1.9s)
+✔ [3293/3309] Built Entangled.Variance (3.8s)
+✔ [3295/3310] Built Entangled.Parameters (2.8s)
+✔ [3296/3311] Built Entangled.ContinuousPair (3.7s)
+✔ [3298/3311] Built Entangled.Matching (2.7s)
+✔ [3299/3311] Built Entangled.Row (2.5s)
+✔ [3303/3311] Built Entangled.BoxMap (2.9s)
+✔ [3304/3315] Built Entangled.ContinuousReduction (4.0s)
+✔ [3305/3316] Built Entangled.RowSum (3.4s)
+✔ [3307/3342] Built Entangled.DyadicReduction (3.3s)
+✔ [3334/3342] Built Entangled.Square (10s)
+✔ [3336/3360] Built Entangled.Adjacent (4.1s)
+✔ [3345/3360] Built Entangled.Heat (4.1s)
+✔ [3347/3362] Built Entangled.Orientation (2.1s)
+✔ [3349/3362] Built Entangled.PairCancellation (2.3s)
+✔ [3350/3362] Built Entangled.SquareLp (4.0s)
+⚠ [3352/3362] Built Challenge (3.1s)
+warning: Challenge.lean:242:8: declaration uses `sorry`
+warning: Challenge.lean:251:8: declaration uses `sorry`
+warning: Challenge.lean:261:8: declaration uses `sorry`
+warning: Challenge.lean:271:8: declaration uses `sorry`
+warning: Challenge.lean:281:8: declaration uses `sorry`
+warning: Challenge.lean:288:8: declaration uses `sorry`
+✔ [3354/3362] Built Entangled.Transfer (4.0s)
+✔ [3355/3362] Built Entangled.TwoEdges (4.9s)
+✔ [3356/3362] Built Entangled.AllScales (4.8s)
+✔ [3357/3362] Built Solution (4.0s)
+✔ [3359/3362] Built Entangled.Matrix (11s)
+✔ [3360/3362] Built Entangled.Triangle (4.6s)
+✔ [3361/3362] Built Entangled (1.7s)
+Build completed successfully (3362 jobs).
+$ lake build
+Build completed successfully (3360 jobs).
+Exit status 0

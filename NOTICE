@@ -1,0 +1,20 @@
+Entangled graph forms
+Formalization author: Vjekoslav Kovač
+Source: Vjekoslav Kovač, Entangled singular integral forms associated with
+undirected graphs, manuscript dated 16 December 2026.
+The supplied paper credits ChatGPT-6.3 Astra with its mathematical proofs.
+OpenAI GPT-6 (Codex) wrote the Lean development and documentation and
+performed the identified AI reviews.
+
+The Lean code imports mathlib4, copyright the mathlib contributors,
+Apache License 2.0. The dependency is pinned by lake-manifest.json.
+The licence in LICENSE applies to this code repository.
+
+scripts/verify-comparator.sh adapts the Apache-2.0 script from
+PalomarRegistry/PalomarTemplate at 2891de4c48955af824969a263d31b25e7a9a1406
+via VjekoKovac/lean-binary-fourier at d7263e8cda4702b10f2eaea0099899b1b5a1a9d0.
+The local option for a trusted tree and the CI restriction were added here.
+The workflow adapts the latter project's Lean workflow with a scoped cache,
+different checks, Ubuntu 24.04 and explicit audit parsing.
+The layout follows roos-j/lean-dfr. No theorem from that repository or
+roos-j/lean-triangular is assumed by this development.

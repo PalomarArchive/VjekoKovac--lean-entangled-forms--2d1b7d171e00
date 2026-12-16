@@ -1,0 +1,9 @@
+.lake/
+*.olean
+*.ilean
+*.ir
+*.trace
+/build.log
+/axioms.log
+/comparator.log
+.DS_Store

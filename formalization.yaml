@@ -1,0 +1,137 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+project:
+  name: "Entangled graph forms: two-edge estimates, truncations and reductions"
+  authors: ["Vjekoslav Kovač"]
+  responsible_maintainers: ["Vjekoslav Kovač"]
+  license: "Apache-2.0"
+  description: >-
+    Partial formalization of Theorems 1 and 2. For a finite simple undirected graph
+    G=(V,E) with ordered endpoints, no isolated vertices and at least two edges,
+    write H(x)=∏_{e=ij}F_e(x_i,x_j), with complex L^{p_e} inputs, 1<p_e<∞ and
+    ∑_e 1/p_e=1. In the q-adic tree on [0,1)^V, q≥2, π is given by arbitrary
+    box-dependent probability laws with uniform pairs of child digits on each
+    edge. The local expectation is the independent uniform box average.
+    The child-constant multipliers σ are bounded by one, have mean zero at
+    selected vertices P and equal one elsewhere. For exactly two edges, p=(2,2)
+    and P contained in neither edge, the sum over all boxes, including the root,
+    of π(Q)|E_Q H∏_i σ_{i,Q}| is at most ∏_e ‖F_e‖₂ on [0,1)². For every G
+    and p as above the first n generations cost at most n∏_e ‖F_e‖_{p_e}.
+    On the plane take real linear forms L_i with Δ_e=det(L_i,L_j)≠0 on edges
+    and N=|V|. The continuous cost integrates
+    |∫ H(x) T^{-N} φ_{z,T}((x−Lz)/T) dx| over z∈ℝ² and scales with dz dT/T.
+    For 0<a≤b the cost on (a,b] is bounded by
+    B₊ log(b/a) ∏_e(|Δ_e|^{-1/p_e} ‖F_e‖_{p_e}) times
+    ∫_{ℝ^V} (2/(1+‖v‖∞))^{N+1} dv when all Schwartz seminorms of orders
+    0≤k,r≤N+1 are ≤B. Without joint measurability this uses lower integrals.
+    For two disjoint edges both centered at z and a fixed product φ=ψ⊗χ
+    of planar Schwartz functions with ∫ψ=∫χ=0, the cost on (0,∞) is at most
+    C(ψ,χ)‖F₁‖₂‖F₂‖₂ for every pair of complex L² inputs on ℝ².
+    Two conditional results recover the full respective estimates from uniform
+    bounds A m log(4M/m)^C for simple inputs dominated by indicators of positive
+    finite areas, with m and M the smallest and largest areas. These hypotheses
+    range over all truncations and all admissible data, including selection
+    P⊈e for every edge and, in the continuous case, measurable uniformly
+    Schwartz families cancelling in each selected coordinate, with A depending
+    on a finite seminorm bound. The two uniform restricted estimates remain unproved.
+classification:
+  arxiv: ["math.CA"]
+  msc2020: ["42B20", "42B25"]
+sources:
+  - title: "Entangled singular integral forms associated with undirected graphs"
+    authors: ["Vjekoslav Kovač"]
+    type: "manuscript"
+    id: "sha256:a650391101b3a861d60a1b2f37695ec54c01dae95a7aae7e18970a1869b1438f"
+    location: "16 December 2026 manuscript, Section 1, Theorems 1 and 2, equations (1.4) and (1.7)"
+    relationship: formalizes
+    note: "The complete statements are defined in Entangled/Targets.lean. Partial results and implications are identified below."
+related_formalizations:
+  - relationship: independent
+    id: "https://github.com/roos-j/lean-triangular/tree/9edcdf82f32466c0275ba6d67f5b37876c23ed0c"
+    note: "Related work on a particular triangular operator at the symmetric point. No result from this project is assumed."
+status:
+  scope: "Four unconditional estimates and two conditional reductions. Neither general all-scale theorem is claimed."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Entangled.dyadic_two_edges
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: Entangled.dyadic_depth
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: Entangled.continuous_window
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: Entangled.continuous_two_edges
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: Entangled.dyadic_from_restricted
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: Entangled.continuous_from_restricted
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI ChatGPT-6.3 Astra"]
+      framework: "Source proof development reported by the author in the manuscript’s AI disclosure."
+      tool_setup: "Produced the mathematical proofs in the supplied paper before the Lean work. This attribution is taken from the paper."
+    - method: agent
+      models: ["OpenAI GPT-6 (Codex)"]
+      framework: "Codex Work Mode, parallel Lean development, statement transcription, documentation and verification."
+      tool_setup: "Lean 4.35.0, mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, Lake Comparator, NanoDa and con-ron. See reports and docs/verification.md."
+    - method: agent
+      models: ["OpenAI GPT-6 (Codex)"]
+      framework: "Separate AI reviews of the statements, dyadic proof, continuous proof and exposition."
+      tool_setup: "Read the source and Lean code, compared signatures, compiled examples and inspected transitive axiom reports."
+  notes: "The requested human formalization author is Vjekoslav Kovač. AI agents wrote the Lean code. No independent human review is claimed."
+review:
+  status: "agent-reviewed"
+  reviewers: ["Codex AI statement reviewer", "Codex AI dyadic reviewer", "Codex AI continuous reviewer"]
+  notes: "The review boundaries are recorded in docs. Six deliberate Comparator specification holes in Challenge.lean are excluded from the solution counts."
+fidelity:
+  divergences: >-
+    The two full conclusions appear in conditional implications. General
+    unconditional estimates retain a depth or log-window loss. The two-edge
+    dyadic proof uses quadratic variance. The continuous two-edge proof uses
+    Plancherel, with fixed separable factors and planar mean zero. This condition
+    is weaker than a vanishing marginal. The full target uses Borel joint
+    evaluation at positive scales and almost-everywhere measurable inputs.
+    The restricted hypotheses are for measurable simple inputs on arbitrary
+    measurable supports. A grid approximation step would be needed for a
+    proof originally established only on rectangular grids.
+alignment:
+  namespace: Entangled
+  statements:
+    - {source: "Theorem 1, two edges, p=(2,2)", lean: Entangled.dyadic_two_edges, module: Solution, status: proved}
+    - {source: "Section 2.1, dyadic finite sum", lean: Entangled.dyadic_depth, module: Solution, status: proved}
+    - {source: "Section 2.1, continuous finite window", lean: Entangled.continuous_window, module: Solution, status: proved}
+    - {source: "Theorem 2, fixed products on a matching with a common center", lean: Entangled.continuous_two_edges, module: Solution, status: proved}
+    - {source: "Section 2.1, restricted estimate implies Theorem 1", lean: Entangled.dyadic_from_restricted, module: Solution, status: proved}
+    - {source: "Section 2.1, restricted estimate implies Theorem 2", lean: Entangled.continuous_from_restricted, module: Solution, status: proved}
+  remaining_goals: ["Entangled.TheoremOne", "Entangled.TheoremTwo"]
+acknowledgements: >-
+  The proofs reuse mathlib's Hölder inequalities, product integration, Fourier
+  and Schwartz theory, spectral theorem, Lp density and calculus. The Comparator
+  script is adapted from PalomarTemplate via lean-binary-fourier. See NOTICE.
