@@ -4,7 +4,7 @@
 
 Vjekoslav Kovač, 16 December 2026 manuscript, equation (1.7).
 
-The general-kernel argument of §6.3 and the reduction to **real Gaussian tables** have been formalized. The uniform shifted Gaussian estimate for arbitrary graphs remains open in this project. The entry point in [Solution.lean](Solution.lean) is the implication
+The general-kernel argument of §6.3, the reduction to **real Gaussian tables** and the continuous weight estimates of §4.3 on that grid have been formalized. The uniform shifted Gaussian estimate for arbitrary graphs remains open in this project. The entry point in [Solution.lean](Solution.lean) is the implication
 
 ```lean
 theorem continuous_from_gaussian (G : Graph V E) (L : Forms V) (p : E → ℝ)
@@ -12,7 +12,7 @@ theorem continuous_from_gaussian (G : Graph V E) (L : Forms V) (p : E → ℝ)
     TheoremTwo G L p
 ```
 
-[Challenge.lean](Challenge.lean) states this implication independently using Mathlib alone. [Targets.lean](Entangled/Targets.lean) defines the full goal. [GeneralKernels.lean](Entangled/GeneralKernels.lean) proves the implication. The branch focuses on Theorem 2. Earlier work on the dyadic theorem and special cases is available in the parent revision.
+[Challenge.lean](Challenge.lean) states this implication independently using Mathlib alone. [Targets.lean](Entangled/Targets.lean) defines the full goal. [GeneralKernels.lean](Entangled/GeneralKernels.lean) proves the implication. The branch focuses on Theorem 2. Earlier work on the dyadic theorem and special cases is available in the project history.
 
 ## The full goal
 
@@ -29,11 +29,21 @@ $$
 
 The finite seminorm order is chosen before the seminorm bound. The constant may depend on that bound, the graph, the forms and the exponents. The formal statement uses joint Borel measurability of kernel evaluation.
 
+## Moving weights in §4.3
+
+The [§4.3 guide](blueprints/section43.md) matches the endpoint and derivative bounds to Lean declarations. It gives the constants for the scalar, resolvent and trace-log functionals. The estimates cover the actual Gaussian grid, both orientations of the distinguished edge and the exterior cell.
+
+| Functional | Fixed-scale bounds | Weight derivatives and integrated error |
+| --- | --- | --- |
+| Scalar | [MoveScalarWindow](Entangled/MoveScalarWindow.lean) | [MoveScalarCone](Entangled/MoveScalarCone.lean) |
+| Resolvent | [MovePathWindow](Entangled/MovePathWindow.lean) | [MoveResolventCone](Entangled/MoveResolventCone.lean) and [MovePathIntegral](Entangled/MovePathIntegral.lean) |
+| Trace logarithm | [MoveEdgeIntegral](Entangled/MoveEdgeIntegral.lean) | [MoveTraceWindow](Entangled/MoveTraceWindow.lean) and [MoveStarWindow](Entangled/MoveStarWindow.lean) |
+
 ## Where to resume
 
 [RealWindows.lean](Entangled/RealWindows.lean) specifies the remaining estimate. The inputs are real tables on equal square meshes, bounded by one and extended by zero. The variable kernel is replaced by a single product of even and odd Gaussians with independent Gaussian shifts. The centre, shifts and scale still range over continuous domains. The bound must be uniform in the window, box size, mesh and support sets.
 
-[Proof guide](blueprints/proof.md) gives the formulas, exact normalizations and remaining proof steps. The most useful starting points are [ShiftBudget.lean](Entangled/ShiftBudget.lean), [ShiftChain.lean](Entangled/ShiftChain.lean), [WindowGraph.lean](Entangled/WindowGraph.lean) and [WindowTriangle.lean](Entangled/WindowTriangle.lean).
+[Proof guide](blueprints/proof.md) gives the formulas, exact normalizations and remaining proof steps. The next step in §6.2 is to combine the varying-weight estimates with the fixed-weight identities in [ShiftChain.lean](Entangled/ShiftChain.lean). This requires justifying differentiation and integration by parts for the signed integrals, including the resolvent mass Hessian.
 
 ## Verification
 
@@ -48,7 +58,7 @@ python3 scripts/audit.py --log axioms.log
 bash scripts/verify-comparator.sh comparator.json
 ```
 
-The last command needs Linux with working Bubblewrap isolation. The [verification record](docs/verification.md) distinguishes the local trusted-tree replay from the sandboxed workflow. The [AI review](docs/review.md) covers the statement, proof structure and limitations. The [metadata](formalization.yaml) describes a conditional reduction. No claim of an unconditional Palomar formalization is made.
+The last command needs Linux with working Bubblewrap isolation. On a trusted checkout, the optional command `bash scripts/replay-section43.sh` exports the §4.3 proofs and replays them with the three bundled kernels. The [verification record](docs/verification.md) distinguishes the local trusted-tree replay from the sandboxed workflow. The [AI review](docs/review.md) covers the statement, proof structure and limitations. The [metadata](formalization.yaml) describes a conditional reduction. No claim of an unconditional Palomar formalization is made.
 
 ## Attribution
 

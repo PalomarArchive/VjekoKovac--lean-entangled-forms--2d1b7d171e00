@@ -18,3 +18,9 @@ The workflow adapts the latter project's Lean workflow with a scoped cache,
 different checks, Ubuntu 24.04 and explicit audit parsing.
 The layout follows roos-j/lean-dfr. No theorem from that repository or
 roos-j/lean-triangular is assumed by this development.
+
+The continuous §4.3 estimates reuse the author's matrix and mixed
+Hessian proofs, including the potential estimate in MixedTree at
+94c93c1b70c447f17277b9004d08dab8fbed470a. The additional replay script
+follows the primitive and quotient root list of Lean 4.35.0's
+Lake/CLI/Check.lean. See blueprints/section43.md.

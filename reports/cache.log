@@ -1,4 +1,4 @@
-$ export LEAN_NUM_THREADS=4
+$ export LEAN_NUM_THREADS=3
 $ bash scripts/cache.sh
 Current branch: HEAD
 Using cache from origin: (some leanprover-community/mathlib4)

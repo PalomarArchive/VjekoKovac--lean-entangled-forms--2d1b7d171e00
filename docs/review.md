@@ -24,6 +24,17 @@ A separate AI reviewer inspected `ShiftForward`, `ShiftSymbol`, `FrequencyLimit`
 
 An AI review of `WindowMeasure`, `WindowGraph` and `ShiftReweight` checked the placement of the normalizer, shift density and scale factor, the real mask convention and the identity with the original distinguished kernel. The reviewer also compared the finite-grid and full-input statements. That reviewer's work on `RealShift` was a self-review.
 
-The integrated pair and triangle estimates remain open. In particular, `WindowData.VertexTests` asks for the reweighted integral itself in the triangle branch. The separate exterior summation lemma requires bounds on the measurable unprojected Hessians. The pointwise chain rules hold for fixed weights under their displayed differentiability hypotheses. The quantitative maximal and derivative bounds are inputs to the remaining moving-weight argument. They do not prove the integrated heat estimate.
+The integrated pair and triangle estimates remain open. In particular, `WindowData.VertexTests` asks for the reweighted integral itself in the triangle branch. The separate exterior summation lemma requires bounds on the measurable unprojected Hessians. The pointwise chain rules hold for fixed weights under their displayed differentiability hypotheses. The quantitative weight estimates now cover the three continuous functionals. Interchanging derivatives and integration in §6.2 remains open.
 
 The proof guide separates these open steps from the unconditional kernel expansion and the checked implication. The project should be described as a reduction until the extra Gaussian premise has been removed.
+
+## Independent AI review of the §4.3 additions
+
+The review used lines 1154–1316 of the manuscript and the absorption step near lines 1625–1639, restricted to the continuous Gaussian grid. The [detailed guide](../blueprints/section43.md) gives the domains, constants and changes of coordinates.
+
+- The agent who developed the trace-log motion estimates separately reviewed the scalar, trace differentiation, edge and path estimates. The scalar counts are two row occurrences and one column occurrence. The scale null set is independent of the shift. A dimension-dependent majorant in the trace differentiation proof is used only to justify an identity.
+- An early resolvent calculation established estimates in fixed coordinates. Review identified the need for local equality with the actual changing energy. The later review of `MoveResolventChange`, `MovePathEntries` and `MoveResolventCone` confirmed the identities in nested neighbourhoods of the two zero parameters, the two orientations and the graph condition on the auxiliary arms.
+- The trace differentiation agent reviewed the six `MoveLog` modules and the localized Hessian and speed estimates. The endpoint agent independently checked the weights, product axes, Gaussian slices and exceptional factor. A marked edge receives exactly one factor of $1/K$. The selected insertion is a distinct choice, with value zero in a block missing the vertex.
+- A separate read of the grid, absorption and integrated error modules and the §4.3 guide checked constants, the position of the supremum, and all four concrete row and column identifications. It confirmed the distinction between the raw mixed-motion estimate and the nonnegative residual after half the diagonal Hessian is absorbed. The stated neighbourhoods in the guide were clarified after this review.
+
+These are AI source reviews by contributors working on different modules. No reviewer is counted as independent for their own code. They do not certify the as-yet unproved integrated heat inequality.

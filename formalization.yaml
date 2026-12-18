@@ -28,6 +28,20 @@ project:
     F_e∈L^{p_e}(ℝ²) and all jointly Borel measurable uniformly Schwartz
     families with coordinatewise cancellation on P and seminorms of orders 0≤k,n≤d bounded by B. The formalization
     proves the general-kernel expansion and the passage to arbitrary inputs.
+    Supporting results for §4.3 use real tables, a least-area edge ab,
+    τ=s_min/(2s_max), K=4/τ², the §6.1 cone weights m,w_a,w_b, and Gaussian
+    cell masses of variances α_i t² with 1≤α_i≤2. For the scalar energy,
+    the distinguished-edge resolvent with 0<λ·(4⁸)²≤1/4, and the trace
+    logarithm of a one- or two-block star with 0<δ≤1/2, write ℓ=1 in the
+    first two cases and ℓ=log(2/δ) in the third. Uniformly for t>0 and
+    shifts y, ∫_{ℝ²} mE dz ≤ Cℓ s_min log²(4s_max/s_min). At regular points
+    let dots vary only the weights, at scaled time and centre speeds ≤t in
+    absolute value, and set e=(|ṁ|+∑_{j=a,b}∫|ẇ_j|dν̄_j)/m using the
+    enlarged cell masses. For first and second variations A_i,Q_ii in the
+    signed cell direction given by the Gaussian average of (x_i−p_i)/(α_i t),
+    |∂(mE)|≤Cℓme and |∂(mA_i)|≤Cm(ℓe+√(ℓeQ_ii)), with the square-root
+    term unnecessary for the scalar and resolvent estimates. These bounds
+    are uniform in the mesh and cutoff apart from the displayed factors.
 classification:
   arxiv: ["math.CA"]
   msc2020: ["42B20", "42B25"]
@@ -64,11 +78,11 @@ automation:
     - method: agent
       models: ["OpenAI GPT-6 (Codex)"]
       framework: "Codex Work Mode, parallel Lean formalization, documentation and verification."
-      tool_setup: "Lean 4.35.0, mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Local Comparator with Lean, NanoDa and con-ron in trusted-tree mode."
+      tool_setup: "Lean 4.35.0, mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Local Comparator with Lean, NanoDa and con-ron in trusted-tree mode. The same three kernels replayed a separate export of all 325 public §4.3 theorems."
     - method: agent
       models: ["OpenAI GPT-6 (Codex)"]
       framework: "AI statement and proof reviews."
-      tool_setup: "Separate agents checked the specification, Gaussian grid reduction and Fourier estimates. See docs/review.md for the division of work."
+      tool_setup: "Separate agents checked the specification, Gaussian grid reduction, Fourier estimates and §4.3 weight calculations. See docs/review.md for the division of work."
   notes: "The formalization author is Vjekoslav Kovač. AI agents wrote the Lean code. No independent human review is claimed."
 review:
   status: "agent-reviewed"
@@ -80,6 +94,9 @@ fidelity:
     Borel evaluation, coordinatewise cancellation and almost-everywhere
     measurable inputs. The Fourier division argument works in frequency
     variables. Only β>1 is used. Interpolation follows the kernel expansion.
+    In §4.3 a finite inverse identity sums the alternating resolvent paths.
+    The trace-log differentiation proof uses an integrated resolvent identity.
+    These library lemmas lie outside the conditional entry point’s proof closure.
 alignment:
   namespace: Entangled
   statements:

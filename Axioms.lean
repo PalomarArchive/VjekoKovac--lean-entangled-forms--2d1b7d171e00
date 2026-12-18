@@ -828,6 +828,451 @@ import Entangled
 #print axioms Entangled.Spectral.word_one
 #print axioms Entangled.Spectral.word_pure
 
+-- Entangled/MoveAxis.lean
+#print axioms Entangled.Motion.Axis.nonneg
+#print axioms Entangled.Motion.Axis.mass
+#print axioms Entangled.Motion.Axis.second
+#print axioms Entangled.Motion.Axis.travel
+#print axioms Entangled.Motion.Axis.joint
+#print axioms Entangled.Motion.Axis.insert_cost
+
+-- Entangled/MoveBlock.lean
+#print axioms Entangled.Motion.Block.control
+
+-- Entangled/MoveCone.lean
+#print axioms Entangled.Motion.along_deriv
+#print axioms Entangled.Motion.slope_bound
+#print axioms Entangled.Motion.slope_relative
+#print axioms Entangled.Motion.Velocity.bound
+#print axioms Entangled.Motion.cone_motion
+#print axioms Entangled.Motion.cone_speed
+
+-- Entangled/MoveEdge.lean
+#print axioms Entangled.ContinuousGrid.varianceMass_fibre
+#print axioms Entangled.ContinuousGrid.varianceMass_nonneg
+#print axioms Entangled.ContinuousGrid.varianceMass_sum
+#print axioms Entangled.ContinuousGrid.varianceMass_le_enlarged
+#print axioms Entangled.ContinuousGrid.varianceMass_two
+#print axioms Entangled.ContinuousGrid.ShiftWeights.massAt_two
+#print axioms Entangled.ContinuousGrid.ShiftWeights.massAt_nonneg
+#print axioms Entangled.ContinuousGrid.ShiftWeights.boundedAt_le
+#print axioms Entangled.ContinuousGrid.ShiftWeights.edgeHS_eq
+#print axioms Entangled.ContinuousGrid.cone_massAt_total
+
+-- Entangled/MoveEdgeBudget.lean
+#print axioms Entangled.ContinuousGrid.cone_excess_le
+#print axioms Entangled.ContinuousGrid.edgeHS_cone
+#print axioms Entangled.ContinuousGrid.edgeBudget_finite
+#print axioms Entangled.ContinuousGrid.edgeHS_budget
+#print axioms Entangled.ContinuousGrid.boundedHS_budget
+
+-- Entangled/MoveEdgeCurve.lean
+#print axioms Entangled.ContinuousGrid.IncidentBlock.other_ne_row
+#print axioms Entangled.ContinuousGrid.IncidentBlock.endpoints
+#print axioms Entangled.ContinuousGrid.IncidentBlock.other_injective
+#print axioms Entangled.ContinuousGrid.IncidentBlock.raw_bound
+#print axioms Entangled.ContinuousGrid.IncidentBlock.mark_eq_some
+#print axioms Entangled.ContinuousGrid.IncidentBlock.kernel_coneCurve
+
+-- Entangled/MoveEdgeIntegral.lean
+#print axioms Entangled.Spectral.measurable_potential_of_entries
+#print axioms Entangled.ContinuousGrid.WindowData.star_measurable
+#print axioms Entangled.ContinuousGrid.WindowData.star_integral
+#print axioms Entangled.ContinuousGrid.WindowData.join_integral
+
+-- Entangled/MoveEdgeLocal.lean
+#print axioms Entangled.ContinuousGrid.varianceHS_nonneg
+#print axioms Entangled.ContinuousGrid.varianceHS_le
+#print axioms Entangled.ContinuousGrid.ShiftWeights.test_change
+#print axioms Entangled.ContinuousGrid.ShiftWeights.edgeHS_local
+
+-- Entangled/MoveEdgeProjection.lean
+#print axioms Entangled.ContinuousGrid.variance_product_projection
+#print axioms Entangled.ContinuousGrid.varianceHS_bound
+
+-- Entangled/MoveEdgeStar.lean
+#print axioms Entangled.ContinuousGrid.starCoeff_pos
+#print axioms Entangled.ContinuousGrid.starLog_nonneg
+#print axioms Entangled.ContinuousGrid.IncidentBlock.kernel_bound
+#print axioms Entangled.ContinuousGrid.IncidentBlock.oriented_energy
+#print axioms Entangled.ContinuousGrid.IncidentBlock.energy_le
+#print axioms Entangled.ContinuousGrid.IncidentBlock.energy_edge
+#print axioms Entangled.ContinuousGrid.IncidentBlock.potential_edge
+#print axioms Entangled.ContinuousGrid.IncidentBlock.join_edge
+#print axioms Entangled.ContinuousGrid.WindowData.edge_components_measurable
+#print axioms Entangled.ContinuousGrid.WindowData.bounded_edge_measurable
+#print axioms Entangled.ContinuousGrid.WindowData.star_endpoint
+#print axioms Entangled.ContinuousGrid.WindowData.join_endpoint
+
+-- Entangled/MoveEdgeWindow.lean
+#print axioms Entangled.ContinuousGrid.allEdgeBudget_finite
+#print axioms Entangled.ContinuousGrid.WindowData.area_cutoff_half
+#print axioms Entangled.ContinuousGrid.WindowData.area_cutoff
+#print axioms Entangled.ContinuousGrid.WindowData.cutoff_half
+#print axioms Entangled.ContinuousGrid.WindowData.H_ge_one
+#print axioms Entangled.ContinuousGrid.WindowData.log_cost
+#print axioms Entangled.ContinuousGrid.WindowData.edge_cost_le
+#print axioms Entangled.ContinuousGrid.WindowData.bounded_edge
+
+-- Entangled/MoveFactor.lean
+#print axioms Entangled.Motion.Weights.radius_sq
+#print axioms Entangled.Motion.Weights.scaled_le
+#print axioms Entangled.Motion.Weights.scaledFactor_identity
+
+-- Entangled/MoveLog.lean
+#print axioms Entangled.Spectral.potential_bounds
+#print axioms Entangled.Spectral.logSize_budget
+#print axioms Entangled.Spectral.potential_size
+#print axioms Entangled.Spectral.logMatrix_column
+#print axioms Entangled.Spectral.LogControl.row
+#print axioms Entangled.Spectral.LogControl.col
+#print axioms Entangled.Spectral.LogControl.size
+#print axioms Entangled.Spectral.LogControl.row_abs
+#print axioms Entangled.Spectral.LogControl.col_abs
+#print axioms Entangled.Spectral.LogControl.pairing
+#print axioms Entangled.Spectral.LogControl.plain_pairing
+#print axioms Entangled.Spectral.LogControl.mixed_pairing
+#print axioms Entangled.Spectral.LogControl.first_pairing
+#print axioms Entangled.Spectral.LogControl.variation_energy
+
+-- Entangled/MoveLogBounds.lean
+#print axioms Entangled.Spectral.logPair_hs
+#print axioms Entangled.Spectral.logPair_symmetric
+#print axioms Entangled.Spectral.logPair_gramMove
+#print axioms Entangled.Spectral.gramHessian_gramMove
+#print axioms Entangled.Spectral.logPair_corr
+#print axioms Entangled.Spectral.logPair_corrMove
+#print axioms Entangled.Spectral.LogControl.plain_coeff
+#print axioms Entangled.Spectral.LogControl.polar_coeff
+#print axioms Entangled.Spectral.LogControl.mixed_coeff
+
+-- Entangled/MoveLogCalc.lean
+#print axioms Entangled.Spectral.gramMove_deriv
+#print axioms Entangled.Spectral.corrMove_deriv
+#print axioms Entangled.Spectral.log_motion_deriv
+#print axioms Entangled.Spectral.log_motion_mixed_deriv
+#print axioms Entangled.Spectral.LogControl.plain_motion
+#print axioms Entangled.Spectral.LogControl.mixed_motion
+
+-- Entangled/MoveLogSize.lean
+#print axioms Entangled.Spectral.massBlock_energy
+#print axioms Entangled.Spectral.matrixOf_energy
+#print axioms Entangled.Spectral.massBlock_size
+#print axioms Entangled.Spectral.massBlock_edge
+#print axioms Entangled.Spectral.potential_budget
+#print axioms Entangled.Spectral.massBlock_potential
+#print axioms Entangled.Spectral.massBlock_join_potential
+
+-- Entangled/MoveLogVariation.lean
+#print axioms Entangled.Spectral.polarization_self
+#print axioms Entangled.Spectral.weightedColumns_zero
+#print axioms Entangled.Spectral.gramMeasure_near
+#print axioms Entangled.Spectral.potential_measure_first
+#print axioms Entangled.Spectral.potential_measure_second
+#print axioms Entangled.Spectral.LogControl.mixed_motion_deriv
+
+-- Entangled/MovePathAxes.lean
+#print axioms Entangled.ContinuousGrid.pathSlice_allowed
+#print axioms Entangled.ContinuousGrid.pathAux_r
+#print axioms Entangled.ContinuousGrid.pathAux_none
+#print axioms Entangled.ContinuousGrid.pathAux_some
+
+-- Entangled/MovePathBound.lean
+#print axioms Entangled.Spectral.moveDual_decompose
+#print axioms Entangled.Spectral.move_path_bound
+
+-- Entangled/MovePathCone.lean
+#print axioms Entangled.ContinuousGrid.insertion_direction
+#print axioms Entangled.ContinuousGrid.insertion_zero
+#print axioms Entangled.ContinuousGrid.cone_path_schur
+#print axioms Entangled.ContinuousGrid.cone_path_insertions
+#print axioms Entangled.ContinuousGrid.cone_path_move
+
+-- Entangled/MovePathCurve.lean
+#print axioms Entangled.ContinuousGrid.coneCurve_mass
+#print axioms Entangled.ContinuousGrid.coneCurve_massAt
+#print axioms Entangled.ContinuousGrid.coneCurve_radius
+
+-- Entangled/MovePathEntries.lean
+#print axioms Entangled.ContinuousGrid.pathMatrix_eq_normEdge
+#print axioms Entangled.ContinuousGrid.massBlock_eq_normBlock
+#print axioms Entangled.ContinuousGrid.IncidentBlock.ordinary_vertices
+#print axioms Entangled.ContinuousGrid.IncidentBlock.op_eq_normBlock
+
+-- Entangled/MovePathIntegral.lean
+#print axioms Entangled.ContinuousGrid.WindowData.pathError_le
+#print axioms Entangled.ContinuousGrid.WindowData.resolvent_cone_errors
+#print axioms Entangled.ContinuousGrid.WindowData.resolvent_cone_errors_sup
+
+-- Entangled/MovePathMass.lean
+#print axioms Entangled.ContinuousGrid.cellMeasure_ne_zero
+#print axioms Entangled.ContinuousGrid.varianceMass_pos
+#print axioms Entangled.ContinuousGrid.direction_mass_le
+#print axioms Entangled.ContinuousGrid.ShiftWeights.massAt_pos
+#print axioms Entangled.ContinuousGrid.ShiftWeights.path_entry
+#print axioms Entangled.ContinuousGrid.cone_path_row
+#print axioms Entangled.ContinuousGrid.cone_path_col
+
+-- Entangled/MovePathMotion.lean
+#print axioms Entangled.ContinuousGrid.coneCurve_aux
+#print axioms Entangled.ContinuousGrid.cone_resolvent_motion
+
+-- Entangled/MovePathSize.lean
+#print axioms Entangled.Spectral.rare_size_scaled
+#print axioms Entangled.Spectral.rowSq_from_mass
+#print axioms Entangled.ContinuousGrid.path_mass_cancel
+#print axioms Entangled.ContinuousGrid.path_size_local
+#print axioms Entangled.ContinuousGrid.path_projection
+#print axioms Entangled.ContinuousGrid.path_size_bound
+
+-- Entangled/MovePathWindow.lean
+#print axioms Entangled.Spectral.massBlock_path_entry
+#print axioms Entangled.Spectral.massBlock_path_row
+#print axioms Entangled.ContinuousGrid.WindowData.resolvent_endpoint
+
+-- Entangled/MoveResolvent.lean
+#print axioms Entangled.Spectral.MoveDual.density_deriv
+#print axioms Entangled.Spectral.MoveDual.density_pos
+#print axioms Entangled.Spectral.MoveDual.measure_unit_near
+#print axioms Entangled.Motion.Weights.movingRare_eq
+#print axioms Entangled.Motion.Weights.movingRare_deriv
+#print axioms Entangled.Motion.Weights.movingRare_mixed_deriv
+#print axioms Entangled.Motion.Weights.movingRare_bound
+#print axioms Entangled.Motion.Weights.movingRare_mixed_bound
+
+-- Entangled/MoveResolventBound.lean
+#print axioms Entangled.Spectral.MoveDual.velocity_bound
+#print axioms Entangled.Spectral.MoveDual.mixed_bound
+
+-- Entangled/MoveResolventCalc.lean
+#print axioms Entangled.Spectral.MoveDual.entry
+#print axioms Entangled.Spectral.MoveDual.of_entry
+#print axioms Entangled.Spectral.MoveDual.dot
+#print axioms Entangled.Spectral.MoveDual.product
+#print axioms Entangled.Spectral.MoveDual.left
+#print axioms Entangled.Spectral.MoveDual.right
+#print axioms Entangled.Spectral.MoveDual.diag
+#print axioms Entangled.Spectral.MoveDual.inverse
+
+-- Entangled/MoveResolventChange.lean
+#print axioms Entangled.Motion.Weights.scaledEdge_eq
+#print axioms Entangled.Motion.Weights.scaledBlock_eq
+#print axioms Entangled.Motion.Weights.movingRare_entries
+
+-- Entangled/MoveResolventCone.lean
+#print axioms Entangled.Motion.Weights.movingRare_insert
+#print axioms Entangled.ContinuousGrid.cone_resolvent_entries
+
+-- Entangled/MoveResolventDual.lean
+#print axioms Entangled.Spectral.MoveDual.solve_deriv
+#print axioms Entangled.Spectral.MoveDual.solve_fixed
+#print axioms Entangled.Spectral.MoveDual.quad_deriv
+#print axioms Entangled.Spectral.MoveDual.dot_fixed
+#print axioms Entangled.Spectral.MoveDual.motion_deriv
+#print axioms Entangled.Spectral.MoveDual.mixed_deriv
+
+-- Entangled/MoveResolventModel.lean
+#print axioms Entangled.Spectral.MoveDual.measure_zero
+#print axioms Entangled.Spectral.MoveDual.normal_symm
+#print axioms Entangled.Spectral.MoveDual.insertion_symm
+#print axioms Entangled.Spectral.MoveDual.unit_normal
+#print axioms Entangled.Spectral.MoveDual.inv_normal
+#print axioms Entangled.Spectral.MoveDual.opt
+#print axioms Entangled.Spectral.MoveDual.value_base
+#print axioms Entangled.Spectral.MoveDual.adjoint
+#print axioms Entangled.Spectral.MoveDual.d_normal
+#print axioms Entangled.Spectral.MoveDual.d_insertion
+#print axioms Entangled.Spectral.MoveDual.first_spec
+
+-- Entangled/MoveResolventScale.lean
+#print axioms Entangled.Spectral.MoveDual.res_left_unit
+#print axioms Entangled.Spectral.MoveDual.optimizer_action_unit
+#print axioms Entangled.Spectral.MoveDual.scale
+
+-- Entangled/MoveResolventVariation.lean
+#print axioms Entangled.Spectral.MoveDual.value_deriv
+#print axioms Entangled.Spectral.MoveDual.first_deriv
+
+-- Entangled/MoveResolventWeights.lean
+#print axioms Entangled.Motion.Weights.inverseRatio_zero
+#print axioms Entangled.Motion.Weights.directRatio_zero
+#print axioms Entangled.Motion.Weights.inverseRatio_deriv
+#print axioms Entangled.Motion.Weights.directRatio_deriv
+#print axioms Entangled.Motion.Weights.logDot_le
+#print axioms Entangled.Motion.Weights.unit_near
+#print axioms Entangled.Motion.Weights.resolvent_deriv
+#print axioms Entangled.Motion.Weights.resolvent_mixed_deriv
+#print axioms Entangled.Motion.Weights.resolvent_bound
+#print axioms Entangled.Motion.Weights.resolvent_mixed_bound
+
+-- Entangled/MoveScalar.lean
+#print axioms Entangled.ContinuousGrid.Reference.scalar_size
+#print axioms Entangled.ContinuousGrid.Reference.scalar_nonneg
+#print axioms Entangled.ContinuousGrid.Reference.scalar_eq_triple
+#print axioms Entangled.ContinuousGrid.Reference.scalarTriple_le
+#print axioms Entangled.ContinuousGrid.Reference.scalarTriple_deriv
+#print axioms Entangled.ContinuousGrid.Reference.scalar_first_variation
+#print axioms Entangled.ContinuousGrid.Reference.scalarTriple_motion
+#print axioms Entangled.ContinuousGrid.Reference.scalar_motion
+#print axioms Entangled.ContinuousGrid.Reference.scalar_mixed_motion
+
+-- Entangled/MoveScalarBudget.lean
+#print axioms Entangled.ContinuousGrid.scalarEdge_budget
+#print axioms Entangled.ContinuousGrid.scalarEdge_original
+
+-- Entangled/MoveScalarCone.lean
+#print axioms Entangled.ContinuousGrid.WindowData.massAlong_zero
+#print axioms Entangled.ContinuousGrid.WindowData.densityAlong_mass
+#print axioms Entangled.ContinuousGrid.WindowData.cone_path_ae
+#print axioms Entangled.ContinuousGrid.WindowData.scalar_cone_ae
+#print axioms Entangled.ContinuousGrid.WindowData.scalar_cone_errors_sup
+#print axioms Entangled.ContinuousGrid.WindowData.scalar_cone_errors
+
+-- Entangled/MoveScalarGrid.lean
+#print axioms Entangled.ContinuousGrid.Reference.signed_cell_le
+#print axioms Entangled.ContinuousGrid.Reference.scalar_grid_motion
+
+-- Entangled/MoveScalarIntegral.lean
+#print axioms Entangled.ContinuousGrid.integrate_motion_sup
+#print axioms Entangled.ContinuousGrid.integrate_motion_bound
+#print axioms Entangled.ContinuousGrid.scalarMotionError_le
+#print axioms Entangled.ContinuousGrid.scalarMotion_integral
+
+-- Entangled/MoveScalarRegular.lean
+#print axioms Entangled.Motion.regular_ae
+#print axioms Entangled.Motion.regular_shift_ae
+
+-- Entangled/MoveScalarSize.lean
+#print axioms Entangled.ContinuousGrid.ShiftWeights.scalarEdge_nonneg
+#print axioms Entangled.ContinuousGrid.ShiftWeights.scalarEdge_le
+#print axioms Entangled.ContinuousGrid.cone_scalar_edge
+
+-- Entangled/MoveScalarWeights.lean
+#print axioms Entangled.Motion.Weights.scalar_motion
+
+-- Entangled/MoveScalarWindow.lean
+#print axioms Entangled.ContinuousGrid.WindowData.scalar_endpoint
+#print axioms Entangled.ContinuousGrid.WindowData.motion_cost_le
+#print axioms Entangled.ContinuousGrid.WindowData.scalar_errors
+
+-- Entangled/MoveStar.lean
+#print axioms Entangled.Motion.Weights.star_eq
+#print axioms Entangled.Motion.Weights.star_near
+#print axioms Entangled.Motion.Weights.columns_speed
+#print axioms Entangled.Motion.Block.plain
+#print axioms Entangled.Motion.Block.mixed
+
+-- Entangled/MoveStarError.lean
+#print axioms Entangled.Motion.Test.Q_nonneg
+#print axioms Entangled.Motion.Test.differentiable
+#print axioms Entangled.Motion.Test.plain
+#print axioms Entangled.Motion.Test.mixed
+#print axioms Entangled.Motion.Test.absorb
+#print axioms Entangled.Motion.Test.error_le
+
+-- Entangled/MoveStarGrid.lean
+#print axioms Entangled.Motion.Within.flip
+#print axioms Entangled.Motion.Within.join
+#print axioms Entangled.Motion.gridStar_val
+#print axioms Entangled.Motion.gridStar_within
+#print axioms Entangled.ContinuousGrid.IncidentBlock.moving_zero
+#print axioms Entangled.ContinuousGrid.IncidentBlock.moving_within
+
+-- Entangled/MoveStarWindow.lean
+#print axioms Entangled.ContinuousGrid.WindowData.log_cone_errors_sup
+
+-- Entangled/MoveTrace.lean
+#print axioms Entangled.Spectral.logPair_hasDerivAt
+#print axioms Entangled.Spectral.potential_hasFDerivAt
+#print axioms Entangled.Spectral.potential_fderiv
+#print axioms Entangled.Spectral.potential_hasDerivAt
+
+-- Entangled/MoveTraceCone.lean
+#print axioms Entangled.ContinuousGrid.MovingTrace.join
+#print axioms Entangled.ContinuousGrid.MovingTrace.A_Q_row
+#print axioms Entangled.ContinuousGrid.MovingTrace.A_Q_column
+#print axioms Entangled.ContinuousGrid.pathAux_columnZ
+#print axioms Entangled.ContinuousGrid.gridStar_trace
+#print axioms Entangled.ContinuousGrid.IncidentBlock.moving_trace
+
+-- Entangled/MoveTraceD.lean
+#print axioms Entangled.Spectral.entryMass_tendsto
+#print axioms Entangled.Spectral.logResolvent_continuousAt
+#print axioms Entangled.Spectral.hsDot_logResolvent
+#print axioms Entangled.Spectral.logDifferential_pair
+#print axioms Entangled.Spectral.logCoeff_continuousAt
+#print axioms Entangled.Spectral.logCoeff_sum
+#print axioms Entangled.Spectral.polarization_continuousAt
+#print axioms Entangled.Spectral.weighted_increment
+#print axioms Entangled.Spectral.logMatrix_hasFDerivAt
+#print axioms Entangled.Spectral.logMatrix_hasDerivAt
+
+-- Entangled/MoveTraceFrechet.lean
+#print axioms Entangled.Spectral.logMatrix_contDiffAt
+#print axioms Entangled.Spectral.potential_contDiffAt
+#print axioms Entangled.Spectral.potential_eventually_differentiableAt
+#print axioms Entangled.Spectral.potential_fderiv_differentiableAt
+#print axioms Entangled.Spectral.potential_fderiv_fderiv
+
+-- Entangled/MoveTraceKernel.lean
+#print axioms Entangled.Spectral.logResolvent_entry
+#print axioms Entangled.Spectral.logResolvent_left
+#print axioms Entangled.Spectral.logResolvent_right
+#print axioms Entangled.Spectral.logResolvent_sub
+#print axioms Entangled.Spectral.logResolvent_abs
+#print axioms Entangled.Spectral.entryMass_nonneg
+#print axioms Entangled.Spectral.logResolvent_bound
+#print axioms Entangled.Spectral.logResolvent_integrable
+#print axioms Entangled.Spectral.logMatrix_sub
+
+-- Entangled/MoveTraceMotion.lean
+#print axioms Entangled.Motion.Test.identifies_column
+#print axioms Entangled.Motion.Test.identifies_row
+#print axioms Entangled.Motion.Test.Identifies.differentiable
+#print axioms Entangled.Motion.Test.Identifies.plain_eq
+#print axioms Entangled.Motion.Test.Identifies.mixed_eq
+#print axioms Entangled.Motion.Test.Identifies.mixed
+#print axioms Entangled.Motion.Test.Identifies.absorb
+
+-- Entangled/MoveTraceShift.lean
+#print axioms Entangled.Spectral.potential_weightedRows
+#print axioms Entangled.Spectral.potential_line_fderiv
+#print axioms Entangled.Spectral.potential_row_line_fderiv
+#print axioms Entangled.ContinuousGrid.Reference.A_Q_potential_column
+#print axioms Entangled.ContinuousGrid.Reference.A_Q_potential_row
+
+-- Entangled/MoveTraceStar.lean
+#print axioms Entangled.ContinuousGrid.Reference.mass_line
+#print axioms Entangled.ContinuousGrid.Reference.columnZ_sqrt
+#print axioms Entangled.ContinuousGrid.Reference.traceBlock_massBlock
+#print axioms Entangled.ContinuousGrid.Reference.TraceBlock.join
+#print axioms Entangled.ContinuousGrid.Reference.TraceBlock.contDiffAt
+#print axioms Entangled.ContinuousGrid.Reference.TraceBlock.A_Q_row
+#print axioms Entangled.ContinuousGrid.Reference.TraceBlock.A_Q_column
+
+-- Entangled/MoveTraceWindow.lean
+#print axioms Entangled.ContinuousGrid.WindowData.starFamily_column
+#print axioms Entangled.ContinuousGrid.WindowData.starFamily_row
+#print axioms Entangled.ContinuousGrid.WindowData.joinFamily_column
+#print axioms Entangled.ContinuousGrid.WindowData.joinFamily_row
+
+-- Entangled/MoveWeights.lean
+#print axioms Entangled.Motion.Weights.pos
+#print axioms Entangled.Motion.Weights.wpos
+#print axioms Entangled.Motion.Weights.γpos
+#print axioms Entangled.Motion.Weights.spend_nonneg
+#print axioms Entangled.Motion.Weights.e_nonneg
+#print axioms Entangled.Motion.Weights.me
+#print axioms Entangled.Motion.Weights.dM_le
+#print axioms Entangled.Motion.Weights.speed_nonneg
+#print axioms Entangled.Motion.Weights.γ_deriv
+#print axioms Entangled.Motion.Weights.mass
+#print axioms Entangled.Motion.Weights.spend_le
+#print axioms Entangled.Motion.Weights.weighted_log
+#print axioms Entangled.Motion.Weights.speed_mass
+#print axioms Entangled.Motion.Weights.dγ_le
+#print axioms Entangled.Motion.Weights.motion
+
 -- Entangled/Parameters.lean
 #print axioms Entangled.measurable_absIntegral
 #print axioms Entangled.graphProduct_aesm

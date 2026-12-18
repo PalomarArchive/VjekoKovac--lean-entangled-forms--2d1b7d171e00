@@ -1,0 +1,14 @@
+$ export LEAN_NUM_THREADS=2
+$ bash scripts/replay-section43.sh
+✔ [3493/3494] Built Entangled (6.2s)
+Build completed successfully (3494 jobs).
+Exporting 325 public §4.3 proofs listed in Axioms.lean
+Running con-ron in verified mode
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 56654 declarations (--verified)
+Running NanoDa with unpermitted_axiom_hard_error enabled
+NanoDa exited successfully
+Running the Lean kernel on the same export
+Lean default kernel accepts the solution
+All three kernels accepted the §4.3 export
+Exit status 0
