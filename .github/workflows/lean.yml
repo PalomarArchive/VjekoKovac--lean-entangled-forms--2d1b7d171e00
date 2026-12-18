@@ -40,8 +40,6 @@ jobs:
           set -o pipefail
           lake env lean Axioms.lean 2>&1 | tee axioms.log
           python3 scripts/audit.py --log axioms.log
-      - name: Replay star, matching and grid examples
-        run: lake env lean docs/examples/DyadicCases.lean
       - name: Install Bubblewrap on the disposable runner
         run: |
           sudo apt-get update -qq

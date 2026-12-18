@@ -1,6 +1,5 @@
-Locally cached schema from https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
-$ python3 scripts/check-metadata.py ../schema4.json
+$ python3 scripts/check-metadata.py ../v0.4.json
 Schema SHA-256 25ff6b25ca4511635aff4443cf20480c15e59dddf19591c730950b442ea54fce
 v0.4 validation passed
-Confirmed 12 results and their declared axiom lists
+Confirmed 1 results and their declared axiom lists
 Exit status 0

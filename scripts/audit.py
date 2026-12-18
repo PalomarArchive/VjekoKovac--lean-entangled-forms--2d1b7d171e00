@@ -9,9 +9,35 @@ ROOT = Path(__file__).resolve().parents[1]
 MAIN = json.loads((ROOT / "comparator.json").read_text())
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
+def code_lines(path):
+    """Remove nested Lean block comments before scanning declarations."""
+    depth = 0
+    for line in path.read_text().splitlines():
+        pieces = []
+        start = 0
+        for match in re.finditer(r"/-|-/|--", line):
+            if match.start() < start:
+                continue
+            if depth == 0:
+                pieces.append(line[start:match.start()])
+                if match[0] == "--":
+                    start = len(line)
+                    break
+            if match[0] == "/-":
+                depth += 1
+            elif depth and match[0] == "-/":
+                depth -= 1
+            start = match.end()
+        if depth == 0:
+            pieces.append(line[start:])
+        yield "".join(pieces)
+    if depth:
+        sys.exit(f"Unclosed block comment in {path.name}")
+
+
 def names(path):
     stack = []
-    for line in path.read_text().splitlines():
+    for line in code_lines(path):
         start = re.match(r"^(namespace|section) ([\w.]+)$", line)
         if start:
             stack.append(start.groups())

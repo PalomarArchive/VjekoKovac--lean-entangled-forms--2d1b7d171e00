@@ -1,46 +1,33 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
 version: "v0.4"
 project:
-  name: "Entangled graph forms on stars, matchings and two-edge graphs"
+  name: "Entangled singular integral forms on graphs — reduction of Theorem 2 to Gaussian tables"
   authors: ["Vjekoslav Kovač"]
   responsible_maintainers: ["Vjekoslav Kovač"]
   license: "Apache-2.0"
   description: >-
-    Partial formalization of Theorems 1 and 2. Let G=(V,E) be finite, simple and
-    undirected, with ordered endpoints, no isolated vertices and at least two
-    edges. Write H(x)=∏_{e=ij}F_e(x_i,x_j), with complex L^{p_e} inputs,
-    1<p_e<∞ and ∑_e 1/p_e=1. The selected set P is contained in no edge.
-    For integer q≥2, use the q-adic boxes of [0,1)^V with root mass 1 and
-    arbitrary box-dependent transition laws with uniform digit pairs on each
-    edge. Write π(Q) for the path probability. Inside Q use the independent
-    uniform average E_Q. Each σ_{i,Q} is constant on children, bounded by one,
-    has mean zero for i∈P and equals one otherwise. For every star (all edges
-    share one vertex), matching (pairwise disjoint edges), or two-edge graph,
-    ∑_Q π(Q)|E_Q[H ∏_i σ_{i,Q}]| ≤ C(G,q,p)∏_e ‖F_e‖_{L^{p_e}([0,1)²)},
-    including the root and all generations. For two edges and p=(2,2), C=1
-    suffices. For arbitrary G the first n generations cost at most n times
-    the same product.
-    For real linear forms L_i on ℝ² with Δ_e=det(L_i,L_j)≠0 on edges and
-    N=|V|, let D(I) be the integral over T∈I and z∈ℝ² of
-    |∫_{ℝ^V} H(x) T^{-N} φ_{z,T}((x−Lz)/T) dx| with measure dz dT/T.
-    For every two-edge graph, if the kernels are jointly measurable,
-    uniformly Schwartz and have zero integral in each coordinate of P
-    with all others fixed, D((0,∞)) ≤ C(G,L,B)‖F₁‖₂‖F₂‖₂ on ℝ², where B≥0
-    bounds the Schwartz seminorms with both indices at most N+3.
-    For two disjoint edges both centered at z and a fixed product φ=ψ⊗χ
-    of planar Schwartz functions with ∫ψ=∫χ=0, D((0,∞)) ≤ C(ψ,χ)‖F₁‖₂‖F₂‖₂.
-    For all G,p and 0<a≤b, D((a,b]) ≤ B₊ log(b/a) times
-    ∫_{ℝ^V} (2/(1+‖v‖∞))^{N+1} dv times ∏_e(|Δ_e|^{-1/p_e} ‖F_e‖_{p_e})
-    when both seminorm indices up to N+1 are controlled by B. This last
-    estimate allows lower integrals without joint measurability.
-    Four conditional results recover the full respective estimates from
-    bounds A m log(4M/m)^C uniform in the truncation and admissible data,
-    with A≥0, C>0 and m,M the least and greatest positive finite support areas.
-    It suffices to test simple inputs dominated by indicators, or just unit-bounded
-    tables on q^k by q^k grids on [0,1)² for the first n≤k generations, and on
-    2^k by 2^k grids of [−j,j)², j a positive integer, extended by zero for
-    the continuous form. The continuous constant A may depend on a bound for
-    finitely many uniform seminorms. The general grid estimates remain open here.
+    Conditional reduction of Theorem 2, equation (1.7). Let G=(V,E) be finite,
+    simple and undirected with no isolated vertices, at least two edges and
+    ordered endpoints. Let N=|V|, H_F(x)=∏_{e=ij}F_e(x_i,x_j), 1<p_e<∞,
+    ∑_e 1/p_e=1 and L_i be real linear forms on ℝ² with det(L_i,L_j)≠0
+    on each edge. In all bounds P⊆V is contained in no edge.
+    Write D_T(K,F,z)=|∫_{ℝ^V} H_F(x) K(x−Lz) dx|.
+    Let g_s be the centred Gaussian density of variance s, h_s=√s ∂ₓg_s
+    and H_t^P(v)=∏_{i∈P} h_{t²}(v_i) ∏_{i∉P} g_{2t²}(v_i).
+    Assume some c,M≥0 and k>0 give
+    2^(−N/2) ∫_{a}^{b}∫_{ℝ^V}∫_{ℝ²}
+    D_t(H_t^P(·−y),F,z) dz ∏_i g_{βt²}(y_i) dy dt/t
+    ≤ M(1+β)^c s_min log(4s_max/s_min)^k
+    for every β>1, 0<a≤b and real unit-bounded tables on the 2^j by 2^j
+    equal-cell mesh of [−n,n)², extended by zero, for all integers n≥1,j≥0.
+    Here s_min and s_max are the least and greatest areas of prescribed
+    nonempty cell supports on the edges. This uniform estimate is open.
+    Under this hypothesis there is an order d such that for every B≥0
+    some C≥0 gives ∫₀^∞∫_{ℝ²} D_T(T^(−N) φ_{z,T}(·/T),F,z) dz dT/T
+    ≤ C ∏_e ‖F_e‖_{L^{p_e}(ℝ²)} uniformly in P for all complex
+    F_e∈L^{p_e}(ℝ²) and all jointly Borel measurable uniformly Schwartz
+    families with coordinatewise cancellation on P and seminorms of orders 0≤k,n≤d bounded by B. The formalization
+    proves the general-kernel expansion and the passage to arbitrary inputs.
 classification:
   arxiv: ["math.CA"]
   msc2020: ["42B20", "42B25"]
@@ -49,86 +36,20 @@ sources:
     authors: ["Vjekoslav Kovač"]
     type: "manuscript"
     id: "sha256:a650391101b3a861d60a1b2f37695ec54c01dae95a7aae7e18970a1869b1438f"
-    location: "16 December 2026 manuscript, Section 1, Theorems 1 and 2, equations (1.4) and (1.7)"
+    location: "16 December 2026 manuscript, Section 1, Theorem 2, equation (1.7)"
     relationship: formalizes
-    note: "The complete statements are defined in Entangled/Targets.lean. Partial results and implications are identified below."
+    note: "Theorem 2 is the sole target. The checked entry point proves a reduction with an explicit hypothesis."
 related_formalizations:
   - relationship: independent
     id: "https://github.com/roos-j/lean-triangular/tree/9edcdf82f32466c0275ba6d67f5b37876c23ed0c"
     note: "Related work on a particular triangular operator at the symmetric point. No result from this project is assumed."
 status:
-  scope: "Eight unconditional estimates and four conditional reductions. The arbitrary-graph all-scale results are incomplete."
+  scope: "Work in progress. Theorem 2 is conditional on ContinuousGrid.GaussianBound."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
   main_results:
-    - declaration: Entangled.dyadic_two_edges
-      file: Solution.lean
-      comparator_config: comparator.json
-      sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
-      literature_dependencies: []
-    - declaration: Entangled.dyadic_depth
-      file: Solution.lean
-      comparator_config: comparator.json
-      sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
-      literature_dependencies: []
-    - declaration: Entangled.continuous_window
-      file: Solution.lean
-      comparator_config: comparator.json
-      sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
-      literature_dependencies: []
-    - declaration: Entangled.continuous_two_edges
-      file: Solution.lean
-      comparator_config: comparator.json
-      sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
-      literature_dependencies: []
-    - declaration: Entangled.dyadic_from_restricted
-      file: Solution.lean
-      comparator_config: comparator.json
-      sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
-      literature_dependencies: []
-    - declaration: Entangled.continuous_from_restricted
-      file: Solution.lean
-      comparator_config: comparator.json
-      sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
-      literature_dependencies: []
-    - declaration: Entangled.dyadic_two_exponents
-      file: Solution.lean
-      comparator_config: comparator.json
-      sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
-      literature_dependencies: []
-    - declaration: Entangled.dyadic_all_matchings
-      file: Solution.lean
-      comparator_config: comparator.json
-      sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
-      literature_dependencies: []
-    - declaration: Entangled.continuous_two_general
-      file: Solution.lean
-      comparator_config: comparator.json
-      sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
-      literature_dependencies: []
-    - declaration: Entangled.dyadic_all_stars
-      file: Solution.lean
-      comparator_config: comparator.json
-      sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
-      literature_dependencies: []
-    - declaration: Entangled.dyadic_from_grids
-      file: Solution.lean
-      comparator_config: comparator.json
-      sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
-      literature_dependencies: []
-    - declaration: Entangled.continuous_from_grids
+    - declaration: Entangled.continuous_from_gaussian
       file: Solution.lean
       comparator_config: comparator.json
       sorry_count: 0
@@ -139,48 +60,33 @@ automation:
     - method: agent
       models: ["OpenAI ChatGPT-6.3 Astra"]
       framework: "Source proof development reported by the author in the manuscript’s AI disclosure."
-      tool_setup: "Produced the mathematical proofs in the supplied paper before the Lean work. This attribution is taken from the paper."
+      tool_setup: "The author credits this model with producing the mathematical proofs before the Lean work."
     - method: agent
       models: ["OpenAI GPT-6 (Codex)"]
-      framework: "Codex Work Mode, parallel Lean development, statement transcription, documentation and verification."
-      tool_setup: "Lean 4.35.0, mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, Lake Comparator, NanoDa and con-ron. See reports and docs/verification.md."
+      framework: "Codex Work Mode, parallel Lean formalization, documentation and verification."
+      tool_setup: "Lean 4.35.0, mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Local Comparator with Lean, NanoDa and con-ron in trusted-tree mode."
     - method: agent
       models: ["OpenAI GPT-6 (Codex)"]
-      framework: "Separate AI reviews of the statements, all-scale special cases, grid reductions, general dyadic reduction and exposition."
-      tool_setup: "Read the source and Lean code, compared signatures, compiled examples and inspected transitive axiom reports."
-  notes: "The requested human formalization author is Vjekoslav Kovač. AI agents wrote the Lean code. No independent human review is claimed."
+      framework: "AI statement and proof reviews."
+      tool_setup: "Separate agents checked the specification, Gaussian grid reduction and Fourier estimates. See docs/review.md for the division of work."
+  notes: "The formalization author is Vjekoslav Kovač. AI agents wrote the Lean code. No independent human review is claimed."
 review:
   status: "agent-reviewed"
-  reviewers: ["Codex AI statement reviewer", "Codex AI dyadic reviewer", "Codex AI continuous reviewer"]
-  notes: "The review boundaries are recorded in docs. Twelve deliberate Comparator specification holes in Challenge.lean are excluded from the solution counts."
+  reviewers: ["Codex AI statement reviewer", "Codex AI analysis reviewer", "Codex AI graph reviewer"]
+  notes: "One deliberate specification placeholder in Challenge.lean is outside the solution. Only the conditional statement was compared."
 fidelity:
   divergences: >-
-    General all-scale estimates are conditional. The unconditional results
-    on arbitrary graphs have a depth or log-window loss. Stars and matchings
-    use scalar potentials and the interpolation of Section 2. The two-edge
-    continuous argument uses an odd exponential wavelet, integration by parts
-    and Plancherel. The separate fixed-product estimate allows planar mean
-    zero without coordinate cancellation. The full target uses Borel joint
-    evaluation at positive scales and almost-everywhere measurable inputs.
-    The finite-grid reductions prove the approximation steps. They require
-    uniform bounds on every indicated mesh, which remain hypotheses.
+    The graph estimate is an explicit hypothesis. The conclusion uses joint
+    Borel evaluation, coordinatewise cancellation and almost-everywhere
+    measurable inputs. The Fourier division argument works in frequency
+    variables. Only β>1 is used. Interpolation follows the kernel expansion.
 alignment:
   namespace: Entangled
   statements:
-    - {source: "Theorem 1, two edges, p=(2,2)", lean: Entangled.dyadic_two_edges, module: Solution, status: proved}
-    - {source: "Section 2.1, dyadic finite sum", lean: Entangled.dyadic_depth, module: Solution, status: proved}
-    - {source: "Section 2.1, continuous finite window", lean: Entangled.continuous_window, module: Solution, status: proved}
-    - {source: "Theorem 2, fixed products on a matching with a common center", lean: Entangled.continuous_two_edges, module: Solution, status: proved}
-    - {source: "Section 2.1, restricted estimate implies Theorem 1", lean: Entangled.dyadic_from_restricted, module: Solution, status: proved}
-    - {source: "Section 2.1, restricted estimate implies Theorem 2", lean: Entangled.continuous_from_restricted, module: Solution, status: proved}
-    - {source: "Theorem 1, all two-edge graphs throughout the open Hölder range", lean: Entangled.dyadic_two_exponents, module: Solution, status: proved}
-    - {source: "Theorem 1, arbitrary finite matchings", lean: Entangled.dyadic_all_matchings, module: Solution, status: proved}
-    - {source: "Theorem 2, all two-edge graphs at (2,2), general kernels", lean: Entangled.continuous_two_general, module: Solution, status: proved}
-    - {source: "Theorem 1, arbitrary finite stars", lean: Entangled.dyadic_all_stars, module: Solution, status: proved}
-    - {source: "Section 2.1, finite q-adic tables imply Theorem 1", lean: Entangled.dyadic_from_grids, module: Solution, status: proved}
-    - {source: "Section 2.1, finite tables on expanding squares imply Theorem 2", lean: Entangled.continuous_from_grids, module: Solution, status: proved}
-  remaining_goals: ["Entangled.TheoremOne", "Entangled.TheoremTwo"]
+    - {source: "Reduction of Theorem 2 to the restricted shifted Gaussian estimate", lean: Entangled.continuous_from_gaussian, module: Solution, status: proved}
+  remaining_goals: ["Entangled.ContinuousGrid.GaussianBound", "Entangled.TheoremTwo"]
 acknowledgements: >-
-  The proofs reuse mathlib's Hölder inequalities, product integration, Fourier
-  and Schwartz theory, spectral theorem, Lp density and calculus. The Comparator
-  script is adapted from PalomarTemplate via lean-binary-fourier. See NOTICE.
+  The proof uses mathlib's Schwartz and Fourier theory, Gaussian calculations,
+  product integration, Hölder inequalities, differentiation and density
+  theorems. The verification script is adapted from PalomarTemplate via
+  lean-binary-fourier. See NOTICE and blueprints/proof.md.

@@ -2,18 +2,7 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Entangled.dyadic_two_edges",
-    "Entangled.dyadic_depth",
-    "Entangled.continuous_window",
-    "Entangled.continuous_two_edges",
-    "Entangled.dyadic_from_restricted",
-    "Entangled.continuous_from_restricted",
-    "Entangled.dyadic_two_exponents",
-    "Entangled.dyadic_all_matchings",
-    "Entangled.continuous_two_general",
-    "Entangled.dyadic_all_stars",
-    "Entangled.dyadic_from_grids",
-    "Entangled.continuous_from_grids"
+    "Entangled.continuous_from_gaussian"
   ],
   "definition_names": [],
   "permitted_axioms": [

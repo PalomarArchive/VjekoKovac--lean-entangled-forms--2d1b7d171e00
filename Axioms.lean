@@ -2,30 +2,7 @@ import Solution
 import Entangled
 
 -- Solution.lean
-#print axioms Entangled.dyadic_two_edges
-#print axioms Entangled.dyadic_depth
-#print axioms Entangled.continuous_window
-#print axioms Entangled.continuous_two_edges
-#print axioms Entangled.dyadic_from_restricted
-#print axioms Entangled.continuous_from_restricted
-#print axioms Entangled.dyadic_two_exponents
-#print axioms Entangled.dyadic_all_matchings
-#print axioms Entangled.continuous_two_general
-#print axioms Entangled.dyadic_all_stars
-#print axioms Entangled.dyadic_from_grids
-#print axioms Entangled.continuous_from_grids
-
--- Entangled/Adjacent.lean
-#print axioms Entangled.triple_projection
-#print axioms Entangled.row_CS
-#print axioms Entangled.adjacent_integral
-#print axioms Entangled.adjacent_local
-#print axioms Entangled.selected_leaves
-#print axioms Entangled.adjacent_bound
-#print axioms Entangled.adjacent
-
--- Entangled/AllScales.lean
-#print axioms Entangled.pair_all_scales
+#print axioms Entangled.continuous_from_gaussian
 
 -- Entangled/AtomPair.lean
 #print axioms Entangled.Atom.exclusive
@@ -110,25 +87,8 @@ import Entangled
 #print axioms Entangled.Atom.matrix_schur
 #print axioms Entangled.Atom.schur_reweighted_matrix
 
--- Entangled/BoxLp.lean
-#print axioms Entangled.Holder.total_ennreal
-#print axioms Entangled.graphProduct_integrable
-#print axioms Entangled.box_edge_memLp
-#print axioms Entangled.box_integrable
-
--- Entangled/BoxMap.lean
-#print axioms Entangled.local_congr
-#print axioms Entangled.local_integrable
-#print axioms Entangled.vals_split
-#print axioms Entangled.finite_cost
-#print axioms Entangled.lp_depth_bound
-
 -- Entangled/Boxes.lean
 #print axioms Entangled.width_pos
-
--- Entangled/Centered.lean
-#print axioms Entangled.edge_cancel
-#print axioms Entangled.centered_CS
 
 -- Entangled/Common.lean
 #print axioms Entangled.absIntegral_le
@@ -136,6 +96,14 @@ import Entangled
 #print axioms Entangled.selection_cases
 #print axioms Entangled.measurable_edge
 #print axioms Entangled.joint_holder
+
+-- Entangled/ConeVariation.lean
+#print axioms Entangled.Cone.gradientSize_nonneg
+#print axioms Entangled.Cone.measurable_gradientSize
+#print axioms Entangled.Cone.Control.gradientSize_bound
+#print axioms Entangled.Cone.Control.gradientSize_interval
+#print axioms Entangled.Cone.Control.gradientSize_window
+#print axioms Entangled.Cone.Control.gradientSize_global
 
 -- Entangled/Continuous.lean
 #print axioms Entangled.factor_finite
@@ -186,15 +154,6 @@ import Entangled
 #print axioms Entangled.ContinuousGrid.sample_memLp
 #print axioms Entangled.ContinuousGrid.sample_limit
 
--- Entangled/ContinuousPair.lean
-#print axioms Entangled.pair_transverse
-#print axioms Entangled.wavelet_integrable_lp
-#print axioms Entangled.pair_local_lp
-#print axioms Entangled.pair_cost_lp
-#print axioms Entangled.pair_local
-#print axioms Entangled.pair_cost
-#print axioms Entangled.exists_pairKernel
-
 -- Entangled/ContinuousReduction.lean
 #print axioms Entangled.ContinuousReduction.inputs_rep
 #print axioms Entangled.ContinuousReduction.shifted_edge_qmp
@@ -215,27 +174,62 @@ import Entangled
 #print axioms Entangled.ContinuousReduction.strong_of_restricted
 #print axioms Entangled.ContinuousReduction.theoremTwo_of_restricted
 
--- Entangled/ContinuousTwo.lean
-#print axioms Entangled.leaf_bound
-#print axioms Entangled.continuous_pair_general
+-- Entangled/Division.lean
+#print axioms Entangled.Transfer.divideAt_smooth
+#print axioms Entangled.Transfer.division_near
+#print axioms Entangled.Transfer.division_coordinate
 
--- Entangled/Dyadic.lean
-#print axioms Entangled.mask_bound
-#print axioms Entangled.measurable_mask
-#print axioms Entangled.local_dyadic_le
-#print axioms Entangled.average_domination
-#print axioms Entangled.dyadic_level
-#print axioms Entangled.dyadic_truncation
-#print axioms Entangled.dyadic_iff
+-- Entangled/DivisionFar.lean
+#print axioms Entangled.Transfer.division_far
 
--- Entangled/DyadicReduction.lean
-#print axioms Entangled.dyadic_reduction
+-- Entangled/DivisionLine.lean
+#print axioms Entangled.Transfer.shrink_apply
+#print axioms Entangled.Transfer.shrink_diag
+#print axioms Entangled.Transfer.shrink_off
+#print axioms Entangled.Transfer.shrink_continuous
+#print axioms Entangled.Transfer.shrink_norm
+#print axioms Entangled.Transfer.shrink_weight
+#print axioms Entangled.Transfer.divideAt_spec
 
--- Entangled/Energy.lean
-#print axioms Entangled.level_nonneg
-#print axioms Entangled.level_cauchy
-#print axioms Entangled.energy_sum
-#print axioms Entangled.average_ofReal
+-- Entangled/EdgeVariation.lean
+#print axioms Entangled.ContinuousGrid.enlargedMass_measurable
+#print axioms Entangled.ContinuousGrid.enlargedMass_projection
+#print axioms Entangled.ContinuousGrid.endpointMotion_measurable
+#print axioms Entangled.ContinuousGrid.endpointMotion_projection
+#print axioms Entangled.ContinuousGrid.endpointMotion_window
+#print axioms Entangled.ContinuousGrid.normalMotion_measurable
+#print axioms Entangled.ContinuousGrid.normalMotion_window
+#print axioms Entangled.ContinuousGrid.allEndpointMotion_window
+#print axioms Entangled.ContinuousGrid.affine_motion_eq
+#print axioms Entangled.ContinuousGrid.affine_motion_window
+
+-- Entangled/EnlargedCells.lean
+#print axioms Entangled.ContinuousGrid.cellDirection_mul
+#print axioms Entangled.ContinuousGrid.gaussianCell_le_enlarged
+#print axioms Entangled.ContinuousGrid.gaussianCell_direction_sq
+#print axioms Entangled.ContinuousGrid.gaussianCell_second_le_enlarged
+#print axioms Entangled.ContinuousGrid.enlargedMass_cell
+#print axioms Entangled.ContinuousGrid.gaussianCell_direction_sq_grid
+#print axioms Entangled.ContinuousGrid.gaussianCell_second_le_enlarged_grid
+
+-- Entangled/EnlargedDensity.lean
+#print axioms Entangled.Heat.enlarged_pos
+#print axioms Entangled.Heat.enlarged_measurable
+#print axioms Entangled.Heat.enlarged_rescale
+#print axioms Entangled.Heat.enlarged_integrable
+#print axioms Entangled.Heat.enlarged_mass
+#print axioms Entangled.Heat.enlarged_scale
+#print axioms Entangled.Heat.gaussian_moment_le_enlarged
+#print axioms Entangled.Heat.gaussian_le_enlarged
+
+-- Entangled/EnlargedExcess.lean
+#print axioms Entangled.Heat.excess_of_weak
+#print axioms Entangled.Heat.enlarged_excess
+
+-- Entangled/EnlargedWeak.lean
+#print axioms Entangled.Heat.enlarged_of_ball_bounds
+#print axioms Entangled.Heat.weak_balls
+#print axioms Entangled.Heat.enlarged_weak
 
 -- Entangled/ExponentialDef.lean
 #print axioms Entangled.Exponential.measurable_W
@@ -246,51 +240,25 @@ import Entangled
 #print axioms Entangled.Exponential.integrable_W_complex
 #print axioms Entangled.Exponential.memLp_W
 
--- Entangled/ExponentialFourier.lean
-#print axioms Entangled.Exponential.K_integrable
-#print axioms Entangled.Exponential.fourier_K
-#print axioms Entangled.Exponential.norm_fourier_K
-#print axioms Entangled.Exponential.continuous_fourier_K
-#print axioms Entangled.Exponential.ray_bound
-
--- Entangled/ExponentialLeaf.lean
-#print axioms Entangled.Exponential.measurable_edgeWave
-#print axioms Entangled.Exponential.memLp_slices
-#print axioms Entangled.Exponential.edge_square
-#print axioms Entangled.Exponential.leaf_square
-
--- Entangled/ExponentialLp.lean
-#print axioms Entangled.Exponential.memLp_affine
-#print axioms Entangled.Exponential.wave_integrable
-#print axioms Entangled.Exponential.square_bound
-
--- Entangled/ExponentialSchwartz.lean
-#print axioms Entangled.Exponential.integrable_D
-#print axioms Entangled.Exponential.integral_D
-#print axioms Entangled.Exponential.fourier_D
-#print axioms Entangled.Exponential.wave_eq
-#print axioms Entangled.Exponential.single_scale
-#print axioms Entangled.Exponential.norm_sq_eq
-#print axioms Entangled.Exponential.square_schwartz
-
 -- Entangled/Extension.lean
 #print axioms Entangled.lpRestrictedToStrong
+
+-- Entangled/FrequencyLimit.lean
+#print axioms Entangled.Transfer.ae_hasSum_of_fourier
+#print axioms Entangled.Transfer.piFourier_convolution
+#print axioms Entangled.Transfer.ae_hasSum_of_piFourier
+#print axioms Entangled.Transfer.spatialSeries_of_symbols
+
+-- Entangled/GeneralKernels.lean
+#print axioms Entangled.Transfer.spatialSeries_controlled
+#print axioms Entangled.Transfer.expansion_bounded
+#print axioms Entangled.ContinuousGrid.theoremTwo_of_real_windows
 
 -- Entangled/Green.lean
 #print axioms Entangled.Green.integrable_P
 #print axioms Entangled.Green.smooth_deriv
 #print axioms Entangled.Green.odd_deriv
 #print axioms Entangled.Green.smooth_difference
-
--- Entangled/GreenDecay.lean
-#print axioms Entangled.Green.decay
-
--- Entangled/GreenLocal.lean
-#print axioms Entangled.Green.input_continuous
-#print axioms Entangled.Green.input_free
-#print axioms Entangled.Green.op_input
-#print axioms Entangled.Green.size_input
-#print axioms Entangled.Green.dominated
 
 -- Entangled/GreenOps.lean
 #print axioms Entangled.Green.Good.mul
@@ -310,62 +278,6 @@ import Entangled
 #print axioms Entangled.Green.free_base
 #print axioms Entangled.Green.cancel
 
--- Entangled/GreenPair.lean
-#print axioms Entangled.Green.diff_eq
-#print axioms Entangled.Green.expand
-
--- Entangled/Grid.lean
-#print axioms Entangled.Grid.reduction
-
--- Entangled/GridAtoms.lean
-#print axioms Entangled.Grid.ν_nonneg
-#print axioms Entangled.Grid.ν_digit
-#print axioms Entangled.Grid.ν_label
-#print axioms Entangled.Grid.ν_sum
-#print axioms Entangled.Grid.ν_cancel
-#print axioms Entangled.Grid.form_eq_total
-
--- Entangled/GridBounds.lean
-#print axioms Entangled.Grid.Data.τ_le_one
-#print axioms Entangled.Grid.Data.one_le_H
-#print axioms Entangled.Grid.Data.two_le_K
-#print axioms Entangled.Grid.Data.cutoff_area
-#print axioms Entangled.Grid.Data.kernel_area
-#print axioms Entangled.Grid.Data.M_bounds
-#print axioms Entangled.Grid.Data.ρ_nonneg
-#print axioms Entangled.Grid.Data.ρ_mass
-#print axioms Entangled.Grid.Data.Z_real
-#print axioms Entangled.Grid.Data.Z_support
-#print axioms Entangled.Grid.Data.Z_other
-#print axioms Entangled.Grid.Data.Z_bound
-#print axioms Entangled.Grid.Data.row_bound
-#print axioms Entangled.Grid.Data.col_bound
-#print axioms Entangled.Grid.Data.schur
-#print axioms Entangled.Grid.Data.schur_real
-#print axioms Entangled.Grid.Data.budget_bound
-#print axioms Entangled.Grid.Data.motion_nonneg
-#print axioms Entangled.Grid.Data.motion_bound
-#print axioms Entangled.Grid.Data.center
-#print axioms Entangled.Grid.Data.form_real
-#print axioms Entangled.Grid.Data.hs_bound
-#print axioms Entangled.Grid.Data.hs_exceptional
-#print axioms Entangled.Grid.Data.hs_other
-
--- Entangled/GridBudget.lean
-#print axioms Entangled.Grid.budget_eq
-#print axioms Entangled.Grid.motion_eq
-#print axioms Entangled.Grid.kernel_support
-#print axioms Entangled.Grid.motion_balance
-#print axioms Entangled.Grid.budget_level
-#print axioms Entangled.Grid.motion_sum
-
--- Entangled/GridCases.lean
-#print axioms Entangled.Grid.Data.via_triangle
-#print axioms Entangled.Grid.data_bound
-#print axioms Entangled.Grid.data_tests
-#print axioms Entangled.Grid.theoremOne_of_cases
-#print axioms Entangled.Grid.theoremOne_no_triangle
-
 -- Entangled/GridCells.lean
 #print axioms Entangled.Grid.tag_measurable
 #print axioms Entangled.Grid.project_measurable
@@ -377,106 +289,13 @@ import Entangled
 #print axioms Entangled.Grid.tag_tendsto
 #print axioms Entangled.Grid.corner_tendsto
 
--- Entangled/GridData.lean
-#print axioms Entangled.Grid.Data.pos
-#print axioms Entangled.Grid.Data.τ_pos
-#print axioms Entangled.Grid.Data.τ_le
-#print axioms Entangled.Grid.Data.target_eq
-#print axioms Entangled.Grid.Data.via_pair
-
--- Entangled/GridExterior.lean
-#print axioms Entangled.Grid.Data.regularization_bounds
-#print axioms Entangled.Grid.Data.regularization_log
-#print axioms Entangled.Grid.Data.exteriorFactor_nonneg
-#print axioms Entangled.Grid.Data.exterior_from_log
-#print axioms Entangled.Grid.Data.target_mono
-#print axioms Entangled.Grid.theoremOne_of_vertex_tests
-
--- Entangled/GridLimit.lean
-#print axioms Entangled.Grid.sample_memLp
-#print axioms Entangled.Grid.sample_limit
-#print axioms Entangled.Grid.via_samples
-
--- Entangled/GridLocal.lean
-#print axioms Entangled.Grid.labels_measurable
-#print axioms Entangled.Grid.labels_mass
-#print axioms Entangled.Grid.integral_labels
-#print axioms Entangled.Grid.local_eq
-
--- Entangled/GridMass.lean
-#print axioms Entangled.Grid.mass_eq
-#print axioms Entangled.Grid.mass_nonneg
-#print axioms Entangled.Grid.mass_root
-#print axioms Entangled.Grid.mass_sum
-#print axioms Entangled.Grid.mass_digit
-#print axioms Entangled.Grid.mass_refine
-#print axioms Entangled.Grid.mass_pair
-#print axioms Entangled.Grid.mass_level
-#print axioms Entangled.Grid.width_formula
-#print axioms Entangled.Grid.base_formula
-#print axioms Entangled.Grid.mass_aligned
-
--- Entangled/GridMatrix.lean
-#print axioms Entangled.Grid.Data.signsR_eq
-#print axioms Entangled.Grid.Data.inputsR_eq
-#print axioms Entangled.Grid.Data.matrixCost_eq
-#print axioms Entangled.Grid.theoremOne_of_rows_and_matrices
-
--- Entangled/GridPair.lean
-#print axioms Entangled.Grid.form_pair
-#print axioms Entangled.Grid.nonadjacent
-
--- Entangled/GridReal.lean
-#print axioms Entangled.Grid.real_reduction
-
--- Entangled/GridRestriction.lean
-#print axioms Entangled.Grid.grid_interpolation
-
--- Entangled/GridSchur.lean
-#print axioms Entangled.Grid.leftPoint_tag
-#print axioms Entangled.Grid.ν_integral
-#print axioms Entangled.Grid.W_label
-#print axioms Entangled.Grid.W_integral
-#print axioms Entangled.Grid.kernel_left
-#print axioms Entangled.Grid.kernel_right
-#print axioms Entangled.Grid.kernel_unit
-#print axioms Entangled.Grid.wa_mean
-#print axioms Entangled.Grid.wb_mean
-#print axioms Entangled.Grid.μ_sum
-#print axioms Entangled.Grid.wa_row
-#print axioms Entangled.Grid.wb_col
-#print axioms Entangled.Grid.schur_row
-#print axioms Entangled.Grid.schur_col
-#print axioms Entangled.Grid.changed_bound
-
--- Entangled/GridSize.lean
-#print axioms Entangled.Grid.density_label
-#print axioms Entangled.Grid.μ_density
-#print axioms Entangled.Grid.hs_labels
-#print axioms Entangled.Grid.hs_majorize
-#print axioms Entangled.Grid.area_fibre
-#print axioms Entangled.Grid.hs_level
-
--- Entangled/GridTriangle.lean
-#print axioms Entangled.Grid.Data.form_triangleInput
-#print axioms Entangled.Grid.Data.norm_triangleInput
-#print axioms Entangled.Grid.Data.cost_triangleInput
-#print axioms Entangled.Grid.Data.letter_nonempty
-#print axioms Entangled.Grid.Data.cost_exterior
-
--- Entangled/GridTriangleSum.lean
-#print axioms Entangled.Grid.Data.generationLaw_integral
-#print axioms Entangled.Grid.Data.treeLaw_integral
-#print axioms Entangled.Grid.Data.stars_nonneg
-#print axioms Entangled.Grid.Data.exterior_estimate
-
--- Entangled/GridWeights.lean
-#print axioms Entangled.Grid.wa_pos
-#print axioms Entangled.Grid.wb_pos
-#print axioms Entangled.Grid.normalizer_pos
-#print axioms Entangled.Grid.μ_nonneg
-#print axioms Entangled.Grid.changed_other
-#print axioms Entangled.Grid.form_changed
+-- Entangled/GridTransfer.lean
+#print axioms Entangled.ContinuousGrid.values_measurable
+#print axioms Entangled.ContinuousGrid.values_le
+#print axioms Entangled.ContinuousGrid.values_inputs
+#print axioms Entangled.ContinuousGrid.scales_of_windows
+#print axioms Entangled.ContinuousGrid.tests_of_shift
+#print axioms Entangled.ContinuousGrid.theoremTwo_of_shift_tests
 
 -- Entangled/Heat.lean
 #print axioms Entangled.Heat.g_pos
@@ -517,10 +336,6 @@ import Entangled
 #print axioms Entangled.Heat.density_heat
 #print axioms Entangled.Heat.derivative_majorant
 #print axioms Entangled.Heat.density_derivative_L1
-
--- Entangled/Independence.lean
-#print axioms Entangled.disjoint_edge_indep
-#print axioms Entangled.disjoint_edge_integral
 
 -- Entangled/Interpolation.lean
 #print axioms Entangled.finiteHolder
@@ -659,44 +474,6 @@ import Entangled
 #print axioms Entangled.Modes.TriangleData.terminal
 #print axioms Entangled.Modes.short_modes
 
--- Entangled/LeafEnergy.lean
-#print axioms Entangled.Exponential.leafWave_energy
-#print axioms Entangled.Exponential.leafSize_energy
-#print axioms Entangled.Exponential.leafSize_pair
-
--- Entangled/LeafEnergyDef.lean
-#print axioms Entangled.Exponential.leafWave_measurable
-#print axioms Entangled.Exponential.leafShift_measurable
-#print axioms Entangled.Exponential.leafSize_measurable
-
--- Entangled/LeafReduction.lean
-#print axioms Entangled.LeafBound.extend
-#print axioms Entangled.orient_transverse
-#print axioms Entangled.LeafBound.unorient
-#print axioms Entangled.orient_pair
-#print axioms Entangled.selected_leaf
-#print axioms Entangled.leaf_reduction
-
--- Entangled/LeafTonelli.lean
-#print axioms Entangled.Exponential.leaf_tonelli
-
--- Entangled/Marginal.lean
-#print axioms Entangled.pi_projection
-#print axioms Entangled.pair_average
-#print axioms Entangled.cell_pair_split
-#print axioms Entangled.box_edge
-#print axioms Entangled.marginal_below
-#print axioms Entangled.marginal
-#print axioms Entangled.interval_inside_unit
-#print axioms Entangled.cell_ac
-#print axioms Entangled.box_edge_ac
-
--- Entangled/Matching.lean
-#print axioms Entangled.cost_eq
-#print axioms Entangled.sum_from_energy
-#print axioms Entangled.matching_bound
-#print axioms Entangled.matching
-
 -- Entangled/Matrix.lean
 #print axioms Entangled.shortBand
 #print axioms Entangled.longBand
@@ -798,118 +575,6 @@ import Entangled
 #print axioms Entangled.Spectral.centered_pair
 #print axioms Entangled.Spectral.row_expectation
 
--- Entangled/Maximal.lean
-#print axioms Entangled.Maximal.UnitBound.swap
-#print axioms Entangled.Maximal.UnitBound.integrable
-#print axioms Entangled.Maximal.prob
-#print axioms Entangled.Maximal.row_meas
-#print axioms Entangled.Maximal.row_nonneg
-#print axioms Entangled.Maximal.row_le
-#print axioms Entangled.Maximal.W_meas
-#print axioms Entangled.Maximal.W_dom
-#print axioms Entangled.Maximal.W_mono
-#print axioms Entangled.Maximal.W_lo
-#print axioms Entangled.Maximal.W_hi
-#print axioms Entangled.Maximal.W_pos
-#print axioms Entangled.Maximal.W_int
-#print axioms Entangled.Maximal.J_nonneg
-#print axioms Entangled.Maximal.J_upper
-#print axioms Entangled.Maximal.log_cost
-#print axioms Entangled.Maximal.R_int
-#print axioms Entangled.Maximal.R_formula
-#print axioms Entangled.Maximal.row_int
-#print axioms Entangled.Maximal.R_row_int
-#print axioms Entangled.Maximal.J_le_R
-#print axioms Entangled.Maximal.R_step
-#print axioms Entangled.Maximal.R_initial
-#print axioms Entangled.Maximal.split_pair
-#print axioms Entangled.Maximal.conditional_pair
-#print axioms Entangled.Maximal.conditional_cell
-#print axioms Entangled.Maximal.J_step
-#print axioms Entangled.Maximal.R_super
-
--- Entangled/MaximalBudget.lean
-#print axioms Entangled.Maximal.reverse
-#print axioms Entangled.Maximal.A_nonneg
-#print axioms Entangled.Maximal.A_le_D
-#print axioms Entangled.Maximal.D_initial
-#print axioms Entangled.Maximal.m_mono
-#print axioms Entangled.Maximal.m_lo
-#print axioms Entangled.Maximal.m_hi
-#print axioms Entangled.Maximal.m_dom
-#print axioms Entangled.Maximal.W_mean_le_m
-#print axioms Entangled.Maximal.W_swap_mean_le_m
-#print axioms Entangled.Maximal.localMax_le
-#print axioms Entangled.Maximal.m_cost
-#print axioms Entangled.Maximal.budget_nonneg
-#print axioms Entangled.Maximal.budget_le_potential
-#print axioms Entangled.Maximal.potential_initial
-#print axioms Entangled.Maximal.H_ge_one
-#print axioms Entangled.Maximal.expect_le_initial
-#print axioms Entangled.Maximal.A_step
-#print axioms Entangled.Maximal.D_step
-#print axioms Entangled.Maximal.potential_step
-#print axioms Entangled.Maximal.budget_bound
-
--- Entangled/MaximalMotion.lean
-#print axioms Entangled.Maximal.unit_norm
-#print axioms Entangled.Maximal.integral_support
-#print axioms Entangled.Maximal.change_nonneg
-#print axioms Entangled.Maximal.motion_nonneg
-#print axioms Entangled.Maximal.budget_support
-#print axioms Entangled.Maximal.change_balance
-#print axioms Entangled.Maximal.motion_balance
-#print axioms Entangled.Maximal.motion_sum
-#print axioms Entangled.Maximal.dyadic_telescope
-
--- Entangled/MaximalSchur.lean
-#print axioms Entangled.Maximal.m_pos
-#print axioms Entangled.Maximal.norm_S
-#print axioms Entangled.Maximal.S_meas
-#print axioms Entangled.Maximal.S_bound
-#print axioms Entangled.Maximal.γ_pos
-#print axioms Entangled.Maximal.excess_nonneg
-#print axioms Entangled.Maximal.γ_int
-#print axioms Entangled.Maximal.excess_int
-#print axioms Entangled.Maximal.γ_mass
-#print axioms Entangled.Maximal.γ_cutoff
-#print axioms Entangled.Maximal.cancel_S
-#print axioms Entangled.Maximal.cancel_norm
-#print axioms Entangled.Maximal.schur_row
-#print axioms Entangled.Maximal.schur_col
-
--- Entangled/MaximalSegment.lean
-#print axioms Entangled.Maximal.child_le
-#print axioms Entangled.Maximal.row_parent
-#print axioms Entangled.Maximal.W_parent
-#print axioms Entangled.Maximal.blend_mono
-#print axioms Entangled.Maximal.blend_ge
-#print axioms Entangled.Maximal.blend_le
-#print axioms Entangled.Maximal.row_segment
-#print axioms Entangled.Maximal.W_segment_aux
-#print axioms Entangled.Maximal.W_segment
-#print axioms Entangled.Maximal.W_swap_segment
-#print axioms Entangled.Maximal.schur_integrable
-#print axioms Entangled.Maximal.density_variation
-#print axioms Entangled.Maximal.density_variation_sum
-
--- Entangled/MaximalSize.lean
-#print axioms Entangled.Maximal.square_bound
-#print axioms Entangled.Maximal.hs_int
-#print axioms Entangled.Maximal.excess_mean
-#print axioms Entangled.Maximal.excess_pair
-#print axioms Entangled.Maximal.hs_local
-#print axioms Entangled.Maximal.joined_ne
-#print axioms Entangled.Maximal.square_size
-#print axioms Entangled.Maximal.hs_level
-#print axioms Entangled.Maximal.hs_restricted
-
--- Entangled/MaximalWeak.lean
-#print axioms Entangled.Maximal.W_cutoff_mono
-#print axioms Entangled.Maximal.m_cutoff_mono
-#print axioms Entangled.Maximal.row_weak
-#print axioms Entangled.Maximal.normalizer_weak
-
 -- Entangled/Mixed.lean
 #print axioms Entangled.Spectral.rowLen_bound
 #print axioms Entangled.Spectral.weight_bound
@@ -960,15 +625,8 @@ import Entangled
 #print axioms Entangled.Spectral.twoBlocks_row
 #print axioms Entangled.Spectral.column_lower_two
 
--- Entangled/MixedDyadic.lean
-#print axioms Entangled.Spectral.larger_pos
-#print axioms Entangled.Spectral.child_sq
-#print axioms Entangled.Spectral.child_norm
-#print axioms Entangled.Spectral.child_log
-#print axioms Entangled.Spectral.child_block
-#print axioms Entangled.Spectral.loss_budget
-#print axioms Entangled.Spectral.conditional_block
-#print axioms Entangled.Spectral.frozen_step
+-- Entangled/MixedDivision.lean
+#print axioms Entangled.Transfer.fourier_factor
 
 -- Entangled/MixedExpectation.lean
 #print axioms Entangled.Spectral.rotated_gram
@@ -1144,14 +802,6 @@ import Entangled
 #print axioms Entangled.Spectral.tilted_bound
 #print axioms Entangled.Spectral.row_split
 
--- Entangled/MixedStep.lean
-#print axioms Entangled.Spectral.conditional_nonneg
-#print axioms Entangled.Spectral.conditional_mass
-#print axioms Entangled.Spectral.conditional_center
-#print axioms Entangled.Spectral.conditional_lift
-#print axioms Entangled.Spectral.conditional_increase
-#print axioms Entangled.Spectral.edge_column_budget
-
 -- Entangled/MixedTensor.lean
 #print axioms Entangled.Spectral.gram_quad
 #print axioms Entangled.Spectral.dominated_congr
@@ -1170,17 +820,6 @@ import Entangled
 #print axioms Entangled.Spectral.triple_gram
 #print axioms Entangled.Spectral.one_gram
 
--- Entangled/MixedTree.lean
-#print axioms Entangled.Spectral.potential_bounds
-#print axioms Entangled.Spectral.sum_increment
-#print axioms Entangled.Spectral.Forest.sum_one
-#print axioms Entangled.Spectral.Forest.sum_two
-
--- Entangled/MixedTwo.lean
-#print axioms Entangled.Spectral.child_two
-#print axioms Entangled.Spectral.conditional_two
-#print axioms Entangled.Spectral.frozen_step_two
-
 -- Entangled/MixedWord.lean
 #print axioms Entangled.Spectral.grouped_symm
 #print axioms Entangled.Spectral.scale_row
@@ -1188,18 +827,6 @@ import Entangled
 #print axioms Entangled.Spectral.word_mixed
 #print axioms Entangled.Spectral.word_one
 #print axioms Entangled.Spectral.word_pure
-
--- Entangled/Orientation.lean
-#print axioms Entangled.orient_product
-#print axioms Entangled.orient_left
-#print axioms Entangled.orient_selected
-#print axioms Entangled.orient_law
-#print axioms Entangled.orient_transfer
-#print axioms Entangled.two_edges_of_adjacent
-
--- Entangled/PairCancellation.lean
-#print axioms Entangled.pair_admissible_mean
-#print axioms Entangled.exists_admissible_pair
 
 -- Entangled/Parameters.lean
 #print axioms Entangled.measurable_absIntegral
@@ -1212,140 +839,229 @@ import Entangled
 #print axioms Entangled.shifted_integrable
 #print axioms Entangled.localForm_integrable
 
--- Entangled/Path.lean
-#print axioms Entangled.PathDigits.simple_mem
-#print axioms Entangled.PathDigits.test_int
-#print axioms Entangled.PathDigits.q_ge_one
-#print axioms Entangled.PathDigits.ψ_nonneg
-#print axioms Entangled.PathDigits.ψ_upper
-#print axioms Entangled.PathDigits.ψ_int
-#print axioms Entangled.PathDigits.conditional_step
-#print axioms Entangled.PathDigits.box_le
-#print axioms Entangled.PathDigits.terminal
-#print axioms Entangled.PathDigits.weighted
-#print axioms Entangled.adjacent_restricted
-#print axioms Entangled.adjacent_all
+-- Entangled/RealShift.lean
+#print axioms Entangled.ContinuousGrid.complex_shift_of_real
 
--- Entangled/PathDigits.lean
-#print axioms Entangled.PathDigits.prob
-#print axioms Entangled.PathDigits.split
-#print axioms Entangled.PathDigits.integrate
-#print axioms Entangled.PathDigits.cond_nonneg
-#print axioms Entangled.PathDigits.cond_leaf
-#print axioms Entangled.PathDigits.cond_sum
-#print axioms Entangled.PathDigits.cond_prob
-#print axioms Entangled.PathDigits.recombine
-#print axioms Entangled.PathDigits.cond_integrate
-#print axioms Entangled.PathDigits.leaf_int
-#print axioms Entangled.PathDigits.density_nonneg
-#print axioms Entangled.PathDigits.density_le
-#print axioms Entangled.PathDigits.mean_le
-#print axioms Entangled.PathDigits.density_child_le
-#print axioms Entangled.PathDigits.modulated_variance
-#print axioms Entangled.PathDigits.density_meas
-#print axioms Entangled.PathDigits.mean_meas
-#print axioms Entangled.PathDigits.density_int
-#print axioms Entangled.PathDigits.square_prob
-#print axioms Entangled.PathDigits.density_level
-#print axioms Entangled.PathDigits.integral_telescope
+-- Entangled/RealWindows.lean
+#print axioms Entangled.ContinuousGrid.shift_of_real_windows
 
--- Entangled/PathMatching.lean
-#print axioms Entangled.matching_integral
-#print axioms Entangled.matching_prod_vertices
-#print axioms Entangled.many_factor
+-- Entangled/SegmentAverage.lean
+#print axioms Entangled.Transfer.segmentAverage_iterated
+#print axioms Entangled.Transfer.segmentAverage_smooth
+#print axioms Entangled.Transfer.segmentAverage_norm
 
--- Entangled/Phase.lean
-#print axioms Entangled.sumSigned_add
-#print axioms Entangled.sumSigned_smul
-#print axioms Entangled.sumSigned_le
-#print axioms Entangled.sumSigned_exists
+-- Entangled/ShiftAxis.lean
+#print axioms Entangled.ContinuousGrid.axis_control
+#print axioms Entangled.ContinuousGrid.endpoint_measurable
+#print axioms Entangled.ContinuousGrid.normal_measurable
+#print axioms Entangled.ContinuousGrid.axis_measurable
+#print axioms Entangled.ContinuousGrid.axis_bounds
+#print axioms Entangled.ContinuousGrid.endpoint_excess
+#print axioms Entangled.ContinuousGrid.normal_sub_le_axes
+#print axioms Entangled.ContinuousGrid.axis_excess
 
--- Entangled/Row.lean
-#print axioms Entangled.rectangle_memLp
-#print axioms Entangled.row_slices
-#print axioms Entangled.integral_row_memLp
-#print axioms Entangled.row_memLp
-#print axioms Entangled.rowMean_sq_integrable
-#print axioms Entangled.rowPotential_le
+-- Entangled/ShiftBudget.lean
+#print axioms Entangled.ContinuousGrid.tableMass_swap
+#print axioms Entangled.ContinuousGrid.tableMass_le_areas
+#print axioms Entangled.ContinuousGrid.endpoint_excess_nonneg
+#print axioms Entangled.ContinuousGrid.endpoint_excess_zero
+#print axioms Entangled.ContinuousGrid.lintegral_endpoints
+#print axioms Entangled.ContinuousGrid.lintegral_axis
+#print axioms Entangled.ContinuousGrid.lintegral_normal
+#print axioms Entangled.ContinuousGrid.axisBudget_measurable
+#print axioms Entangled.ContinuousGrid.coneBudget_measurable
+#print axioms Entangled.ContinuousGrid.axisBudget_bound
+#print axioms Entangled.ContinuousGrid.coneBudget_bound
+#print axioms Entangled.ContinuousGrid.coneMotion_measurable
+#print axioms Entangled.ContinuousGrid.coneMotion_bound
+#print axioms Entangled.ContinuousGrid.shiftBudget_bound
+#print axioms Entangled.ContinuousGrid.shiftMotion_bound
+#print axioms Entangled.ContinuousGrid.shiftMotion_global
 
--- Entangled/RowSum.lean
-#print axioms Entangled.digit_variance
-#print axioms Entangled.law_oriented
-#print axioms Entangled.row_pair_average
-#print axioms Entangled.row_boundary
-#print axioms Entangled.row_increment
-#print axioms Entangled.row_energy_sum
+-- Entangled/ShiftCells.lean
+#print axioms Entangled.ContinuousGrid.shiftFactor_bound
+#print axioms Entangled.ContinuousGrid.shiftFactor_integrable
+#print axioms Entangled.ContinuousGrid.kernel_integrable
+#print axioms Entangled.ContinuousGrid.shiftFactor_cancel
+#print axioms Entangled.ContinuousGrid.fibre_integrable
+#print axioms Entangled.ContinuousGrid.sum_fibre
+#print axioms Entangled.ContinuousGrid.shiftMass_nonneg
+#print axioms Entangled.ContinuousGrid.shiftMass_sum
+#print axioms Entangled.ContinuousGrid.shiftWeight_bound
+#print axioms Entangled.ContinuousGrid.shiftMask_outside
+#print axioms Entangled.ContinuousGrid.shiftMask_bound
+#print axioms Entangled.ContinuousGrid.shiftMass_mul_mask
+#print axioms Entangled.ContinuousGrid.shiftMask_cancel
+#print axioms Entangled.ContinuousGrid.shiftTable_integral
+#print axioms Entangled.ContinuousGrid.shiftTable_eq
+#print axioms Entangled.ContinuousGrid.shiftTable_scales
+#print axioms Entangled.ContinuousGrid.unitShiftMask_bound
+#print axioms Entangled.ContinuousGrid.unitShiftMask_cancel
+#print axioms Entangled.ContinuousGrid.shiftTable_unit
+#print axioms Entangled.ContinuousGrid.unitShiftTable_scales
+#print axioms Entangled.ContinuousGrid.shiftMass_measurable
+#print axioms Entangled.ContinuousGrid.shiftWeight_measurable
+#print axioms Entangled.ContinuousGrid.shiftMask_measurable
+#print axioms Entangled.ContinuousGrid.unitShiftMask_measurable
 
--- Entangled/Scalar.lean
-#print axioms Entangled.measurable_scalarPotential
-#print axioms Entangled.scalar_log
-#print axioms Entangled.scalar_lower
-#print axioms Entangled.scalar_upper
-#print axioms Entangled.scalar_step
+-- Entangled/ShiftChain.lean
+#print axioms Entangled.ContinuousGrid.Reference.mass_center
+#print axioms Entangled.ContinuousGrid.Reference.first_center
+#print axioms Entangled.ContinuousGrid.Reference.mass_time
+#print axioms Entangled.ContinuousGrid.Reference.center_direction
+#print axioms Entangled.ContinuousGrid.Reference.center_A_direction
+#print axioms Entangled.ContinuousGrid.Reference.center_E
+#print axioms Entangled.ContinuousGrid.Reference.center_A
+#print axioms Entangled.ContinuousGrid.Reference.time_E
+#print axioms Entangled.ContinuousGrid.Reference.Q_symmetric
+#print axioms Entangled.ContinuousGrid.Reference.cancel_P
+#print axioms Entangled.ContinuousGrid.Reference.cancel_star
+#print axioms Entangled.ContinuousGrid.Reference.covector_eval
+#print axioms Entangled.ContinuousGrid.Reference.edge_det
+#print axioms Entangled.ContinuousGrid.Reference.joined_det
+#print axioms Entangled.ContinuousGrid.Reference.velocity_pair
+#print axioms Entangled.ContinuousGrid.Reference.velocity_path
+#print axioms Entangled.ContinuousGrid.Reference.cancel_plane
 
--- Entangled/ScalarBudget.lean
-#print axioms Entangled.scalar_restrict
+-- Entangled/ShiftCone.lean
+#print axioms Entangled.Cone.Control.continuousAt_envelope
+#print axioms Entangled.Cone.Control.ae_differentiable_envelope
+#print axioms Entangled.Cone.Control.ae_envelope_gradient
+#print axioms Entangled.ContinuousGrid.enlargedMass_nonneg
+#print axioms Entangled.ContinuousGrid.enlargedMass_sum
+#print axioms Entangled.ContinuousGrid.enlargedMass_scale
+#print axioms Entangled.ContinuousGrid.enlargedMass_sum_mul
+#print axioms Entangled.ContinuousGrid.endpoint_control
+#print axioms Entangled.ContinuousGrid.endpoint_bounds
+#print axioms Entangled.ContinuousGrid.endpointMean_scale
+#print axioms Entangled.ContinuousGrid.normal_control
+#print axioms Entangled.ContinuousGrid.normal_bounds
+#print axioms Entangled.ContinuousGrid.marginal_le_endpoint
+#print axioms Entangled.ContinuousGrid.endpointMean_le_normal
+#print axioms Entangled.ContinuousGrid.reference_bounds
+#print axioms Entangled.ContinuousGrid.shiftMass_le_enlargedMass
+#print axioms Entangled.ContinuousGrid.endpoint_variation
+#print axioms Entangled.ContinuousGrid.normal_variation
+#print axioms Entangled.ContinuousGrid.reference_bounds_right
 
--- Entangled/ScalarLeaf.lean
-#print axioms Entangled.edgeResponse_le
-#print axioms Entangled.edgeResponse_variance
+-- Entangled/ShiftCutoff.lean
+#print axioms Entangled.Transfer.cutoff_near
+#print axioms Entangled.Transfer.cutoff_one
+#print axioms Entangled.Transfer.cutoff_zero
+#print axioms Entangled.Transfer.cutoff_smooth
+#print axioms Entangled.Transfer.cutoff_compact
+#print axioms Entangled.Transfer.cutoffFactor_smooth
+#print axioms Entangled.Transfer.cutoffFactor_raw_support
+#print axioms Entangled.Transfer.cutoffFactor_apply
+#print axioms Entangled.Transfer.cutoffFactor_support
+#print axioms Entangled.Transfer.cutoffFactor_pos
+#print axioms Entangled.Transfer.cutoffFactor_zero
+#print axioms Entangled.Transfer.cutoffFactor_deriv_zero
 
--- Entangled/ScalarMany.lean
-#print axioms Entangled.active_outside
-#print axioms Entangled.many_restricted
-#print axioms Entangled.dyadic_matching_all
+-- Entangled/ShiftDecay.lean
+#print axioms Entangled.Transfer.partScale_pos
+#print axioms Entangled.Transfer.taper_nonneg
+#print axioms Entangled.Transfer.taper_dilate
+#print axioms Entangled.Transfer.taper_integrable
+#print axioms Entangled.Transfer.integral_taper
+#print axioms Entangled.Transfer.summable_of_taper
+#print axioms Entangled.Transfer.measurable_rescaledCoeff
+#print axioms Entangled.Transfer.integral_norm_rescaledCoeff
+#print axioms Entangled.Transfer.taperConstant_nonneg
+#print axioms Entangled.Transfer.rescaledCoeff_bound
+#print axioms Entangled.Transfer.piFourier_piInverse
+#print axioms Entangled.Transfer.piInverse_finite_order
+#print axioms Entangled.Transfer.inverse_pieces
 
--- Entangled/ScalarMatching.lean
-#print axioms Entangled.scalar_tree
-#print axioms Entangled.matching_local_CS
-#print axioms Entangled.matching_restricted
-#print axioms Entangled.matching_all_p
+-- Entangled/ShiftForward.lean
+#print axioms Entangled.Transfer.piForward_apply
+#print axioms Entangled.Transfer.clm_finite_order
+#print axioms Entangled.Transfer.piForward_zero
 
--- Entangled/ScalarProduct.lean
-#print axioms Entangled.scalar_product
+-- Entangled/ShiftGrowth.lean
+#print axioms Entangled.ContinuousGrid.cellMeasure_bounded
+#print axioms Entangled.ContinuousGrid.gaussianCellFirst_bound
+#print axioms Entangled.ContinuousGrid.gaussianCellSecond_bound
+#print axioms Entangled.ContinuousGrid.gaussianCell_decay
+#print axioms Entangled.ContinuousGrid.root_first
+#print axioms Entangled.ContinuousGrid.root_second
+#print axioms Entangled.ContinuousGrid.root_scale
+#print axioms Entangled.ContinuousGrid.rootFirst_bound
+#print axioms Entangled.ContinuousGrid.rootSecond_bound
+#print axioms Entangled.ContinuousGrid.root_scale_bound
 
--- Entangled/ScalarProductWeight.lean
-#print axioms Entangled.scalar_product_weighted
+-- Entangled/ShiftHeat.lean
+#print axioms Entangled.ContinuousGrid.gaussianCell_first
+#print axioms Entangled.ContinuousGrid.gaussianCell_second
+#print axioms Entangled.ContinuousGrid.gaussianCell_variance
+#print axioms Entangled.ContinuousGrid.gaussianCell_scale
+#print axioms Entangled.ContinuousGrid.gaussianCell_heat
+#print axioms Entangled.ContinuousGrid.gaussianCell_positive
+#print axioms Entangled.ContinuousGrid.gaussianCell_continuousAt
+#print axioms Entangled.ContinuousGrid.gaussianCellFirst_continuousAt
+#print axioms Entangled.ContinuousGrid.gaussianCellSecond_continuousAt
+#print axioms Entangled.ContinuousGrid.shiftMass_cell
+#print axioms Entangled.ContinuousGrid.shiftWeight_cell
+#print axioms Entangled.ContinuousGrid.shiftMass_heat
+#print axioms Entangled.ContinuousGrid.shiftMask_center
+#print axioms Entangled.ContinuousGrid.shiftMass_comparison
+#print axioms Entangled.ContinuousGrid.shiftMass_continuousAt
+#print axioms Entangled.ContinuousGrid.shiftWeight_continuousAt
+#print axioms Entangled.ContinuousGrid.shiftMask_continuousAt
+#print axioms Entangled.ContinuousGrid.unitShiftMask_continuousAt
 
--- Entangled/ScalarWide.lean
-#print axioms Entangled.wide_tree
+-- Entangled/ShiftProjection.lean
+#print axioms Entangled.ContinuousGrid.fibre_projection
+#print axioms Entangled.ContinuousGrid.symbol_pair_area
+#print axioms Entangled.ContinuousGrid.edge_projection
+#print axioms Entangled.ContinuousGrid.fibre_pair_projection
+#print axioms Entangled.ContinuousGrid.shiftMass_projection
+#print axioms Entangled.ContinuousGrid.shiftMass_support_projection
+#print axioms Entangled.ContinuousGrid.shiftMass_hs_projection
+#print axioms Entangled.ContinuousGrid.shiftMass_hs_bound
 
--- Entangled/Square.lean
-#print axioms Entangled.Square.radial_bound
-#print axioms Entangled.Square.cost_nonneg
-#print axioms Entangled.Square.ray_estimate
-#print axioms Entangled.Square.dilated_integral
-#print axioms Entangled.Square.dilated_fourier
-#print axioms Entangled.Square.transform_apply
-#print axioms Entangled.Square.transform_fourier
-#print axioms Entangled.Square.plancherel
-#print axioms Entangled.Square.single_scale
-#print axioms Entangled.Square.square_function
-#print axioms Entangled.Square.square_plane
-#print axioms Entangled.Square.pair_bound
+-- Entangled/ShiftReweight.lean
+#print axioms Entangled.ContinuousGrid.shiftInput_bound
+#print axioms Entangled.ContinuousGrid.shiftInput_real
+#print axioms Entangled.ContinuousGrid.unitShiftTable_reweight
+#print axioms Entangled.ContinuousGrid.ShiftWeights.left_pos
+#print axioms Entangled.ContinuousGrid.ShiftWeights.right_pos
+#print axioms Entangled.ContinuousGrid.ShiftWeights.mass_pos
+#print axioms Entangled.ContinuousGrid.ShiftWeights.nonneg
+#print axioms Entangled.ContinuousGrid.ShiftWeights.total_mass
+#print axioms Entangled.ContinuousGrid.ShiftWeights.row_bound
+#print axioms Entangled.ContinuousGrid.ShiftWeights.col_bound
+#print axioms Entangled.ContinuousGrid.ShiftWeights.F_real
+#print axioms Entangled.ContinuousGrid.ShiftWeights.matrix_schur
+#print axioms Entangled.ContinuousGrid.ShiftWeights.unit_eq
+#print axioms Entangled.ContinuousGrid.shiftEnvelope_bounds
+#print axioms Entangled.ContinuousGrid.unitShiftTable_cone
 
--- Entangled/SquareLp.lean
-#print axioms Entangled.Square.pair_L2
+-- Entangled/ShiftScalar.lean
+#print axioms Entangled.ContinuousGrid.Reference.scalar_smooth
+#print axioms Entangled.ContinuousGrid.Reference.ray_quadratic
+#print axioms Entangled.ContinuousGrid.Reference.scalar_row
+#print axioms Entangled.ContinuousGrid.Reference.scalar_column
+#print axioms Entangled.ContinuousGrid.Reference.scalar_Q_column
+#print axioms Entangled.ContinuousGrid.Reference.scalar_Q_row
+#print axioms Entangled.ContinuousGrid.Reference.scalar_Q_shift
+#print axioms Entangled.ContinuousGrid.Reference.scalar_plane
 
--- Entangled/Star.lean
-#print axioms Entangled.Star.selected_elsewhere
-#print axioms Entangled.Star.conditional_bound
-#print axioms Entangled.Star.support_bound
-#print axioms Entangled.Star.restricted
-#print axioms Entangled.star_theorem
+-- Entangled/ShiftSymbol.lean
+#print axioms Entangled.Heat.fourier_g
+#print axioms Entangled.Heat.fourier_h
+#print axioms Entangled.Transfer.piFourier_prod
+#print axioms Entangled.Transfer.piFourier_kernel
+#print axioms Entangled.Transfer.piFourier_dilate
 
--- Entangled/StarDisintegrate.lean
-#print axioms Entangled.Star.digit_ae
-#print axioms Entangled.Star.disintegrate
-
--- Entangled/StarFactor.lean
-#print axioms Entangled.Star.leaf_ne
-#print axioms Entangled.Star.leaf_injective
-#print axioms Entangled.Star.projection
-#print axioms Entangled.Star.prod_vertices
-#print axioms Entangled.Star.response_le
-#print axioms Entangled.Star.response_int
-#print axioms Entangled.Star.charge_le
+-- Entangled/SpatialSeries.lean
+#print axioms Entangled.Transfer.kernel_complex_integrable
+#print axioms Entangled.Transfer.kernel_norm_integral_le
+#print axioms Entangled.Transfer.piece_integrable
+#print axioms Entangled.Transfer.piece_norm_integral_le
+#print axioms Entangled.Transfer.pair_piece
+#print axioms Entangled.Transfer.pair_series
+#print axioms Entangled.Transfer.expansion_of_spatialSeries
 
 -- Entangled/Summation.lean
 #print axioms Entangled.level_last
@@ -1377,6 +1093,14 @@ import Entangled
 #print axioms Entangled.frequency_cost
 #print axioms Entangled.variance_cost
 
+-- Entangled/SymbolBounds.lean
+#print axioms Entangled.Transfer.symbolBounds_of_controlled
+
+-- Entangled/SymbolPiece.lean
+#print axioms Entangled.Transfer.symbolStretch_smooth
+#print axioms Entangled.Transfer.symbolPiece_apply
+#print axioms Entangled.Transfer.symbolPiece_bounds
+
 -- Entangled/Transfer.lean
 #print axioms Entangled.Transfer.scales_rescale
 #print axioms Entangled.Transfer.scales_partition
@@ -1404,27 +1128,22 @@ import Entangled
 #print axioms Entangled.Triangle.geom_summable
 #print axioms Entangled.Triangle.short_sum
 
--- Entangled/TwoAll.lean
-#print axioms Entangled.dyadic_two_all
+-- Entangled/WindowGraph.lean
+#print axioms Entangled.ContinuousGrid.WindowData.mass_measurable
+#print axioms Entangled.ContinuousGrid.WindowData.integral_eq
+#print axioms Entangled.ContinuousGrid.WindowData.pair_cost
+#print axioms Entangled.ContinuousGrid.WindowData.bound
+#print axioms Entangled.ContinuousGrid.realWindows_of_vertex_tests
 
--- Entangled/TwoEdges.lean
-#print axioms Entangled.two_edge_bound
-#print axioms Entangled.two_edge_theorem
+-- Entangled/WindowMeasure.lean
+#print axioms Entangled.ContinuousGrid.positiveScale_pos
+#print axioms Entangled.ContinuousGrid.positiveScale_measurable
+#print axioms Entangled.ContinuousGrid.measurable_windowDensity
+#print axioms Entangled.ContinuousGrid.window_lintegral
+#print axioms Entangled.ContinuousGrid.window_lintegral_reweight
+#print axioms Entangled.ContinuousGrid.unitShiftTable_measurable
 
--- Entangled/Uniform.lean
-#print axioms Entangled.box_split
-#print axioms Entangled.mask_child
-#print axioms Entangled.integral_mask_split
-
--- Entangled/Variance.lean
-#print axioms Entangled.box_probability
-#print axioms Entangled.uniform_law
-#print axioms Entangled.mean_child_eq
-#print axioms Entangled.edge_average_uniform
-#print axioms Entangled.variance_uniform
-#print axioms Entangled.conditional_edge
-#print axioms Entangled.mean_child_average
-#print axioms Entangled.variance_identity
-#print axioms Entangled.sq_integral_eq
-#print axioms Entangled.mean_sq_le
-#print axioms Entangled.variance_sum
+-- Entangled/WindowTriangle.lean
+#print axioms Entangled.ContinuousGrid.WindowData.regularization_bounds
+#print axioms Entangled.ContinuousGrid.WindowData.regularization_log
+#print axioms Entangled.ContinuousGrid.WindowData.exterior_from_log

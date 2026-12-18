@@ -1,6 +1,7 @@
+$ export LEAN_NUM_THREADS=4
 $ bash scripts/cache.sh
 Current branch: HEAD
 Using cache from origin: (some leanprover-community/mathlib4)
 No files to download
-Already decompressed 3305 file(s)
+Already decompressed 3311 file(s)
 Exit status 0

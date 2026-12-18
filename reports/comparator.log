@@ -1,28 +1,17 @@
-$ LOCAL_TRUSTED_TREE=1 bash scripts/verify-comparator.sh comparator.json
+$ env LOCAL_TRUSTED_TREE=1 bash scripts/verify-comparator.sh comparator.json
 WARNING: Sandbox disabled, this run is not trustworthy.
 Resolving dependencies
 Building Challenge
-⚠ [3133/3134] Replayed Challenge
-warning: Challenge.lean:242:8: declaration uses `sorry`
-warning: Challenge.lean:251:8: declaration uses `sorry`
-warning: Challenge.lean:261:8: declaration uses `sorry`
-warning: Challenge.lean:271:8: declaration uses `sorry`
-warning: Challenge.lean:281:8: declaration uses `sorry`
-warning: Challenge.lean:288:8: declaration uses `sorry`
-warning: Challenge.lean:298:8: declaration uses `sorry`
-warning: Challenge.lean:303:8: declaration uses `sorry`
-warning: Challenge.lean:310:8: declaration uses `sorry`
-warning: Challenge.lean:315:8: declaration uses `sorry`
-warning: Challenge.lean:350:8: declaration uses `sorry`
-warning: Challenge.lean:389:8: declaration uses `sorry`
-Build completed successfully (3134 jobs).
-Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Entangled.dyadic_two_edges, Entangled.dyadic_depth, Entangled.continuous_window, Entangled.continuous_two_edges, Entangled.dyadic_from_restricted, Entangled.continuous_from_restricted, Entangled.dyadic_two_exponents, Entangled.dyadic_all_matchings, Entangled.continuous_two_general, Entangled.dyadic_all_stars, Entangled.dyadic_from_grids, Entangled.continuous_from_grids, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+⚠ [3134/3135] Replayed Challenge
+warning: Challenge.lean:194:8: declaration uses `sorry`
+Build completed successfully (3135 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Entangled.continuous_from_gaussian, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
 Building Solution
 Build completed successfully (3354 jobs).
-Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Entangled.dyadic_two_edges, Entangled.dyadic_depth, Entangled.continuous_window, Entangled.continuous_two_edges, Entangled.dyadic_from_restricted, Entangled.continuous_from_restricted, Entangled.dyadic_two_exponents, Entangled.dyadic_all_matchings, Entangled.continuous_two_general, Entangled.dyadic_all_stars, Entangled.dyadic_from_grids, Entangled.continuous_from_grids, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Entangled.continuous_from_gaussian, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
 Running con-ron kernel on solution
 con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
-con-ron: accepted 55894 declarations (--verified)
+con-ron: accepted 54795 declarations (--verified)
 con-ron kernel accepts the solution
 Running nanoda kernel on solution
 nanoda kernel accepts the solution

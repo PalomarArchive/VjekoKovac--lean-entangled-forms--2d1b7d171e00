@@ -21,7 +21,7 @@ variable {V E : Type}
 
 /-- Zero is the outside symbol and the interior symbols are shifted by one. -/
 def symbol (n m : ℕ) (x : ℝ) : Fin (m+2) :=
-  if x ∈ Ico (-(n:ℝ)) n then (Grid.tag m ((x+n)/(2*n))).succ else 0
+  if x ∈ Ico (-(n:ℝ)) n then (Grid.tag m ((x+n)/(((2:ℕ):ℝ)*n))).succ else 0
 
 def pad (m : ℕ) (U : Fin (m+1) × Fin (m+1) → ℂ) (i j : Fin (m+2)) : ℂ :=
   Fin.cases 0 (fun a => Fin.cases 0 (fun b => U (a,b)) j) i

@@ -1,6 +1,5 @@
 $ bash scripts/verify-comparator.sh comparator.json
-Resolving dependencies
-Building Challenge
-bwrap: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted
+bwrap: Can't create file /root: Read-only file system
 error: Child exited with 1
+Resolving dependencies
 Exit status 1
