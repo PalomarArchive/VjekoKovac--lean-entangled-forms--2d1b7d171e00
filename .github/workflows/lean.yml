@@ -35,6 +35,16 @@ jobs:
         run: |
           set -o pipefail
           lake build Entangled Challenge Solution 2>&1 | tee build.log
+      - name: Record the toolchain, dependencies and theorem statement
+        run: |
+          set -o pipefail
+          {
+            lean --version
+            lake --version
+            python3 scripts/check-revisions.py
+            sha256sum Challenge.lean Solution.lean comparator.json lean-toolchain lake-manifest.json
+          } | tee versions.log
+          lake env lean scripts/statement.lean 2>&1 | tee statement.log
       - name: Check axiom reports
         run: |
           set -o pipefail
@@ -58,5 +68,7 @@ jobs:
           name: lean-verification-${{ github.sha }}
           path: |
             build.log
+            versions.log
+            statement.log
             axioms.log
             comparator.log

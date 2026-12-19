@@ -1,9 +1,9 @@
 $ python3 scripts/check-entrypoints.py
 Matched 1 source theorem headers. Challenge imports only Mathlib.
-Checked imports and scanned 312 library files plus the umbrella and Solution.
+Checked imports and scanned 354 library files plus the umbrella and Solution.
 This text check supplements the compiler, axiom queries and Comparator.
 Exit status 0
 $ python3 scripts/audit.py --log reports/axioms.log
-Audited 1844 declarations, including all 1 Comparator statements.
+Audited 2023 declarations, including all 1 Comparator statements.
 Dependency union: Classical.choice, Quot.sound, propext
 Exit status 0

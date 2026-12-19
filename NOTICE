@@ -32,3 +32,11 @@ absolute continuity, translation invariance and product integration.
 The §6.2 proof replay follows scripts/replay-section43.sh.
 See blueprints/section62.md for the proof and docs/review.md for
 the independent AI checks.
+
+For §3 the proof uses the earlier finite spectral lemmas in Matrix,
+LargeBand, LargeMeeting, LargeBound and LargeSum from this repository.
+GraphShort adapts short_modes and incident_bound to integrable majorants.
+GraphHigh adapts the coordinate split in AtomTriangleSplit and the
+edge factorization in AtomTriangle. GraphCompletion uses mathlib's
+product measures, countable dense subsets and joint measurability
+for functions continuous in the spatial variable. See blueprints/section3.md.

@@ -1,6 +1,6 @@
 # Differentiation on the centre plane
 
-The goal of §6.2 in the finite-grid proof of Theorem 2 is the two estimates of §2.3. The Lean results are [star_test and join_test](../Entangled/PlaneScaleRows.lean) and [vertex_test](../Entangled/PlaneVertex.lean) in `Entangled.ContinuousGrid.WindowData`. Their hypotheses contain no graph estimate, heat bound or regularity assumption on the moving weights. The graph argument in §3 still has to use them.
+The goal of §6.2 in the finite-grid proof of Theorem 2 is the two estimates of §2.3. The Lean results are [star_test and join_test](../Entangled/PlaneScaleRows.lean) and [vertex_test](../Entangled/PlaneVertex.lean) in `Entangled.ContinuousGrid.WindowData`. Their hypotheses contain no graph estimate, heat bound or regularity assumption on the moving weights. The [graph argument in §3](section3.md) combines them for all selected pairs and triangles.
 
 ## Data and normalization
 
@@ -98,4 +98,4 @@ Change only the row variance from $2t^2$ to $t^2$. The new Gram matrix is at mos
 
 ## Scope of verification
 
-The three vertex theorems are unconditional consequences of their displayed finite-grid data. The [verification record](../docs/verification.md) distinguishes their proof replay from the Comparator check of the conditional reduction. For the remaining nonadjacent pairs and triangles see the [proof guide](proof.md).
+The three vertex theorems are consequences of their displayed finite-grid data. The [verification record](../docs/verification.md) describes the earlier separate replay of these results and the Comparator check of the full Theorem 2. See [§3](section3.md) for their use in nonadjacent pairs and triangles.

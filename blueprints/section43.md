@@ -103,4 +103,4 @@ Young's inequality gives this last bound even when $Q_{ii}=0$.
 | [resolvent_cone_errors_sup](../Entangled/MovePathIntegral.lean) | $8\mathcal B\cdot7P$ |
 | [log_cone_errors_sup](../Entangled/MoveStarWindow.lean) | $8\mathcal B\cdot((1+k)A_R+k^2B_R/2)\ell$ |
 
-These are upper bounds for nonnegative errors. Arbitrary choices of shift or velocity need no additional measurability assumption for the majorization. [Section 6.2](section62.md) proves the signed integrability, differentiation and integration by parts on the positive-variance grid. The remaining graph estimates are listed in the [proof guide](proof.md).
+These are upper bounds for nonnegative errors. Arbitrary choices of shift or velocity need no additional measurability assumption for the majorization. [Section 6.2](section62.md) proves the signed integrability, differentiation and integration by parts on the positive-variance grid. The [§3 argument](section3.md) applies the resulting vertex estimates.

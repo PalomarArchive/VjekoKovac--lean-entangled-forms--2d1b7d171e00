@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Optional proof replay of the public Plane* theorems on a trusted checkout.
-# This is independent of the statement comparison for the reduction.
+# This optional replay is separate from the comparison for Theorem 2.
 # Primitive and quotient roots follow Lean 6.25.0, Lake/CLI/Check.lean.
 set -euo pipefail
 cd "$(dirname "$0")/.."

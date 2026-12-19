@@ -13,20 +13,18 @@ Exit status 0
 $ sha256sum ../public.list ../publicMathlib.lean ../public_get.py ../public_unpack.py
 85c9b5d40074a2ef8e468af2059c1f8c3b123c5fa0896492363b9840829d9faa  ../public.list
 f1de490a1bab53da41209c73e1c3d2222602769d4fd101d8b8b2faa837280e69  ../publicMathlib.lean
-c3246491261154c2db7bf750ff310b4922e174039965120b52f7db83f5f3bd3f  ../public_get.py
+68bd1e334e4a03883437eab12f5475b804db71acdff990b51c5b2fd8c7c816b6  ../public_get.py
 64bcc63e7aa3de0f636af6b7da064efb577143af58597918e8833e00c66acf50  ../public_unpack.py
 Exit status 0
 $ wc -l ../public.list
 9031 ../public.list
 Exit status 0
 $ cat ../getPublic.log
-/workspace/scratch/be319553ebee/publiclib/../public_get.py:5: SyntaxWarning: invalid escape sequence '\.'
-  assert len(src)==9031 and all(re.fullmatch('[a-f0-9]{16}\.ltar',f) for f in files)
-Remaining release assets: 9030
+Remaining release assets: 9031
 Remaining release assets: 0
 missing 0
 Exit status 0
-$ tail -n 1 ../unpack62.log
+$ tail -n 1 ../unpack.log
 9031
 Exit status 0
 $ python3 -c from pathlib import Path

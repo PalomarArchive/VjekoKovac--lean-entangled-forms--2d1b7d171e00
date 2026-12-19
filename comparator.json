@@ -2,7 +2,7 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Entangled.continuous_from_gaussian"
+    "Entangled.continuous_graph_bound"
   ],
   "definition_names": [],
   "permitted_axioms": [

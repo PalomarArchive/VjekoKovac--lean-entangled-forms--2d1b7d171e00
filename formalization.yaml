@@ -1,66 +1,29 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
 version: "v0.4"
 project:
-  name: "Entangled singular integral forms on graphs — reduction of Theorem 2 to Gaussian tables"
+  name: "Entangled singular integral forms associated with undirected graphs — Theorem 2"
   authors: ["Vjekoslav Kovač"]
   responsible_maintainers: ["Vjekoslav Kovač"]
   license: "Apache-2.0"
   description: >-
-    Conditional reduction of Theorem 2, equation (1.7). Let G=(V,E) be finite,
-    simple and undirected with no isolated vertices, at least two edges and
-    ordered endpoints. Let N=|V|, H_F(x)=∏_{e=ij}F_e(x_i,x_j), 1<p_e<∞,
-    ∑_e 1/p_e=1 and L_i be real linear forms on ℝ² with det(L_i,L_j)≠0
-    on each edge. In all bounds P⊆V is contained in no edge.
-    Write D_T(K,F,z)=|∫_{ℝ^V} H_F(x) K(x−Lz) dx|.
-    Let g_s be the centred Gaussian density of variance s, h_s=√s ∂ₓg_s
-    and H_t^P(v)=∏_{i∈P} h_{t²}(v_i) ∏_{i∉P} g_{2t²}(v_i).
-    Assume some c,M≥0 and k>0 give
-    2^(−N/2) ∫_{a}^{b}∫_{ℝ^V}∫_{ℝ²}
-    D_t(H_t^P(·−y),F,z) dz ∏_i g_{βt²}(y_i) dy dt/t
-    ≤ M(1+β)^c s_min log(4s_max/s_min)^k
-    for every β>1, 0<a≤b and real unit-bounded tables on the 2^j by 2^j
-    equal-cell mesh of [−n,n)², extended by zero, for all integers n≥1,j≥0.
-    Here s_min and s_max are the least and greatest areas of prescribed
-    nonempty cell supports on the edges. This uniform estimate is open.
-    Under this hypothesis there is an order d such that for every B≥0
-    some C≥0 gives ∫₀^∞∫_{ℝ²} D_T(T^(−N) φ_{z,T}(·/T),F,z) dz dT/T
-    ≤ C ∏_e ‖F_e‖_{L^{p_e}(ℝ²)} uniformly in P for all complex
-    F_e∈L^{p_e}(ℝ²) and all jointly Borel measurable uniformly Schwartz
-    families with coordinatewise cancellation on P and seminorms of orders 0≤k,n≤d bounded by B. The formalization
-    proves the general-kernel expansion and the passage to arbitrary inputs.
-    Supporting results for §4.3 use real tables, a least-area edge,
-    τ=s_min/(2s_max), K=4/τ², the §6.1 cone weights m,w_a,w_b, and Gaussian
-    cell masses of variances α_i t² with 1≤α_i≤2. For the scalar energy,
-    the distinguished-edge resolvent with 0<λ·(4⁸)²≤1/4, and the trace
-    logarithm of a one- or two-block star with 0<δ≤1/2, write ℓ=1 in the
-    first two cases and ℓ=log(2/δ) in the third. Uniformly for t>0 and
-    shifts y, ∫_{ℝ²} mE dz ≤ Cℓ s_min log²(4s_max/s_min). At regular points
-    let dots vary only the weights, at scaled time and centre speeds ≤t in
-    absolute value, and set e=(|ṁ|+∑_{j=left,right}∫|ẇ_j|dν̄_j)/m using the
-    enlarged cell masses. For first and second variations A_i,Q_ii in the
-    signed cell direction given by the Gaussian average of (x_i−p_i)/(α_i t),
-    |∂(mE)|≤Cℓme and |∂(mA_i)|≤Cm(ℓe+√(ℓeQ_ii)), with the square-root
-    term unnecessary for the scalar and resolvent estimates. These bounds
-    are uniform in the mesh and cutoff apart from the displayed factors.
-    For §6.2 the real tables may have any positive integer number of equal cells
-    per axis on [−n,n), n≥1 an integer. Put H=log(4s_max/s_min), take
-    any β>0, 0<a≤b, p_i=L_i z+y_i,
-    and integrate over (a,b]×ℝ²×ℝ^V with dΛ=m dz (∏_i g_{βt²}(y_i)) dy dt/t.
-    Let μ_i(x)=γ_i(x)∫_x g_{2t²}(v−p_i)dv on every cell including the exterior,
-    with γ_i=w_i/m at each distinguished endpoint and γ_i=1 elsewhere.
-    For a selected row r set d(x)=∫_x h_{t²}(v−p_r)dv/(√2∫_x g_{2t²}(v−p_r)dv).
-    For any nonempty fixed star with neighbour set I, write M_i for its
-    row-first real kernels, with S=mU/(w_left w_right) at the distinguished
-    edge. Then ∫ ∑_{v∈cells^I}(∏_i μ_i(v_i))(∑_x μ_r(x)d(x)∏_i M_i(x,v_i))² dΛ
-    ≤ C_V(1+β)^4 s_min H^5. For each partition into one or two nonempty
-    groups A use B_i=M_i except B_i=S/K on the distinguished edge.
-    Concatenate the blocks J_A(x,y)=√μ_r(x) ∏_{i∈A}(B_i(x,y_i)√μ_i(y_i))
-    as J. For 0<δ≤1/2 the integrated trace-log Hessian
-    ∫ b^δ_{J*J}(J*diag(d)J) dΛ ≤ C_R(1+β)^3 log²(2/δ) s_min H²,
-    with b^δ_X(V)=∫_δ^∞ tr(((λI+X)⁻¹V)²) dλ.
-    Here J* denotes the transpose. Both constants depend only on G,L.
-    These vertex estimates are proved
-    without the Gaussian graph hypothesis.
+    Theorem 2, equation (1.7). Let G=(V,E) be a finite simple undirected graph
+    with no isolated vertices and at least two edges. Order the endpoints of
+    each edge and set N=|V|. Let L_i be real linear forms on ℝ² with
+    det(L_i,L_j)≠0 for every edge ij, and let 1<p_e<∞ with ∑_e 1/p_e=1.
+    There exists an integer d≥0 such that for every B≥0 there is C≥0 for
+    which the following estimate holds uniformly in P, φ and F.
+    Choose P⊆V contained in no edge. For z∈ℝ² and T>0, let φ_{z,T} be
+    complex Schwartz functions on ℝ^V with jointly Lebesgue measurable
+    evaluation in (T,z,v), all Schwartz seminorms uniformly bounded, and
+    seminorms of weight and derivative orders 0≤k,n≤d bounded by B.
+    For every z,T and i∈P require ∫_ℝ φ_{z,T}(v) dv_i=0 for every fixed
+    choice of the other coordinates. Then for arbitrary complex
+    F_e∈L^{p_e}(ℝ²), writing Lz=(L_i z)_{i∈V}, one has
+    ∫₀^∞ ∫_{ℝ²} |∫_{ℝ^V} (∏_{e=ij} F_e(x_i,x_j))
+    T^(−N) φ_{z,T}((x−Lz)/T) dx| dz dT/T ≤ C ∏_e ‖F_e‖_{L^{p_e}(ℝ²)}.
+    The proof establishes the shifted Gaussian estimate for β>1 on finite
+    real tables and positive scale windows and passes to all the stated
+    families and inputs.
 classification:
   arxiv: ["math.CA"]
   msc2020: ["42B20", "42B25"]
@@ -71,18 +34,18 @@ sources:
     id: "sha256:a650391101b3a861d60a1b2f37695ec54c01dae95a7aae7e18970a1869b1438f"
     location: "16 December 2026 manuscript, Section 1, Theorem 2, equation (1.7)"
     relationship: formalizes
-    note: "Theorem 2 is the sole target. The checked entry point proves a reduction with an explicit hypothesis."
+    note: "The continuous theorem is the sole main result of this project."
 related_formalizations:
   - relationship: independent
     id: "https://github.com/roos-j/lean-triangular/tree/9edcdf82f32466c0275ba6d67f5b37876c23ed0c"
-    note: "Related work on a particular triangular operator at the symmetric point. No result from this project is assumed."
+    note: "Related work on a particular triangular operator at the symmetric point. No result from that repository is assumed."
 status:
-  scope: "Work in progress. Theorem 2 is conditional on ContinuousGrid.GaussianBound."
+  scope: "Complete proof of the continuous estimate of Theorem 2 for arbitrary graphs satisfying its hypotheses."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
   main_results:
-    - declaration: Entangled.continuous_from_gaussian
+    - declaration: Entangled.continuous_graph_bound
       file: Solution.lean
       comparator_config: comparator.json
       sorry_count: 0
@@ -92,37 +55,37 @@ automation:
   methods:
     - method: agent
       models: ["OpenAI ChatGPT-6.3 Astra"]
-      framework: "Source proof development reported by the author in the manuscript’s AI disclosure."
-      tool_setup: "The author credits this model with producing the mathematical proofs before the Lean work."
+      framework: "Source proof development reported by the author."
+      tool_setup: "The author credits ChatGPT-6.3 Astra with producing the mathematical proofs in the manuscript before the Lean translation."
     - method: agent
       models: ["OpenAI GPT-6 (Codex)"]
-      framework: "Codex Work Mode, parallel Lean formalization, documentation and verification."
-      tool_setup: "Lean 4.35.0, mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Local Comparator with Lean, NanoDa and con-ron in trusted-tree mode. Separate three-kernel proof exports cover the 325 Move theorems of §4.3 and 555 Plane theorems of §6.2."
+      framework: "Codex Work Mode, parallel Lean formalization, proof development, documentation and verification."
+      tool_setup: "Lean 4.35.0, mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Lean Comparator with Lean, NanoDa and con-ron in local trusted-tree mode. See docs/verification.md for the isolation limitation."
     - method: agent
       models: ["OpenAI GPT-6 (Codex)"]
-      framework: "AI statement and proof reviews."
-      tool_setup: "Separate agents checked the specification, Gaussian grid reduction, Fourier estimates and §4.3 weight calculations, then the §6.2 heat argument, normalization, row tests and interpolation costs. See docs/review.md for the division of work."
+      framework: "AI statement, proof and exposition reviews."
+      tool_setup: "Separate agents checked the Mathlib-only specification against the manuscript and reviewed the analytic estimates, graph cases and completion argument. See docs/review.md."
   notes: "The formalization author is Vjekoslav Kovač. AI agents wrote the Lean code. No independent human review is claimed."
 review:
   status: "agent-reviewed"
   reviewers: ["Codex AI statement reviewer", "Codex AI analysis reviewer", "Codex AI graph reviewer"]
-  notes: "One deliberate specification placeholder in Challenge.lean is outside the solution. Only the conditional statement was compared."
+  notes: "Challenge.lean contains one deliberate specification placeholder. It is not imported by the solution or its dependencies."
 fidelity:
   divergences: >-
-    The graph estimate is an explicit hypothesis. The conclusion uses joint
-    Borel evaluation, coordinatewise cancellation and almost-everywhere
-    measurable inputs. The Fourier division argument works in frequency
-    variables. The transfer uses only β>1. Interpolation follows the kernel expansion.
-    In §4.3 a finite inverse identity sums the alternating resolvent paths.
-    The trace-log differentiation proof uses an integrated resolvent identity.
-    Section 6.2 rescales shifts by y=tu before differentiating and covers every β>0. The grid row mask is divided by √2, so the two quadratic tests are halved. These library lemmas lie outside the conditional entry point’s proof closure.
+    The proof uses real finite Gaussian tables with continuous scales and centres.
+    The transfer needs only β>1 and restores the normalization of all vertex masks.
+    In §3 the row Gram comparison controls repeated columns and the incident triangle
+    cutoff is 4⁸/K. The resolvent argument uses a finite inverse identity.
+    Section 6.2 rescales shifts by y=tu. Fourier division precedes interpolation
+    and exhaustion. Joint measurability is interpreted for the completed Lebesgue
+    product on positive scales. No Gaussian estimate is assumed.
 alignment:
   namespace: Entangled
   statements:
-    - {source: "Reduction of Theorem 2 to the restricted shifted Gaussian estimate", lean: Entangled.continuous_from_gaussian, module: Solution, status: proved}
-  remaining_goals: ["Entangled.ContinuousGrid.GaussianBound", "Entangled.TheoremTwo"]
+    - {source: "Theorem 2, equation (1.7)", lean: Entangled.continuous_graph_bound, module: Solution, status: proved}
+  remaining_goals: []
 acknowledgements: >-
   The proof uses mathlib's Schwartz and Fourier theory, Gaussian calculations,
-  product integration, Hölder inequalities, differentiation and density
-  theorems. The verification script is adapted from PalomarTemplate via
-  lean-binary-fourier. See NOTICE and blueprints/proof.md.
+  matrix and spectral theory, product integration, Hölder inequalities,
+  differentiation and density theorems. The verification script is adapted
+  from PalomarTemplate via lean-binary-fourier. See NOTICE and blueprints/proof.md.

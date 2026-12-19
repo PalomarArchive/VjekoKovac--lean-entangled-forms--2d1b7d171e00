@@ -2,7 +2,7 @@ import Solution
 import Entangled
 
 -- Solution.lean
-#print axioms Entangled.continuous_from_gaussian
+#print axioms Entangled.continuous_graph_bound
 
 -- Entangled/AtomPair.lean
 #print axioms Entangled.Atom.exclusive
@@ -253,6 +253,269 @@ import Entangled
 #print axioms Entangled.Transfer.spatialSeries_controlled
 #print axioms Entangled.Transfer.expansion_bounded
 #print axioms Entangled.ContinuousGrid.theoremTwo_of_real_windows
+
+-- Entangled/GraphArms.lean
+#print axioms Entangled.ContinuousGrid.WindowData.armsCoeff_nonneg
+#print axioms Entangled.ContinuousGrid.WindowData.cost_test
+
+-- Entangled/GraphArmsBlock.lean
+#print axioms Entangled.ContinuousGrid.Arms.chosen_touch
+#print axioms Entangled.ContinuousGrid.Arms.other_injective
+#print axioms Entangled.ContinuousGrid.Arms.other_touch
+#print axioms Entangled.ContinuousGrid.Arms.other_ne
+#print axioms Entangled.ContinuousGrid.Arms.other_none
+#print axioms Entangled.ContinuousGrid.Arms.other_some
+#print axioms Entangled.ContinuousGrid.Arms.disjoint
+
+-- Entangled/GraphArmsCost.lean
+#print axioms Entangled.Atom.Triangle.mat_transpose
+
+-- Entangled/GraphArmsMarginal.lean
+#print axioms Entangled.ContinuousGrid.Arms.left_other
+#print axioms Entangled.ContinuousGrid.Arms.right_other
+#print axioms Entangled.ContinuousGrid.Arms.left_bound
+#print axioms Entangled.ContinuousGrid.Arms.right_bound
+
+-- Entangled/GraphArmsOrder.lean
+#print axioms Entangled.ContinuousGrid.WindowData.gram_left
+#print axioms Entangled.ContinuousGrid.WindowData.gram_right
+#print axioms Entangled.ContinuousGrid.WindowData.cost_bound
+
+-- Entangled/GraphArmsOutside.lean
+#print axioms Entangled.ContinuousGrid.WindowData.arm_side_kernel
+#print axioms Entangled.ContinuousGrid.WindowData.arm_insertion
+#print axioms Entangled.ContinuousGrid.WindowData.arm_product
+#print axioms Entangled.ContinuousGrid.WindowData.arm_op
+#print axioms Entangled.ContinuousGrid.WindowData.gram_group
+#print axioms Entangled.ContinuousGrid.WindowData.gram_outside
+
+-- Entangled/GraphBands.lean
+#print axioms Entangled.ContinuousGrid.WindowData.normal_entry
+#print axioms Entangled.ContinuousGrid.WindowData.outside_entry
+#print axioms Entangled.ContinuousGrid.WindowData.six_bands
+#print axioms Entangled.ContinuousGrid.WindowData.exterior_test
+
+-- Entangled/GraphBudget.lean
+#print axioms Entangled.ContinuousGrid.highCost_nonneg
+#print axioms Entangled.ContinuousGrid.high_majorant
+#print axioms Entangled.ContinuousGrid.WindowData.cap_pos
+#print axioms Entangled.ContinuousGrid.WindowData.bandCoeff_nonneg
+#print axioms Entangled.ContinuousGrid.WindowData.shortCoeff_nonneg
+#print axioms Entangled.ContinuousGrid.WindowData.six_loss
+#print axioms Entangled.ContinuousGrid.WindowData.short_loss
+
+-- Entangled/GraphCharge.lean
+#print axioms Entangled.ContinuousGrid.WindowData.incidentCoeff_nonneg
+#print axioms Entangled.ContinuousGrid.WindowData.complementary_test
+#print axioms Entangled.ContinuousGrid.WindowData.incident_test
+
+-- Entangled/GraphCompletion.lean
+#print axioms Entangled.evaluation_set
+#print axioms Entangled.AdmissibleAE.version
+#print axioms Entangled.scaleCost_ae_eq
+#print axioms Entangled.AdmissibleAE.measurable_centers
+#print axioms Entangled.AdmissibleAE.measurable_scales
+#print axioms Entangled.theoremTwoAE_of_theoremTwo
+
+-- Entangled/GraphConclusion.lean
+#print axioms Entangled.ContinuousGrid.WindowData.graphCoeff_nonneg
+#print axioms Entangled.ContinuousGrid.WindowData.graph_tests
+#print axioms Entangled.ContinuousGrid.real_graph_windows
+#print axioms Entangled.ContinuousGrid.gaussian_bound
+
+-- Entangled/GraphGram.lean
+#print axioms Entangled.Spectral.gramOrder.join
+#print axioms Entangled.Spectral.inverse_normal
+#print axioms Entangled.Spectral.row_inverse_le
+#print axioms Entangled.Spectral.row_inverse_eq
+#print axioms Entangled.Spectral.row_inverse_order
+#print axioms Entangled.Spectral.rowDensity_transpose
+#print axioms Entangled.Spectral.rowDensity_inverse
+#print axioms Entangled.Spectral.rowDensity_order
+#print axioms Entangled.Spectral.rowHessian_gramOrder
+
+-- Entangled/GraphHigh.lean
+#print axioms Entangled.ContinuousGrid.WindowData.highA_test
+#print axioms Entangled.ContinuousGrid.WindowData.highC_test
+
+-- Entangled/GraphHighBase.lean
+#print axioms Entangled.ContinuousGrid.WindowData.highA_eq
+#print axioms Entangled.ContinuousGrid.WindowData.highC_eq
+#print axioms Entangled.ContinuousGrid.WindowData.highA_measurable
+#print axioms Entangled.ContinuousGrid.WindowData.highC_measurable
+#print axioms Entangled.ContinuousGrid.WindowData.highA_nonneg
+#print axioms Entangled.ContinuousGrid.WindowData.highC_nonneg
+
+-- Entangled/GraphHighFactor.lean
+#print axioms Entangled.Atom.Triangle.High.outside_weight
+#print axioms Entangled.Atom.Triangle.High.cycle
+#print axioms Entangled.Atom.Triangle.High.left_cycle
+#print axioms Entangled.Atom.Triangle.High.starA_eq
+#print axioms Entangled.Atom.Triangle.High.starC_eq
+
+-- Entangled/GraphHighIdent.lean
+#print axioms Entangled.Atom.Triangle.Local.high_first
+#print axioms Entangled.Atom.Triangle.Local.high_third
+
+-- Entangled/GraphHighMeasure.lean
+#print axioms Entangled.Atom.Triangle.High.two_mass
+#print axioms Entangled.Atom.Triangle.High.split_mass
+#print axioms Entangled.Atom.Triangle.High.outer_two
+#print axioms Entangled.Atom.Triangle.High.outer_block
+
+-- Entangled/GraphHighRows.lean
+#print axioms Entangled.ContinuousGrid.WindowData.high_outer
+#print axioms Entangled.ContinuousGrid.WindowData.high_omitted
+#print axioms Entangled.ContinuousGrid.WindowData.high_away
+
+-- Entangled/GraphHighStar.lean
+#print axioms Entangled.Atom.Triangle.High.side_flip
+#print axioms Entangled.Atom.Triangle.High.mat_flip
+#print axioms Entangled.Atom.Triangle.High.row_edges
+#print axioms Entangled.Atom.Triangle.High.row_expand
+#print axioms Entangled.Atom.Triangle.High.row_product
+#print axioms Entangled.Atom.Triangle.High.row_square
+
+-- Entangled/GraphInc.lean
+#print axioms Entangled.Atom.Triangle.Local.incidence_x
+#print axioms Entangled.Atom.Triangle.Local.incidence_z
+#print axioms Entangled.Atom.Triangle.Local.incidence_F
+#print axioms Entangled.Atom.Triangle.Local.incidence_J
+#print axioms Entangled.Atom.Triangle.Local.incidence_W
+#print axioms Entangled.Atom.Triangle.Local.normal_sum
+#print axioms Entangled.Atom.Triangle.Local.incidence_eq
+
+-- Entangled/GraphIncData.lean
+#print axioms Entangled.Atom.Triangle.Local.normal_bound
+#print axioms Entangled.Atom.Triangle.Local.normal_control
+#print axioms Entangled.Atom.Triangle.Local.normal_weight
+#print axioms Entangled.Atom.Triangle.Local.inside_left_mass
+#print axioms Entangled.Atom.Triangle.Local.inside_right_mass
+#print axioms Entangled.Atom.Triangle.Local.inside_marginals
+
+-- Entangled/GraphIncScale.lean
+#print axioms Entangled.Atom.Triangle.Local.normal_restore
+#print axioms Entangled.Atom.Triangle.Local.normal_except
+#print axioms Entangled.Atom.Triangle.Local.normal_mat
+#print axioms Entangled.Atom.Triangle.Local.normal_link_restore
+#print axioms Entangled.Atom.Triangle.Local.normal_third
+#print axioms Entangled.Atom.Triangle.Local.normal_multiplier_restore
+#print axioms Entangled.Atom.Triangle.Local.normal_block_restore
+#print axioms Entangled.Atom.Triangle.Local.normal_block_third
+
+-- Entangled/GraphIncWeight.lean
+#print axioms Entangled.Atom.Triangle.Local.normal_schur
+#print axioms Entangled.Atom.Triangle.Local.incWeight_le
+#print axioms Entangled.Atom.Triangle.Local.incWeight_mask
+#print axioms Entangled.Atom.Triangle.Local.incU_bound
+#print axioms Entangled.Atom.Triangle.Local.incWeight_marginal
+#print axioms Entangled.Atom.Triangle.Local.incWeight_sum
+
+-- Entangled/GraphMain.lean
+#print axioms Entangled.ContinuousGrid.WindowData.main_test
+
+-- Entangled/GraphMainAttach.lean
+#print axioms Entangled.Spectral.gram_attach
+
+-- Entangled/GraphMainBudget.lean
+#print axioms Entangled.ContinuousGrid.WindowData.mainCoeff_nonneg
+#print axioms Entangled.ContinuousGrid.WindowData.main_join_majorant
+
+-- Entangled/GraphMainMass.lean
+#print axioms Entangled.Atom.Triangle.Local.inside_marginal
+
+-- Entangled/GraphMainPoint.lean
+#print axioms Entangled.ContinuousGrid.WindowData.main_disjoint
+#print axioms Entangled.ContinuousGrid.WindowData.gram_main_attached
+#print axioms Entangled.ContinuousGrid.WindowData.main_point
+
+-- Entangled/GraphMainSingle.lean
+#print axioms Entangled.ContinuousGrid.main_arm_exists
+#print axioms Entangled.ContinuousGrid.WindowData.main_arm_kernel
+#print axioms Entangled.ContinuousGrid.WindowData.gram_main_arm
+
+-- Entangled/GraphMajorant.lean
+#print axioms Entangled.ContinuousGrid.Majorant.of_diagonal
+#print axioms Entangled.ContinuousGrid.Majorant.mono
+#print axioms Entangled.ContinuousGrid.Majorant.le
+#print axioms Entangled.ContinuousGrid.Majorant.add
+#print axioms Entangled.ContinuousGrid.Majorant.mul
+#print axioms Entangled.ContinuousGrid.Majorant.ennreal
+
+-- Entangled/GraphPair.lean
+#print axioms Entangled.ContinuousGrid.WindowData.exteriorFlag_ok
+#print axioms Entangled.ContinuousGrid.WindowData.row_outer
+#print axioms Entangled.ContinuousGrid.WindowData.pair_omit
+#print axioms Entangled.ContinuousGrid.WindowData.pair_row
+#print axioms Entangled.ContinuousGrid.WindowData.pair_test
+
+-- Entangled/GraphPairLocal.lean
+#print axioms Entangled.ContinuousGrid.WindowData.outerRow_plain
+#print axioms Entangled.ContinuousGrid.WindowData.outerRow_remove
+#print axioms Entangled.ContinuousGrid.WindowData.outerRow_left
+#print axioms Entangled.ContinuousGrid.WindowData.outerRow_right
+#print axioms Entangled.ContinuousGrid.WindowData.outerRow_cross
+
+-- Entangled/GraphPairMarginal.lean
+#print axioms Entangled.ContinuousGrid.PairMass.marginal_bound
+#print axioms Entangled.ContinuousGrid.PairMass.replaced_total
+#print axioms Entangled.ContinuousGrid.PairMass.remove_weight
+
+-- Entangled/GraphPairOuter.lean
+#print axioms Entangled.ContinuousGrid.WindowData.outerRow_nonneg
+#print axioms Entangled.ContinuousGrid.WindowData.outerRow_measurable
+
+-- Entangled/GraphPairRows.lean
+#print axioms Entangled.ContinuousGrid.WindowData.pairCoeff_nonneg
+#print axioms Entangled.ContinuousGrid.WindowData.outerRow_majorant
+#print axioms Entangled.ContinuousGrid.WindowData.outerRow_integral
+
+-- Entangled/GraphPairStar.lean
+#print axioms Entangled.ContinuousGrid.IncidentBlock.full_whole
+#print axioms Entangled.ContinuousGrid.IncidentBlock.inhabited
+#print axioms Entangled.ContinuousGrid.IncidentBlock.whole_product
+#print axioms Entangled.ContinuousGrid.WindowData.arm_updated
+#print axioms Entangled.ContinuousGrid.WindowData.whole_star_eq
+#print axioms Entangled.ContinuousGrid.WindowData.outerMass_nonneg
+#print axioms Entangled.ContinuousGrid.WindowData.outerMass_total
+#print axioms Entangled.ContinuousGrid.WindowData.outerMass_eq
+#print axioms Entangled.ContinuousGrid.WindowData.outerRow_sum
+
+-- Entangled/GraphPairWeight.lean
+#print axioms Entangled.ContinuousGrid.weighted_peel
+#print axioms Entangled.ContinuousGrid.WindowData.squareAt_nonneg
+#print axioms Entangled.ContinuousGrid.WindowData.weighted_starSquare
+
+-- Entangled/GraphReorder.lean
+#print axioms Entangled.Joined.flip
+#print axioms Entangled.Atom.Triangle.reorder
+
+-- Entangled/GraphScale.lean
+#print axioms Entangled.ContinuousGrid.WindowData.K_one
+#print axioms Entangled.ContinuousGrid.WindowData.bandScale_bounds
+#print axioms Entangled.ContinuousGrid.WindowData.exterior_band
+#print axioms Entangled.ContinuousGrid.WindowData.high_band
+#print axioms Entangled.ContinuousGrid.WindowData.bandScale_log
+#print axioms Entangled.ContinuousGrid.WindowData.band_loss
+#print axioms Entangled.ContinuousGrid.WindowData.area_ge_zero
+#print axioms Entangled.ContinuousGrid.WindowData.fifth_nonneg
+#print axioms Entangled.ContinuousGrid.WindowData.high_loss
+
+-- Entangled/GraphShort.lean
+#print axioms Entangled.Modes.short_majorized
+#print axioms Entangled.Modes.incident_majorized
+
+-- Entangled/GraphSix.lean
+#print axioms Entangled.ContinuousGrid.Arms.model_six
+#print axioms Entangled.ContinuousGrid.Arms.model_last
+#print axioms Entangled.ContinuousGrid.Arms.six_majorant
+
+-- Entangled/GraphWindows.lean
+#print axioms Entangled.ContinuousGrid.WindowData.inside_last
+#print axioms Entangled.ContinuousGrid.WindowData.inside_six
+#print axioms Entangled.ContinuousGrid.WindowData.exterior_six
+#print axioms Entangled.ContinuousGrid.WindowData.sum_exterior
+#print axioms Entangled.ContinuousGrid.WindowData.sum_incident
 
 -- Entangled/Green.lean
 #print axioms Entangled.Green.integrable_P

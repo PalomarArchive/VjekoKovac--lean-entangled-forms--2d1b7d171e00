@@ -1,0 +1,112 @@
+$ lake env lean scripts/statement.lean
+Entangled.continuous_graph_bound {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] (G : Graph V E) (L : Forms V)
+  (p : E → ℝ) : TheoremTwoAE G L p
+def Entangled.TheoremTwoAE : {V E : Type} →
+  [Fintype V] → [DecidableEq V] → [inst : Fintype E] → Graph V E → Forms V → (E → ℝ) → Prop :=
+fun {V E} [Fintype V] [DecidableEq V] [Fintype E] G L p =>
+  Transverse G L →
+    Holder p →
+      ∃ d,
+        ∀ (B : ℝ),
+          0 ≤ B →
+            ∃ C,
+              0 ≤ C ∧
+                ∀ (P : Set V),
+                  Selected G P →
+                    ∀ (φ : Family V),
+                      AdmissibleAE P φ →
+                        Controlled φ d B →
+                          ∀ (F : E → Plane → ℂ),
+                            Inputs p F MeasureTheory.volume →
+                              continuousCost G L φ F (Set.Ioi 0) ≤
+                                ENNReal.ofReal C * normProduct p F MeasureTheory.volume
+structure Entangled.Graph (V E : Type) [Fintype E] : Type
+number of parameters: 3
+fields:
+  Entangled.Graph.left : E → V
+  Entangled.Graph.right : E → V
+  Entangled.Graph.distinct : ∀ (e : E), self.left e ≠ self.right e
+  Entangled.Graph.simple : Function.Injective fun e => {self.left e, self.right e}
+  Entangled.Graph.incident : ∀ (i : V), ∃ e, i = self.left e ∨ i = self.right e
+  Entangled.Graph.many : 2 ≤ Fintype.card E
+constructor:
+  Entangled.Graph.mk {V E : Type} [Fintype E] (left right : E → V) (distinct : ∀ (e : E), left e ≠ right e)
+    (simple : Function.Injective fun e => {left e, right e}) (incident : ∀ (i : V), ∃ e, i = left e ∨ i = right e)
+    (many : 2 ≤ Fintype.card E) : Graph V E
+def Entangled.Selected : {V E : Type} → [inst : Fintype E] → Graph V E → Set V → Prop :=
+fun {V E} [Fintype E] G P => ∀ (e : E), ¬P ⊆ {G.left e, G.right e}
+structure Entangled.Holder {E : Type} [Fintype E] (p : E → ℝ) : Prop
+number of parameters: 3
+fields:
+  Entangled.Holder.interior : ∀ (e : E), 1 < p e
+  Entangled.Holder.total : ∑ e, 1 / p e = 1
+constructor:
+  Entangled.Holder.mk {E : Type} [Fintype E] {p : E → ℝ} (interior : ∀ (e : E), 1 < p e) (total : ∑ e, 1 / p e = 1) :
+    Holder p
+@[reducible] def Entangled.Forms : Type → Type :=
+fun V => V → Plane →ₗ[ℝ] ℝ
+def Entangled.edgeMap : {V E : Type} → [inst : Fintype E] → Graph V E → Forms V → E → Plane →ₗ[ℝ] Plane :=
+fun {V E} [Fintype E] G L e => (L (G.left e)).prod (L (G.right e))
+def Entangled.Transverse : {V E : Type} → [inst : Fintype E] → Graph V E → Forms V → Prop :=
+fun {V E} [Fintype E] G L => ∀ (e : E), LinearMap.det (edgeMap G L e) ≠ 0
+@[reducible] def Entangled.Family : (V : Type) → [Fintype V] → Type :=
+fun V [Fintype V] => Plane → ℝ → SchwartzMap (V → ℝ) ℂ
+structure Entangled.AdmissibleAE {V : Type} [Fintype V] [DecidableEq V] (P : Set V) (φ : Family V) : Prop
+number of parameters: 5
+fields:
+  Entangled.AdmissibleAE.joint : AEMeasurable (fun u => (φ u.1.2 u.1.1) u.2)
+      (((MeasureTheory.volume.restrict (Set.Ioi 0)).prod MeasureTheory.volume).prod MeasureTheory.volume)
+  Entangled.AdmissibleAE.bounded : ∀ (k n : ℕ),
+      ∃ B, ∀ (z : Plane) (T : ℝ), 0 < T → (SchwartzMap.seminorm ℝ k n) (φ z T) ≤ B
+  Entangled.AdmissibleAE.cancel : ∀ (z : Plane) (T : ℝ),
+      0 < T → ∀ i ∈ P, ∀ (v : V → ℝ), ∫ (s : ℝ), (φ z T) (Function.update v i s) = 0
+constructor:
+  Entangled.AdmissibleAE.mk {V : Type} [Fintype V] [DecidableEq V] {P : Set V} {φ : Family V}
+    (joint :
+      AEMeasurable (fun u => (φ u.1.2 u.1.1) u.2)
+        (((MeasureTheory.volume.restrict (Set.Ioi 0)).prod MeasureTheory.volume).prod MeasureTheory.volume))
+    (bounded : ∀ (k n : ℕ), ∃ B, ∀ (z : Plane) (T : ℝ), 0 < T → (SchwartzMap.seminorm ℝ k n) (φ z T) ≤ B)
+    (cancel : ∀ (z : Plane) (T : ℝ), 0 < T → ∀ i ∈ P, ∀ (v : V → ℝ), ∫ (s : ℝ), (φ z T) (Function.update v i s) = 0) :
+    AdmissibleAE P φ
+def Entangled.Controlled : {V : Type} → [inst : Fintype V] → Family V → ℕ → ℝ → Prop :=
+fun {V} [Fintype V] φ d B => ∀ k ≤ d, ∀ n ≤ d, ∀ (z : Plane) (T : ℝ), 0 < T → (SchwartzMap.seminorm ℝ k n) (φ z T) ≤ B
+def Entangled.Inputs : {E : Type} → (E → ℝ) → (E → Plane → ℂ) → MeasureTheory.Measure Plane → Prop :=
+fun {E} p F μ => ∀ (e : E), MeasureTheory.MemLp (F e) (ENNReal.ofReal (p e)) μ
+def Entangled.edge : {V E : Type} → [inst : Fintype E] → Graph V E → E → (V → ℝ) → Plane :=
+fun {V E} [Fintype E] G e x => (x (G.left e), x (G.right e))
+def Entangled.graphProduct : {V E : Type} → [inst : Fintype E] → Graph V E → (E → Plane → ℂ) → (V → ℝ) → ℂ :=
+fun {V E} [Fintype E] G F x => ∏ e, F e (edge G e x)
+def Entangled.center : {V : Type} → Forms V → Plane → V → ℝ :=
+fun {V} L z i => (L i) z
+def Entangled.localForm : {V E : Type} →
+  [inst : Fintype V] →
+    [inst_1 : Fintype E] → Graph V E → Forms V → Family V → (E → Plane → ℂ) → Plane → ℝ → (V → ℝ) → ℂ :=
+fun {V E} [Fintype V] [Fintype E] G L φ F z T x =>
+  (T ^ Fintype.card V)⁻¹ • (graphProduct G F x * (φ z T) (T⁻¹ • (x - center L z)))
+def Entangled.absIntegral : {X : Type} → [inst : MeasurableSpace X] → MeasureTheory.Measure X → (X → ℂ) → ENNReal :=
+fun {X} [MeasurableSpace X] μ f => if MeasureTheory.Integrable f μ then ‖∫ (x : X), f x ∂μ‖ₑ else ⊤
+def Entangled.scaleCost : {V E : Type} →
+  [inst : Fintype V] → [inst_1 : Fintype E] → Graph V E → Forms V → Family V → (E → Plane → ℂ) → ℝ → ENNReal :=
+fun {V E} [Fintype V] [Fintype E] G L φ F T => ∫⁻ (z : Plane), absIntegral MeasureTheory.volume (localForm G L φ F z T)
+def Entangled.continuousCost : {V E : Type} →
+  [inst : Fintype V] → [inst_1 : Fintype E] → Graph V E → Forms V → Family V → (E → Plane → ℂ) → Set ℝ → ENNReal :=
+fun {V E} [Fintype V] [Fintype E] G L φ F s => ∫⁻ (T : ℝ) in s, scaleCost G L φ F T * ENNReal.ofReal T⁻¹
+def Entangled.normProduct : {E : Type} →
+  [Fintype E] → (E → ℝ) → (E → Plane → ℂ) → MeasureTheory.Measure Plane → ENNReal :=
+fun {E} [Fintype E] p F μ => ∏ e, MeasureTheory.eLpNorm (F e) (ENNReal.ofReal (p e)) μ
+Entangled.ContinuousGrid.real_graph_windows {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [Nonempty E]
+  (G : Graph V E) (L : Forms V) (ht : Transverse G L) (P : Set V) (hp : Selected G P) :
+  ContinuousGrid.RealWindows G P L 4 (ContinuousGrid.WindowData.graphCoeff G L) 5
+Entangled.ContinuousGrid.gaussian_bound {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] (G : Graph V E)
+  (L : Forms V) (ht : Transverse G L) : ContinuousGrid.GaussianBound G L
+Entangled.AdmissibleAE.measurable_centers {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] {P : Set V}
+  {φ : Family V} (G : Graph V E) (L : Forms V) (ht : Transverse G L) {p : E → ℝ} (F : E → Plane → ℂ)
+  (hF : Inputs p F MeasureTheory.volume) (h : AdmissibleAE P φ) :
+  ∀ᵐ (T : ℝ) ∂MeasureTheory.volume.restrict (Set.Ioi 0),
+    AEMeasurable (fun z => absIntegral MeasureTheory.volume (localForm G L φ F z T)) MeasureTheory.volume
+Entangled.AdmissibleAE.measurable_scales {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] {P : Set V} {φ : Family V}
+  (G : Graph V E) (L : Forms V) (ht : Transverse G L) {p : E → ℝ} (F : E → Plane → ℂ)
+  (hF : Inputs p F MeasureTheory.volume) (h : AdmissibleAE P φ) :
+  AEMeasurable (fun T => scaleCost G L φ F T * ENNReal.ofReal T⁻¹) (MeasureTheory.volume.restrict (Set.Ioi 0))
+'Entangled.continuous_graph_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit status 0

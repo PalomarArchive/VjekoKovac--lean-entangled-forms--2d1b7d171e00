@@ -6,15 +6,20 @@ The reference is Vjekoslav Kovač, *Entangled singular integral forms associated
 
 ## Statement fidelity
 
-An AI reviewer who did not write the independent specification compared [Challenge.lean](../Challenge.lean) with manuscript lines 53–75, 190–218, 349–383, 413–425 and 509–518. The final file hash is `2ce0ef82c4a594f6e31a5b6801e7c1a5022a8c98239adba971ea8ef43e25b9cd`.
+Several AI reviewers who did not write [Challenge.lean](../Challenge.lean) compared its final SHA-256 `ba994e0a456dd52a05b45f67a3a82149aeb100b531f16a68fe7b85c577a54936` with manuscript lines 53–75 and 190–218. The [elaborated solution statement](../reports/statement.log) gives the Lean definitions.
 
-- Graph finiteness, no loops or parallel unordered edges, no isolated vertices, at least two edges and ordered arguments are present. Selection excludes containment in each individual edge. Only endpoints of an edge must be transverse.
-- The full open Hölder range and complex input spaces survive the reduction. The local modulus is outside the inner integral. An undefined Bochner integral cannot contribute a spurious zero because `absIntegral` assigns infinity to nonintegrable inputs.
-- The conclusion includes every centre and all positive scales in the outer integrals. Kernels may depend on both parameters with no smooth dependence between them. The finite order precedes the bound, the constant, the selection, the family and the inputs. Joint kernel evaluation uses the Borel measurable structure. An upgrade from completed-Lebesgue-only joint measurability was not proved.
-- The estimate on real tables explicitly quantifies over $\beta>1$, all prescribed nonempty supports and all positive finite windows. It uses a factor $2^{-|V|/2}$ from normalizing every mask. The proof of the complex extension restores the normalization and allows another $2^{|E|}$ for the input decomposition.
-- The implication contains one extra mathematical premise. Its conclusion has the scope of (1.7). The reduced premise is only the portion of Proposition 3 used in this argument.
+| Source condition or conclusion | Formalization and review |
+| --- | --- |
+| Finite simple undirected graph | `Graph` indexes ordered arguments while testing simplicity on unordered endpoint sets. Distinctness excludes loops. Every vertex is incident to an edge and there are at least two edges. |
+| Selection | `Selected` means $P$ is contained in no single edge. The choice may vary after the constant. |
+| Forms and exponents | `Transverse` tests only the determinants on edges. `Holder` uses real exponents strictly greater than one with reciprocal sum one. |
+| Inputs | `Inputs` asks for complex-valued functions in the corresponding $L^p$ spaces for Lebesgue measure. The product uses the stated argument order, without conjugation. |
+| Kernels | `AdmissibleAE` takes jointly Lebesgue measurable evaluation on the positive scales. Each kernel is Schwartz, and every seminorm is uniformly bounded. Cancellation holds for each selected coordinate with all others fixed, at every parameter pair. |
+| Dependence of constants | `TheoremTwoAE` chooses $d$ before the common seminorm bound $B$, then $C$ before $P$, the family and the edge inputs. `Controlled` requires both indices in the range from zero to $d$. |
+| Local and outer integrals | `localForm` uses $T^{-N}$ and $(x-Lz)/T$. The modulus is outside the entire $x$ integral and inside both positive outer integrals. `absIntegral` assigns infinity to nonintegrable inputs. `continuousCost` uses $dz\,dT/T$ over the whole plane and all positive scales. |
+| Extra assumptions | The solution proves the required Gaussian estimate. No shift, support, cutoff, finite-window or graph-test premise appears in the main statement. |
 
-The reviewer rechecked the explicit nonemptiness proof, universe and argument binders, and the natural-number casts used to align the independent specification with the solution. Earlier Comparator attempts had detected generated helper-name mismatches. The final replay accepted the reviewed revision.
+Reviewers inspected the common full-measure parameter set in [GraphCompletion](../Entangled/GraphCompletion.lean), its use of continuity on a dense set, zero extension and the two outer measurability lemmas. No pointwise cancellation is lost by selecting a version of the entire kernel. [Parameters](../Entangled/Parameters.lean) also proves inner integrability under the graph hypotheses.
 
 ## Analytic proof
 
@@ -24,9 +29,15 @@ A separate AI reviewer inspected `ShiftForward`, `ShiftSymbol`, `FrequencyLimit`
 
 An AI review of `WindowMeasure`, `WindowGraph` and `ShiftReweight` checked the placement of the normalizer, shift density and scale factor, the real mask convention and the identity with the original distinguished kernel. The reviewer also compared the finite-grid and full-input statements. That reviewer's work on `RealShift` was a self-review.
 
-The integrated pair and triangle estimates remain open. In particular, `WindowData.VertexTests` asks for the reweighted integral itself in the triangle branch. The separate exterior summation lemma requires bounds on the measurable unprojected Hessians. The pointwise chain rules hold for fixed weights under their displayed differentiability hypotheses. The quantitative weight estimates now cover the three continuous functionals. The new §6.2 results supply the individual measurable vertex estimates. The graph configurations still require their own finite reindexing and summation proofs.
+The final §3 reviews covered the passage from these local data to the full arbitrary-graph inequality. The [§3 guide](../blueprints/section3.md) records the quantitative changes to the paper's argument.
 
-The proof guide separates these open steps from the unconditional kernel expansion and the checked implication. The project should be described as a reduction until the extra Gaussian premise has been removed.
+- A reviewer of the pair reduction checked the injective list of neighbours, probability replacement of omitted coordinates, both orientations of the Schur marginal and the case where the two distinguished endpoints are in opposite blocks. The high-mode estimates use the same integrated row bound.
+- A separate reading of the Gram comparison and triangle blocks checked the normal equation for the inverse quadratic form, the use of the Gram bound twice and the factor $M^2$. No lower bound on an individual atom or choice of measurable singular vectors is needed.
+- The incidence review checked $S/K$, restoration of exactly one factor of $K$, and the assignment to the first mask or the third side according to the position of the edge. For an internal edge its normalized operator norm is at most $4^8/K$. For one endpoint, the other large side is treated by a separate projected estimate.
+- Reviewers checked the six Hessian permutations, the common regularization $2^{-2j-2}/K^3$ and the logarithmic bound $10(H+j)$. The proof uses integrable majorants before Tonelli. The product of the incident threshold and $K$ equals $4^8$, and every cost is absorbed by the same fifth logarithmic power.
+- A final independent AI reading compared `GraphWindows`, `GraphBands`, `GraphCharge`, `GraphConclusion`, the public entry point and the metadata with Theorem 2. It checked the maximum over configurations, uniformity in all table and window data and elimination of the Gaussian premise. Review feedback clarified the auxiliary variance range and replaced obsolete references to unfinished graph work.
+
+The manuscript's dyadic theorem and the standalone shift law at zero variance are outside the main claim. The continuous transfer needs only $\beta>1$.
 
 ## Independent AI review of the §4.3 additions
 
@@ -50,4 +61,4 @@ The source locations are the two star tests of §2.3 and lines 1538–1713 of th
 - A separate final reading of the eight modules giving the row, interpolation and finite-sum conclusions checked the quantifiers for the partition, the original $S$ in the second test and the product of masses. Distinct incident edges have distinct neighbours by simplicity. The reviewer found no missing factor. The guide spells out the mask normalization, the factor carried by the graph measure and the restriction to positive shift variance.
 - An additional AI reviewer read the new window measurability and real-integral modules and the §6.2 guide against the paper. The review confirmed the use of the original law, the two partition cases of the first estimate, and the conversion to real integrals.
 
-The checked conclusions are the positive-variance finite-grid vertex tests. They leave the integrated pair and triangle estimates open. The standalone Gaussian assertion at zero variance is outside this development. The transfer to Theorem 2 requires only $\beta>1$.
+The checked conclusions are the positive-variance finite-grid vertex tests. Their subsequent use in the integrated pair and triangle estimates is reviewed above. The standalone Gaussian assertion at zero variance is outside this development. The transfer to Theorem 2 requires only $\beta>1$.
