@@ -6,7 +6,7 @@ public import Entangled.RealWindows
 /-!
 # General kernels from Gaussian tests on finite tables
 
-In the proof of (1.7), the coefficients of the Gaussian expansion
+In the proof of the continuous graph bound, the coefficients of the Gaussian expansion
 can be chosen separately at each center and positive scale. Their
 uniform majorant depends on finitely many Schwartz seminorms, even
 when the center and scale dependence is only measurable.
@@ -63,7 +63,7 @@ def GaussianBound (G : Graph V E) (L : Forms V) : Prop :=
   letI : Nonempty E := Fintype.card_pos_iff.mp (lt_of_lt_of_le (Nat.zero_lt_succ 1) G.many)
   ∃ c M k : ℝ, 0 ≤ c ∧ 0 ≤ M ∧ 0 < k ∧ ∀ P, Selected G P → RealWindows G P L c M k
 
-/-- The full conclusion of Theorem 2 from just the real finite-window
+/-- The full continuous graph bound from just the real finite-window
 Gaussian estimate. No series or smooth approximation hypotheses remain. -/
 theorem theoremTwo_of_real_windows (G : Graph V E) (L : Forms V) (p : E → ℝ)
     (h : Transverse G L → Holder p → GaussianBound G L) :

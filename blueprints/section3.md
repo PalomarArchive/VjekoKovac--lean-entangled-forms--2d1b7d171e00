@@ -11,7 +11,7 @@ $$
 K=4/\tau^2,\qquad B=4^8,\qquad M=B^{N+1}.
 $$
 
-Here $B$ bounds each vertex mass and both Schur marginals. It is unrelated to the bound on Schwartz seminorms in Theorem 2. We have $H\ge1$, $K\ge2$ and $\log K=2H$. The normalized local masks $\sigma_i$ have modulus at most one. Every edge table is bounded by one except for the reweighted distinguished kernel $S$, which has modulus at most $K$. Its row and column integrals against the adjacent vertex measures are at most $B$. The measure $d\Lambda$ includes the normalizer, shift density and $dt/t$.
+Here $B$ bounds each vertex mass and both Schur marginals. It is unrelated to the bound on Schwartz seminorms in the continuous graph bound. We have $H\ge1$, $K\ge2$ and $\log K=2H$. The normalized local masks $\sigma_i$ have modulus at most one. Every edge table is bounded by one except for the reweighted distinguished kernel $S$, which has modulus at most $K$. Its row and column integrals against the adjacent vertex measures are at most $B$. The measure $d\Lambda$ includes the normalizer, shift density and $dt/t$.
 
 At one parameter value the graph contraction is the finite sum
 
@@ -86,7 +86,7 @@ Indeed $H+j\le H(1+j)$ and $K(B/K)=B$. [GraphBudget](../Entangled/GraphBudget.le
 
 [GraphReorder](../Entangled/GraphReorder.lean) chooses $r$ incident to $e_0$ and $s$ off it. In [GraphInc](../Entangled/GraphInc.lean) the factor $K$ is restored in $Z$ if $e_0=rt$, or in the first vertex multiplier if the edge leaves $r$ for an exterior vertex $k$. The product of the two restoration factors is exactly $K$. The resulting charge is the original $\mathcal L$.
 
-Use the common threshold $B/K$ for the high and low modes. The manuscript starts its complementary projection at $1/(2K)$. The formalized bound applies at any positive threshold satisfying the displayed regularization inequality and, in the internal case, the Schur bound on $Z$. Here $\|S/K\|_{\mathrm{op}}\le B/K$, so the entire normalized third matrix is retained in that case.
+Use the common threshold $B/K$ for the high and low modes. The formalized bound applies at any positive threshold satisfying the displayed regularization inequality and, in the internal case, the Schur bound on $Z$. Here $\|S/K\|_{\mathrm{op}}\le B/K$, so the entire normalized third matrix is retained in that case.
 
 [LargeBound](../Entangled/LargeBound.lean) separates the first two complementary projections and, for an edge leaving the triangle, the large singular values of $Z$. [GraphHighIdent](../Entangled/GraphHighIdent.lean) identifies the two high-mode energies with the original row squares. At vertex $t$, when $e_0$ runs from $r$ to an outside vertex $k$, the row square retains one factor $|S(r,k)|$. [GraphHigh](../Entangled/GraphHigh.lean) bounds both by $C_P(1+\beta)^4s_0H^5$. The two Hessians at $\delta_0$ use [GraphMain](../Entangled/GraphMain.lean) and [GraphArms](../Entangled/GraphArms.lean). With $A=10^4 C_A$, [GraphCharge](../Entangled/GraphCharge.lean) obtains the coefficient
 

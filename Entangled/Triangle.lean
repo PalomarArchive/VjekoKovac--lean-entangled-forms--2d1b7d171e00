@@ -7,13 +7,12 @@ public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
 /-!
 # The small singular values of a selected triangle
 
-Section 3.3, equations (3.4) and (3.5) of V. Kovač,
-*Entangled singular integral forms associated with undirected graphs*.
+The low-mode estimates in the triangle argument (§3.3).
 
 The local estimate works in real singular coordinates after the reduction
 to real inputs. Outside parameters are held fixed. The two endpoint families
 are expressed in orthonormal columns of the two left singular systems.
-The energies on the right are the retained terms of (3.3).
+The energies on the right are the terms of the weighted block bound on the retained indices.
 
 The last theorem handles the three edge changes and their summation for a
 general outer measure, assuming the integrated bounds on the changes.
@@ -29,7 +28,7 @@ section Coordinates
 
 variable {B I J L : Type*} [Fintype B] [Fintype I] [Fintype J] [Fintype L]
 
-/-- At fixed outside variables these are the two kinds of factors in (3.5).
+/-- At fixed outside variables these are the two endpoint factors of the triangle.
 The coefficients P i j already include the retained singular value of A. -/
 def endpoint (X : B → J → ℝ) (P : I → J → ℝ) (i : I) (b : B) : ℝ :=
   ∑ j, P i j * X b j
@@ -60,7 +59,7 @@ theorem endpoint_sq [DecidableEq J] (X : B → J → ℝ) (P : I → J → ℝ)
       intro j _
       rw [← Finset.mul_sum, hc, sq]
 
-/-- The part of the denominator sum (3.3) indexed by the retained modes.
+/-- The part of the denominator sum indexed by the retained modes.
 The coupling of the two full edges has entry s i * P i j. -/
 def energy (K δ : ℝ) (s : I → ℝ) (a : J → ℝ) (P : I → J → ℝ) : ℝ :=
   ∑ i, ∑ j, (s i * P i j) ^ 2 / (K * δ + s i ^ 2 + a j ^ 2)
@@ -166,7 +165,7 @@ theorem endpoint_coupling (a : J → ℝ) (U : A → I → ℝ) (X : B → J →
   intro j _
   ring
 
-/-- Identity (3.5) inserted into the triangle contraction. -/
+/-- Expansion of the endpoint factors in the triangle contraction. -/
 theorem contraction_eq_band (s : I → ℝ) (a : J → ℝ) (c : L → ℝ)
     (U : A → I → ℝ) (V : C → I → ℝ) (X : B → J → ℝ) (Y : B → L → ℝ)
     (R : A → J → ℝ) (T : C → L → ℝ) (DA : A → ℝ) (DB : B → ℝ) (DC : C → ℝ) :
@@ -226,7 +225,7 @@ variable {H G A B C I J L : Type*}
   [Fintype H] [Fintype G] [Fintype A] [Fintype B] [Fintype C]
   [Fintype I] [Fintype J] [Fintype L]
 
-/-- Hypotheses on the retained entries from (3.2), in the coordinates of (3.3).
+/-- Hypotheses on the retained entries in singular coordinates.
 The two Bessel bounds are uniform over one outside group each. The total
 budget includes the outside marginals of the two main terms and the ordinary
 product-measure integral of the error. -/
@@ -241,7 +240,7 @@ def Split (δ M : ℝ) (μ : H → ℝ) (ν : G → ℝ) (s : I → ℝ) (a : J 
     M * (∑ k, ν k * T k) + M * (∑ h, μ h * R h) +
       (∑ h, μ h * ∑ k, ν k * ∑ i, ∑ j, e h k i j ^ 2) ≤ budget
 
-/-- Apply the weighted block bound (3.3) to exactly the retained entries. -/
+/-- Apply the weighted block bound to exactly the retained entries. -/
 theorem weighted_energy {δ K M budget : ℝ} (hd : 0 < δ) (hK : 0 < K)
     (μ : H → ℝ) (ν : G → ℝ) (w : H → G → ℝ)
     (hμ : ∀ h, 0 ≤ μ h) (hν : ∀ k, 0 ≤ ν k) (hw : ∀ h k, 0 ≤ w h k)
@@ -261,7 +260,7 @@ theorem weighted_energy {δ K M budget : ℝ} (hd : 0 < δ) (hK : 0 < K)
 
 /-- Local triangle contraction integrated over both outside groups. The
 constant is independent of the number of cells and retained singular values.
-This uses (3.3) twice with the two sets of factor witnesses supplied by Split. -/
+This uses the weighted block bound twice with the two sets of factor witnesses supplied by Split. -/
 theorem weighted_contraction [DecidableEq J] [DecidableEq L]
     {δ K M ℓ D Ea Ec : ℝ} (hd : 0 < δ) (hK : 0 < K)
     (hd' : K * δ ≤ ℓ ^ 2) (hl : 0 < ℓ) (hD : 0 ≤ D)
@@ -344,7 +343,7 @@ theorem geom_summable (d : ℕ) : Summable (geom d) := by
   rw [Nat.cast_add, Nat.cast_one, pow_succ]
   ring
 
-/-- Scale summation in (3.4) for measurable integrated changes. The coefficient C
+/-- Scale summation for measurable integrated changes. The coefficient C
 absorbs the three edge choices and the two vertex bounds. H may include the
 initial logarithm. No common cutoff in the outer variable is assumed. -/
 theorem short_sum {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)

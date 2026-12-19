@@ -1,12 +1,12 @@
-# §4.3 for Theorem 2 on the finite Gaussian grid
+# §4.3. Moving weights on the finite Gaussian grid
 
-The paper's continuous estimates have three parts. The first bounds the functional at each boundary scale. The second differentiates the weighted functional. The third differentiates its first measure variation. All three are needed because the functional and its first variation occur in different integrations by parts in §6.2.
+The continuous estimates have three parts. The first bounds the functional at each boundary scale. The second differentiates the weighted functional. The third differentiates its first measure variation. All three are needed because the functional and its first variation occur in different integrations by parts in §6.2.
 
 ## Domain and conventions
 
 Use the real-table reduction in [the main proof guide](proof.md). The graph has finitely many vertices and edges, is simple and has transverse forms on each edge. Each real edge table on the finite square mesh has absolute value at most one, vanishes off its prescribed support and is extended by zero. Some APIs use the real parts of complex tables and dominate them by the complex modulus. The grid includes the exterior cell. Take a positive box radius, $t>0$, any shift $y\in\mathbb R^V$, $p_i=L_i z+y_i$ and independent $1\le\alpha_i\le2$. The estimates are uniform in these parameters.
 
-At a least-area edge $ab$, write $s_0,s_*$ for the least and greatest support areas, both positive. Put $\tau=s_0/(2s_*)$, $K=4/\tau^2$ and $H=\log(4s_*/s_0)$. The upper bound on the normalizer is $m\le1$. The lower bounds are $m\ge\tau$ and $w_a,w_b\ge\tau/2$. In the Lean code `M` denotes the paper's $m$ and the natural number `m` in a grid index is a mesh parameter.
+At a least-area edge $ab$, write $s_0,s_*$ for the least and greatest support areas, both positive. Put $\tau=s_0/(2s_*)$, $K=4/\tau^2$ and $H=\log(4s_*/s_0)$. The upper bound on the normalizer is $m\le1$. The lower bounds are $m\ge\tau$ and $w_a,w_b\ge\tau/2$. In the Lean code `M` denotes the normalizer $m$ and the natural number `m` in a grid index is a mesh parameter.
 
 The mass $\nu_i$ of a cell is its Gaussian integral at variance $\alpha_i t^2$, and $\bar\nu_i$ uses $\tfrac52t^{-1}(1+|x-p_i|/t)^{-6}$. The insertion $Z_i$ is the Gaussian cell average of $(x-p_i)/(\alpha_i t)$. Both the exterior cell and the interior cells are included. Put $D=4^8$. The checked domination is $(1+Z_i^2)\nu_i\le D\bar\nu_i$. On inactive vertices set $w_i=m$, so $\gamma_i=w_i/m$ always gives $\mu_i=\gamma_i\nu_i$. The original distinguished kernel is $S=mU_{ab}/(w_aw_b)$. Only the bounded product uses $S/K$.
 
@@ -60,7 +60,7 @@ For a fixed kernel $|F|\le1$ the energy is $\sum_b\mu_i(b)(\sum_a\mu_r(a)F(a,b))
 
 Use the cell matrices $S,C$ with square roots of the base measures included, $X=SS^\mathsf T$, $Y=CC^\mathsf T$ and $E_\lambda=\mathrm{tr}(YX(I-\lambda X)^{-1})$. The motion estimate uses $0<\lambda D^2\le1/4$. The auxiliary arms avoid both endpoints, as follows from simplicity for ordinary incident edges. Their product may be empty.
 
-The paper sums alternating paths. The implementation uses the same Schur estimates and sums the paths by an inverse identity. For the two endpoints $i,j$ in the chosen orientation, set $a=w_i(0)/w_i(s)$ and $b=w_j(s)/w_j(0)$. Solve
+An inverse identity sums the alternating paths under the Schur bounds. For the two endpoints $i,j$ in the chosen orientation, set $a=w_i(0)/w_i(s)$ and $b=w_j(s)/w_j(0)$. Solve
 
 $$
 (\mathrm{diag}(b)-\lambda S^\mathsf T\mathrm{diag}(a)S)W=S^\mathsf T C.

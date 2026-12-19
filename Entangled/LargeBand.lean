@@ -99,7 +99,7 @@ theorem band_identity (F : Matrix B A ℝ) (J : Matrix B C ℝ) (Z : Matrix A C 
   rw [h₁, ← move_high, transpose_mul, hw, transpose_transpose, ← Matrix.mul_assoc, form]
   rw [Matrix.mul_assoc, band_annihilates _ ht hl, Matrix.mul_zero]
 
-/-- A direct estimate for (3.5) on one band. Endpoint factors are evaluated
+/-- A direct estimate for the endpoint factors on one band. Endpoint factors are evaluated
 with the original full high-edge projection. -/
 theorem band_pointwise (F : Matrix B A ℝ) (J : Matrix B C ℝ) (Z : Matrix A C ℝ)
     (X : Matrix A A ℝ) (Y : Matrix B B ℝ) (W : Matrix C C ℝ)

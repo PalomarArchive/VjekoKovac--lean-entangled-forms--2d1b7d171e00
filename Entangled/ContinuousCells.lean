@@ -101,7 +101,7 @@ theorem table_eq (n m : ℕ) (G : Graph V E) (L : Forms V) (φ : Family V)
 
 /-- For every assignment on the other coordinates, the full sum along
 one selected coordinate is zero. This uses precisely the fibrewise
-cancellation of the paper, without a factorization hypothesis. -/
+cancellation hypothesis, without a factorization hypothesis. -/
 theorem kernelMass_cancel (n m : ℕ) (L : Forms V) (φ : Family V)
     {P : Set V} (hφ : Admissible P φ) (z : Plane) {T : ℝ} (hT : 0 < T)
     (i : V) (hi : i ∈ P) (a : V → Fin (m+2)) :

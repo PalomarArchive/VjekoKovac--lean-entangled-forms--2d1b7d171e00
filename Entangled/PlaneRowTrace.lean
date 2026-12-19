@@ -77,7 +77,7 @@ theorem heatOp_same (K : ℝ) :
       (A.heatOp W K (W.massAt (rowVariance r))) :=
   W.same_block A.other A.other_ne_row (A.kernel W K)
 
-/-- The single-block case of the row variance switch in (2.6). -/
+/-- The single-block case of the row variance switch in the block test. -/
 theorem unit_Q [DecidableEq I] (K : ℝ) (hn : 0 < n) (ht : 0 < t) (hr : r ∈ P) (hd : 0 < δ) :
     rowHessian δ (A.op W (fun _ => 2) K) (diagonal (unitShiftMask n m P t (p r) r)) ≤
       (W.rowReference r).Q (fun X => potential δ (A.heatOp W K X)) t p r r := by

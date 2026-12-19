@@ -104,7 +104,7 @@ def grid (n m : ℕ) (γ : V → Fin (m+2) → ℝ) (α : V → ℝ)
   pos := hα
 
 /-- At the variance switch the diagonal Hessian at the row is exactly
-twice the scalar row square in (2.7). The masks here have their original
+twice the scalar row square in the second test. The masks here have their original
 normalization. -/
 theorem scalar_Q_shift (n m : ℕ) (γ : V → Fin (m+2) → ℝ) (α : V → ℝ)
     (hα : ∀ j, 0 < α j) {P : Set V} {r i : V} (hne : r ≠ i)

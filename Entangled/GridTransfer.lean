@@ -4,7 +4,7 @@ public import Entangled.ContinuousGrid
 public import Entangled.Transfer
 
 /-!
-# Shifted Gaussians on a finite mesh suffice for (1.7)
+# Shifted Gaussians on a finite mesh suffice for the continuous graph bound
 
 Apply the expansion on bounded, compactly supported tables before using
 the finite-space interpolation and density argument. Neither of the
@@ -68,7 +68,7 @@ variable [Fintype E] [Nonempty E]
 def areas (n m : ℕ) (S : E → Finset (Fin (m+1) × Fin (m+1))) (i : E) : ℝ :=
   (S i).card * (((2:ℕ):ℝ) * (n:ℝ) / ((m:ℝ)+1)) ^ 2
 
-/-- Restricted form of Proposition 3. No arbitrary Schwartz family occurs here. -/
+/-- Restricted shifted Gaussian estimate. No arbitrary Schwartz family occurs here. -/
 def ShiftTests (G : Graph V E) (P : Set V) (L : Forms V) (c M k : ℝ) : Prop :=
   ∀ n j : ℕ, 0 < n →
     let m := 2^j - 1

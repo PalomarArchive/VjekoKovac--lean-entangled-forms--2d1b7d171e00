@@ -6,8 +6,7 @@ public import Entangled.LargeSchur
 /-!
 # The exceptional edge on a finite alphabet
 
-Equations (2.2)–(2.4) in V. Kovač, *Entangled singular integral forms
-associated with undirected graphs*. The change of measure is exact even
+The change of measure is exact even
 when some original atoms have zero mass. The Schur estimates are proved
 from the two marginal bounds on the original kernel.
 -/
@@ -109,7 +108,7 @@ theorem total_reweight [DecidableEq V] (G : Graph V E) (e : E) (μ : V → D →
   field_simp
 
 omit [Fintype V] in
-/-- Uniform mass bounds in (2.2). The bound B can also cover enlarged
+/-- Uniform mass bounds at the exceptional edge. The bound B can also cover enlarged
 Gaussian measures or a refinement with frozen parent weights. -/
 theorem mass_reweight (G : Graph V E) (e : E) (μ : V → D → ℝ)
     (wa wb : D → ℝ) (m : ℝ) (hm : 0 < m) {B : ℝ}

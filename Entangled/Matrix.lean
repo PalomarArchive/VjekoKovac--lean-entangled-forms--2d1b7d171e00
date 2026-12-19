@@ -18,8 +18,7 @@ public import Mathlib.Tactic.NormNum
 # Spectral estimates and removal of the resolvent
 
 These lemmas address the singular-value denominators in §3 and the interpolation
-step of §4 of V. Kovač, *Entangled singular integral forms associated with
-undirected graphs*. The interpolation uses Mathlib's Lagrange basis and
+step of §4. The interpolation uses Mathlib's Lagrange basis and
 Chebyshev polynomials. Algebraic identities apply to square matrices of
 any order via an arbitrary, possibly noncommutative, real algebra.
 -/
@@ -263,7 +262,7 @@ section Norm
 
 variable {A : Type*} [NormedRing A] [NormOneClass A]
 
-/-- Norm bound for the inverse at the paper's Schur threshold. -/
+/-- Norm bound for the inverse at the Schur threshold 1/4. -/
 theorem inverse_norm {Z R : A} (hz : ‖Z‖ ≤ 1 / 4) (hR : (1 - Z) * R = 1) :
     ‖R‖ ≤ 4 / 3 := by
   have h : R = 1 + Z * R := sub_eq_iff_eq_add.mp (by simpa only [sub_mul, one_mul] using hR)
@@ -1641,7 +1640,7 @@ theorem midpoint_remainder (δ : ℝ) (F : Matrix I J ℝ) (G : Matrix I K ℝ) 
 /-- Finite-change bound in §4.1 via the same trace functional. We apply
 the supporting-plane inequality at the midpoint and compare the two mixed
 resolvents. This yields 4c in place of 2c², hence implies the stated
-constant when the paper assumes c ≥ 2. -/
+constant for c ≥ 2. -/
 theorem finite_change {δ c : ℝ} (hd : 0 < δ) (hc : 1 ≤ c)
     {F : Matrix I J ℝ} {G : Matrix I K ℝ} (h : gramOrder c G F) :
     gramHessian δ F (G * Gᵀ - F * Fᵀ) ≤ 4 * c * remainder δ F G := by

@@ -208,7 +208,7 @@ variable {E : Type} [Fintype E]
 open Classical
 
 /-- The selected odd Gaussians and the unselected even Gaussians, with the
-two variances from Proposition 3. -/
+respective variances t² and 2t². -/
 def kernel (P : Set V) (t : ℝ) (x : V → ℝ) : ℝ :=
   ∏ i, if i ∈ P then Heat.h (t^2) (x i) else Heat.g (2*t^2) (x i)
 
@@ -285,7 +285,7 @@ def partScale (j : ℕ) (T : ℝ) : ℝ := ((1:ℝ)/2)^j * T
 
 /-- The explicit remaining expansion hypothesis. The coefficients may depend
 on the center and scale and need only satisfy a uniform decay estimate.
-In the paper they are the rescaled inverse Fourier transforms of the
+In the application these are rescaled inverse Fourier transforms of the
 functions `bⱼ`. Integrability is required at every use of a Bochner integral. -/
 def Expansion (G : Graph V E) (P : Set V) (L : Forms V) (φ : Family V)
     (F : E → Plane → ℂ) (A : ℕ) (K : ℝ) : Prop :=
@@ -343,7 +343,7 @@ theorem expansion_bound (G : Graph V E) (P : Set V) (L : Forms V) (hL : Transver
       simp only [c, partScale, partition, mul_assoc, ENNReal.tsum_mul_left]
 
 /-- Conditional reduction of the full continuous target. The two independent
-inputs are the Gaussian estimate in Proposition 3 (needed here only for
+inputs are the shifted Gaussian estimate (needed here only for
 `β > 1`) and a uniform expansion at the integrand level. Neither is asserted
 by this reduction. The order of the seminorms is fixed before the choice of
 the bound, selection, family and inputs. -/

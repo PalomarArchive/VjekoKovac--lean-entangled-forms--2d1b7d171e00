@@ -22,7 +22,7 @@ open scoped ContDiff SchwartzMap Topology
 def cutoffBump (V : Type) [Fintype V] : ContDiffBump (0 : V → ℝ) :=
   ⟨2, 4, by norm_num, by norm_num⟩
 
-/-- The low-frequency cutoff from the proof of Theorem 2. -/
+/-- The low-frequency cutoff from the proof of the continuous graph bound. -/
 def cutoff (V : Type) [Fintype V] (v : V → ℝ) : ℂ := cutoffBump V v
 
 theorem cutoff_near (V : Type) [Fintype V] : ∀ᶠ v in 𝓝 (0 : V → ℝ), cutoff V v = 1 := by

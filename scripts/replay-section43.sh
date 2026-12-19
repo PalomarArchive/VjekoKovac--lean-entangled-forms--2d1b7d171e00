@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Optional proof replay of the public Move* theorems on a trusted checkout.
-# This optional replay is separate from the comparison for Theorem 2.
+# This optional replay is separate from the comparison for the continuous graph bound.
 # Primitive and quotient roots follow Lean 4.35.0, Lake/CLI/Check.lean.
 set -euo pipefail
 cd "$(dirname "$0")/.."

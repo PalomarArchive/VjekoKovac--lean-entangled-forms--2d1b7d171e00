@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Fourier.Convolution
 /-!
 # Fourier transform in product coordinates
 
-The manuscript uses the usual dot product on the space of vertex tuples.
+We use the usual dot product on the space of vertex tuples.
 Transport the product coordinates to Euclidean space only for the Fourier
 transform. The change of norm preserves product Lebesgue measure.
 -/

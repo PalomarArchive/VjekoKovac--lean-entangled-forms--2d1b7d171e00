@@ -35,7 +35,7 @@ theorem piForward_apply (f : 𝓢(V → ℝ, ℂ)) (ξ : V → ℝ) :
   rw [SchwartzMap.fourier_coe]
 
 /-- A continuous linear map on Schwartz functions preserves the finite
-order of dependence required in Theorem 2. -/
+order of dependence required in the continuous graph bound. -/
 theorem clm_finite_order (L : 𝓢(V → ℝ, ℂ) →L[ℝ] 𝓢(V → ℝ, ℂ)) (M : ℕ) :
     ∃ (d : ℕ) (C : ℝ), 0 ≤ C ∧ ∀ (f : 𝓢(V → ℝ, ℂ)) (B : ℝ), 0 ≤ B →
       (∀ k ≤ d, ∀ n ≤ d, SchwartzMap.seminorm ℝ k n f ≤ B) →

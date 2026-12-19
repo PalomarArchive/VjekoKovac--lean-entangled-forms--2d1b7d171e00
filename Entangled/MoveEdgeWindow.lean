@@ -104,7 +104,7 @@ theorem edge_cost_le (hm : ∀ i, areas n m S D.e ≤ areas n m S i) (f : E) :
 
 /-- A uniform endpoint, at the exact scale and support normalization of the
 graph reduction. The bound applies simultaneously to all real bounded
-kernels in (2.6), including the scaled exceptional edge. -/
+kernels in the block test, including the scaled exceptional edge. -/
 theorem bounded_edge (hm : ∀ i, areas n m S D.e ≤ areas n m S i)
     (hn : 0 < n) (hS : ∀ i x, x ∉ S i → D.U i x = 0) (hL : Transverse G L)
     (f : E) {t : ℝ} (ht : 0 < t) (y α : V → ℝ) (hα : ∀ i, α i ∈ Icc (1:ℝ) 2) :

@@ -7,9 +7,9 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 @[expose] public section
 
 /-!
-# Section 1 of Vjekoslav Kovač, Entangled singular integral forms associated with undirected graphs
+# Definitions for the continuous graph bound
 
-The sole target in this revision is (1.7).
+The joint Borel version is extended to completed product measures in GraphCompletion.
 -/
 noncomputable section
 namespace Entangled
@@ -40,7 +40,7 @@ structure Admissible (P : Set V) (φ : Family V) : Prop where
 def Controlled (φ : Family V) (d : ℕ) (B : ℝ) : Prop :=
   ∀ k ≤ d, ∀ n ≤ d, ∀ z T, 0 < T → SchwartzMap.seminorm ℝ k n (φ z T) ≤ B
 
-/-- Direct x-variable formula of the paper. -/
+/-- Local integrand in the vertex coordinates. -/
 def localForm (G : Graph V E) (L : Forms V) (φ : Family V) (F : E → Plane → ℂ)
     (z : Plane) (T : ℝ) (x : V → ℝ) : ℂ :=
   ((T ^ Fintype.card V)⁻¹ : ℝ) •
@@ -54,7 +54,7 @@ def continuousCost (G : Graph V E) (L : Forms V) (φ : Family V) (F : E → Plan
     (s : Set ℝ) : ℝ≥0∞ :=
   ∫⁻ T in s, scaleCost G L φ F T * ENNReal.ofReal T⁻¹
 
-/-- Theorem 2, (1.7). A single finite order d works before any family is given. -/
+/-- Continuous estimate for jointly measurable kernels. A single finite order d works before any family is given. -/
 def TheoremTwo (G : Graph V E) (L : Forms V) (p : E → ℝ) : Prop :=
   Transverse G L → Holder p → ∃ d : ℕ, ∀ B : ℝ, 0 ≤ B → ∃ C : ℝ, 0 ≤ C ∧
     ∀ P : Set V, Selected G P →

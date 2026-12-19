@@ -6,8 +6,7 @@ public import Entangled.MixedRareFinite
 # Kernel bounds for the actual exceptional resolvent
 
 A maximum of the weighted absolute row sums replaces the geometric
-series estimate. The proof uses the same contraction factor 1/4 as in
-the paper. This also supplies the kernel hypotheses of the finite
+series estimate. The proof uses the contraction factor 1/4. This also supplies the kernel hypotheses of the finite
 column estimate.
 -/
 

@@ -9,7 +9,7 @@ public import Entangled.Extension
 /-!
 # Continuous restricted-to-strong reduction
 
-At a fixed positive interval of scales, the left hand side in (1.7)
+At a fixed positive interval of scales, the left hand side in the continuous graph bound
 is the L¹ norm of a continuous real multilinear map of the edge inputs.
 The one-scale estimate is used only to establish continuity and
 integrability. Application of the restricted interpolation theorem

@@ -1,12 +1,12 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
 version: "v0.4"
 project:
-  name: "Entangled singular integral forms associated with undirected graphs — Theorem 2"
+  name: "Entangled singular integral forms associated with undirected graphs"
   authors: ["Vjekoslav Kovač"]
   responsible_maintainers: ["Vjekoslav Kovač"]
   license: "Apache-2.0"
   description: >-
-    Theorem 2, equation (1.7). Let G=(V,E) be a finite simple undirected graph
+    Let G=(V,E) be a finite simple undirected graph
     with no isolated vertices and at least two edges. Order the endpoints of
     each edge and set N=|V|. Let L_i be real linear forms on ℝ² with
     det(L_i,L_j)≠0 for every edge ij, and let 1<p_e<∞ with ∑_e 1/p_e=1.
@@ -14,13 +14,18 @@ project:
     which the following estimate holds uniformly in P, φ and F.
     Choose P⊆V contained in no edge. For z∈ℝ² and T>0, let φ_{z,T} be
     complex Schwartz functions on ℝ^V with jointly Lebesgue measurable
-    evaluation in (T,z,v), all Schwartz seminorms uniformly bounded, and
-    seminorms of weight and derivative orders 0≤k,n≤d bounded by B.
-    For every z,T and i∈P require ∫_ℝ φ_{z,T}(v) dv_i=0 for every fixed
+    evaluation in (T,z,v) for the completed Lebesgue product on positive
+    scales. For all nonnegative integers k,n the seminorm
+    sup_v ‖v‖_∞^k ‖Dⁿφ_{z,T}(v)‖
+    is uniformly bounded in z,T. Require this seminorm to be at most B
+    whenever 0≤k,n≤d, using the multilinear operator norm for Dⁿ.
+    For every z∈ℝ², T>0 and i∈P require ∫_ℝ φ_{z,T}(v) dv_i=0 for every fixed
     choice of the other coordinates. Then for arbitrary complex
     F_e∈L^{p_e}(ℝ²), writing Lz=(L_i z)_{i∈V}, one has
     ∫₀^∞ ∫_{ℝ²} |∫_{ℝ^V} (∏_{e=ij} F_e(x_i,x_j))
     T^(−N) φ_{z,T}((x−Lz)/T) dx| dz dT/T ≤ C ∏_e ‖F_e‖_{L^{p_e}(ℝ²)}.
+    The modulus of the inner integral is defined to be +∞ if its integrand is
+    nonintegrable. Inner integrability holds for every z and T>0.
     The proof establishes the shifted Gaussian estimate for β>1 on finite
     real tables and positive scale windows and passes to all the stated
     families and inputs.
@@ -28,19 +33,17 @@ classification:
   arxiv: ["math.CA"]
   msc2020: ["42B20", "42B25"]
 sources:
-  - title: "Entangled singular integral forms associated with undirected graphs"
-    authors: ["Vjekoslav Kovač"]
-    type: "manuscript"
-    id: "sha256:a650391101b3a861d60a1b2f37695ec54c01dae95a7aae7e18970a1869b1438f"
-    location: "16 December 2026 manuscript, Section 1, Theorem 2, equation (1.7)"
+  - title: "Continuous bound for entangled singular integral forms on finite simple graphs"
+    type: "original-proof"
+    location: "README.md, Main theorem"
     relationship: formalizes
-    note: "The continuous theorem is the sole main result of this project."
+    note: "The result is stated independently in Challenge.lean and proved in Solution.lean."
 related_formalizations:
   - relationship: independent
     id: "https://github.com/roos-j/lean-triangular/tree/9edcdf82f32466c0275ba6d67f5b37876c23ed0c"
     note: "Related work on a particular triangular operator at the symmetric point. No result from that repository is assumed."
 status:
-  scope: "Complete proof of the continuous estimate of Theorem 2 for arbitrary graphs satisfying its hypotheses."
+  scope: "The continuous graph bound is proved in full. The triangular Hilbert transform deduction in README.md is informal."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -55,8 +58,8 @@ automation:
   methods:
     - method: agent
       models: ["OpenAI ChatGPT-6.3 Astra"]
-      framework: "Source proof development reported by the author."
-      tool_setup: "The author credits ChatGPT-6.3 Astra with producing the mathematical proofs in the manuscript before the Lean translation."
+      framework: "Mathematical proof discovery."
+      tool_setup: "ChatGPT-6.3 Astra orchestrated by Vjekoslav Kovač discovered the proof formalized in Lean."
     - method: agent
       models: ["OpenAI GPT-6 (Codex)"]
       framework: "Codex Work Mode, parallel Lean formalization, proof development, documentation and verification."
@@ -64,7 +67,7 @@ automation:
     - method: agent
       models: ["OpenAI GPT-6 (Codex)"]
       framework: "AI statement, proof and exposition reviews."
-      tool_setup: "Separate agents checked the Mathlib-only specification against the manuscript and reviewed the analytic estimates, graph cases and completion argument. See docs/review.md."
+      tool_setup: "Separate agents reviewed the Mathlib-only specification, analytic estimates, graph cases, completion argument and informal triangular Hilbert transform deduction. See docs/review.md."
   notes: "The formalization author is Vjekoslav Kovač. AI agents wrote the Lean code. No independent human review is claimed."
 review:
   status: "agent-reviewed"
@@ -74,15 +77,15 @@ fidelity:
   divergences: >-
     The proof uses real finite Gaussian tables with continuous scales and centres.
     The transfer needs only β>1 and restores the normalization of all vertex masks.
-    In §3 the row Gram comparison controls repeated columns and the incident triangle
+    The row Gram comparison controls repeated columns and the incident triangle
     cutoff is 4⁸/K. The resolvent argument uses a finite inverse identity.
-    Section 6.2 rescales shifts by y=tu. Fourier division precedes interpolation
+    The vertex argument rescales shifts by y=tu. Fourier division precedes interpolation
     and exhaustion. Joint measurability is interpreted for the completed Lebesgue
     product on positive scales. No Gaussian estimate is assumed.
 alignment:
   namespace: Entangled
   statements:
-    - {source: "Theorem 2, equation (1.7)", lean: Entangled.continuous_graph_bound, module: Solution, status: proved}
+    - {source: "README.md, Main theorem", lean: Entangled.continuous_graph_bound, module: Solution, status: proved}
   remaining_goals: []
 acknowledgements: >-
   The proof uses mathlib's Schwartz and Fourier theory, Gaussian calculations,

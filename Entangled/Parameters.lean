@@ -170,7 +170,7 @@ theorem shifted_integrable (G : Graph V E) (L : Forms V) (ht : Transverse G L)
     exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top
       (finite_at_every_center G L ht p hp F hF z hT)
 
-/-- The inner integral of (1.7) exists at every center and positive scale.
+/-- The inner integral in the continuous graph bound exists at every center and positive scale.
 No exceptional set of parameters or support condition on the inputs is needed. -/
 theorem localForm_integrable (G : Graph V E) (L : Forms V) (ht : Transverse G L)
     (p : E → ℝ) (hp : Holder p) (F : E → Plane → ℂ) (hF : Inputs p F volume)

@@ -5,7 +5,7 @@ public import Entangled.LargeBand
 /-!
 # Summing all small modes of an actual finite triangle
 
-The bound has the shape of equation (3.4). The only summation hypotheses
+The only summation hypotheses
 concern untruncated row Hessians of two-group stars at the three vertices,
 with their six possible orderings. At each point of the outer space the
 three cutoffs eventually vanish, without a common terminal level. The
@@ -118,7 +118,7 @@ theorem terminal (l : ℝ) : ∃ n : ℕ, d.trunc (l * (1/2)^n) = 0 := by
 
 end TriangleData
 /-- Uniform in the dimensions and spectra. The hypothesis on the six stars
-is the integrated estimate (2.6) at the band regularizations δ n.
+is the integrated vertex estimate at the band regularizations δ n.
 Unrestricted positive scales or a finite tree can be used as outer space. -/
 theorem short_modes {Ω : Type*} [MeasurableSpace Ω] (m : Measure Ω)
     (d : Ω → TriangleData A B C H G K M) {l R P : ℝ} (hl : 0 < l)

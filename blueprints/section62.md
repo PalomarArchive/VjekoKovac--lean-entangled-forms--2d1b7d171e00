@@ -1,6 +1,6 @@
 # Differentiation on the centre plane
 
-The goal of §6.2 in the finite-grid proof of Theorem 2 is the two estimates of §2.3. The Lean results are [star_test and join_test](../Entangled/PlaneScaleRows.lean) and [vertex_test](../Entangled/PlaneVertex.lean) in `Entangled.ContinuousGrid.WindowData`. Their hypotheses contain no graph estimate, heat bound or regularity assumption on the moving weights. The [graph argument in §3](section3.md) combines them for all selected pairs and triangles.
+This step proves both vertex estimates of §2.3 on the finite grid. The Lean results are [star_test and join_test](../Entangled/PlaneScaleRows.lean) and [vertex_test](../Entangled/PlaneVertex.lean) in `Entangled.ContinuousGrid.WindowData`. Their hypotheses contain no graph estimate, heat bound or regularity assumption on the moving weights. The [graph argument in §3](section3.md) combines them for all selected pairs and triangles.
 
 ## Data and normalization
 
@@ -13,7 +13,7 @@ $$
 H=\log(2/\tau)=\log(4s_*/s_0).
 $$
 
-[WindowData](../Entangled/WindowGraph.lean) requires $0<\tau\le1$ and the estimates assume the displayed identity for $\tau$. The supports can strictly contain the nonzero entries. The bounds hold for $0<t_0\le t_1$ and **every $\beta>0$**. The transfer in §6.3 uses only $\beta>1$. The point mass at zero shift variance in the standalone Gaussian proposition is outside this proof.
+[WindowData](../Entangled/WindowGraph.lean) requires $0<\tau\le1$ and the estimates assume the displayed identity for $\tau$. The supports can strictly contain the nonzero entries. The bounds hold for $0<t_0\le t_1$ and **every $\beta>0$**. The transfer in §6.3 uses only $\beta>1$. No estimate at zero shift variance is required.
 
 Take $z\in\mathbb R^2$, $y\in\mathbb R^V$, $p_i=L_i z+y_i$ and $t\in(t_0,t_1]$. Write $m_c$ for the scalar normalizer of the cone weights to distinguish it from the grid index. The measure `D.law` and the original local masses are
 
@@ -29,7 +29,7 @@ d_r(x)=\frac{\int_x h_{t^2}(v-p_r)\,dv}
  {\sqrt2\int_x g_{2t^2}(v-p_r)\,dv}.
 $$
 
-Thus it is the paper's cell mask divided by $\sqrt2$. Each quadratic expression below is half its value with the raw mask. For the graph, [shiftTable_unit](../Entangled/ShiftCells.lean) restores $(\sqrt2)^{|V|}$ because every vertex mask is normalized.
+Thus it is the unnormalized cell mask divided by $\sqrt2$. Each quadratic expression below is half its value with the raw mask. For the graph, [shiftTable_unit](../Entangled/ShiftCells.lean) restores $(\sqrt2)^{|V|}$ because every vertex mask is normalized.
 
 ## The two estimates
 
@@ -98,4 +98,4 @@ Change only the row variance from $2t^2$ to $t^2$. The new Gram matrix is at mos
 
 ## Scope of verification
 
-The three vertex theorems are consequences of their displayed finite-grid data. The [verification record](../docs/verification.md) describes the earlier separate replay of these results and the Comparator check of the full Theorem 2. See [§3](section3.md) for their use in nonadjacent pairs and triangles.
+The three vertex theorems are consequences of their displayed finite-grid data. The [verification record](../docs/verification.md) describes the earlier separate replay of these results and the Comparator check of the continuous graph bound. See [§3](section3.md) for their use in nonadjacent pairs and triangles.

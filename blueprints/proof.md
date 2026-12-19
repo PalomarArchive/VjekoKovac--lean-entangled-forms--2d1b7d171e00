@@ -1,6 +1,8 @@
-# Proof guide for Theorem 2
+# Proof of the continuous graph bound
 
-Theorem 2 is `Entangled.continuous_graph_bound` in [Solution.lean](../Solution.lean). The finite-grid argument proves the needed Gaussian estimate in [GraphConclusion](../Entangled/GraphConclusion.lean). [GeneralKernels](../Entangled/GeneralKernels.lean) transfers it to arbitrary Schwartz families with joint Borel evaluation. [GraphCompletion](../Entangled/GraphCompletion.lean) gives the full completed Lebesgue statement. The [specification](../Challenge.lean) states the conclusion directly without a Gaussian premise.
+The [main theorem](../README.md#main-theorem) is `Entangled.continuous_graph_bound` in [Solution.lean](../Solution.lean). The finite-grid argument proves the needed Gaussian estimate in [GraphConclusion](../Entangled/GraphConclusion.lean). [GeneralKernels](../Entangled/GeneralKernels.lean) transfers it to arbitrary Schwartz families with joint Borel evaluation. [GraphCompletion](../Entangled/GraphCompletion.lean) gives the full completed Lebesgue statement. The [specification](../Challenge.lean) states the conclusion directly without a Gaussian premise.
+
+The section labels in the Lean comments identify parts of the argument. §§2.1–2.3 cover edge projections, reweighting and vertex tests. [§3](section3.md) combines the tests on the graph. §§4.1–4.2 develop the scalar and matrix energies, and [§4.3](section43.md) controls their variation. §5 concerns auxiliary dyadic estimates. In the continuous argument, §6.1 bounds the weights, [§6.2](section62.md) proves the vertex tests and §6.3 transfers the Gaussian estimate to general kernels. The table in Part 3 below connects these labels to the implementation.
 
 ## 1. The real-table estimate
 
@@ -35,7 +37,7 @@ The factor $2^{-N/2}$ divides **all** vertex multipliers by $\sqrt2$, including 
 The series construction below is unconditional. It is independent of the graph estimate.
 
 1. For a fixed admissible kernel, cancellation in coordinate $i$ gives $\widehat\varphi(\xi)=0$ when $\xi_i=0$. [ShiftForward.lean](../Entangled/ShiftForward.lean) proves this with the negative Fourier phase, transporting product coordinates to Euclidean space by a volume-preserving map.
-2. The paper integrates in physical space. Here we divide on the Fourier side. If $f(x)=0$ when $x_i=0$, let $A_i(u)x$ replace $x_i$ by $ux_i$ and put $g(x)=\int_0^1\partial_i f(A_i(u)x)\,du$. Then $x_i g(x)=f(x)$. Near the hyperplane the segment estimate controls all derivatives. For $|x_i|\ge1$, rescale the coordinate and use a fixed smooth extension of the reciprocal near one. [Division.lean](../Entangled/Division.lean) proves a finite-seminorm estimate for the quotient. [MixedDivision.lean](../Entangled/MixedDivision.lean) iterates this argument, retaining the remaining zeros. Thus $\widehat\varphi(\xi)=(\prod_{i\in P}2\pi\mathrm i\xi_i)\psi(\xi)$ for a Schwartz function $\psi$.
+2. Divide on the Fourier side to factor out the selected frequencies. If $f(x)=0$ when $x_i=0$, let $A_i(u)x$ replace $x_i$ by $ux_i$ and put $g(x)=\int_0^1\partial_i f(A_i(u)x)\,du$. Then $x_i g(x)=f(x)$. Near the hyperplane the segment estimate controls all derivatives. For $|x_i|\ge1$, rescale the coordinate and use a fixed smooth extension of the reciprocal near one. [Division.lean](../Entangled/Division.lean) proves a finite-seminorm estimate for the quotient. [MixedDivision.lean](../Entangled/MixedDivision.lean) iterates this argument, retaining the remaining zeros. Thus $\widehat\varphi(\xi)=(\prod_{i\in P}2\pi\mathrm i\xi_i)\psi(\xi)$ for a Schwartz function $\psi$.
 3. [ShiftSymbol.lean](../Entangled/ShiftSymbol.lean) computes $q=\widehat H_1^P$ and proves $\widehat H_t^P(\xi)=q(t\xi)$. Take a smooth compactly supported cutoff $\chi$ equal to one near zero, $\chi_0=\chi$ and $\chi_j(v)=\chi(v)-\chi(2v)$ for $j>0$. The coefficient $b_j(v)=\chi_j(v)\widehat\varphi(2^jv)/q(v)$ is defined by the cancelled formula even at zeros of $q$. [SymbolPiece.lean](../Entangled/SymbolPiece.lean) gives $2^{-j}$ decay in any fixed finite rectangle of Schwartz seminorms. [SymbolBounds.lean](../Entangled/SymbolBounds.lean) makes both the order and the constant uniform in $P$ by finiteness.
 4. For $t_j=2^{-j}T$ the partial sums of $q(t_j\xi)b_j(t_j\xi)$ eventually agree with $\widehat\varphi(T\xi)$ at each frequency. [ShiftDecay.lean](../Entangled/ShiftDecay.lean) controls the rescaled inverse transforms by a summable envelope. [FrequencyLimit.lean](../Entangled/FrequencyLimit.lean) proves the spatial identity using Fourier uniqueness and absolute summability of the convolution norms in $L^1$.
 
@@ -53,7 +55,7 @@ $$
 
 The local graph identity moves the scalar normalizer into the outer measure. The two vertex estimates apply to the resulting finite operators at each choice of support sets.
 
-| Part of the manuscript | Checked result |
+| Proof stage | Checked result |
 | --- | --- |
 | §§2.1–2.2 | [ShiftProjection](../Entangled/ShiftProjection.lean) proves the edge projection with Jacobian $\lvert\det(L_i,L_j)\rvert^{-1}$. [ShiftReweight](../Entangled/ShiftReweight.lean) constructs the reweighted input $S=mU/(w_aw_b)$ and Schur controls. [WindowMeasure](../Entangled/WindowMeasure.lean) puts $m$, the shift density and $t^{-1}$ into one measure. |
 | §6.1 | [EnlargedDensity](../Entangled/EnlargedDensity.lean) normalizes $G_t(v)=\tfrac52t^{-1}(1+\lvert v\rvert/t)^{-6}$ and dominates the Gaussian moments. [EnlargedWeak](../Entangled/EnlargedWeak.lean), [EnlargedExcess](../Entangled/EnlargedExcess.lean) and [ShiftAxis](../Entangled/ShiftAxis.lean) supply the one-dimensional weak estimate and its two logarithmic applications. |
@@ -73,6 +75,6 @@ The local graph identity moves the scalar normalizer into the outer measure. The
 
 The spelling `TheoremTwoAE` refers to completion of joint measurability. The inequality is uniform over all admissible families. The proof does not impose any exception on the seminorm or cancellation assumptions at positive scales.
 
-## Sources and reuse
+## Reuse and dependencies
 
 The base is the same author's earlier project revision `94c93c1b70c447f17277b9004d08dab8fbed470a`. The continuous reduction, finite-grid interpolation, matrix estimates and graph arguments are reused from it. The regularization calculation in `WindowTriangle` adapts that revision's `GridExterior` proof. The segment averaging argument follows the currying approach in Mathlib's `Analysis/Calculus/SmoothSeries`. The development also uses Mathlib's Schwartz space, Fourier inversion, derivative transforms, Gaussian characteristic function, Vitali covering, Rademacher theorem, layer-cake integration and finite-product integral results. See the imports and module comments for the individual dependencies.

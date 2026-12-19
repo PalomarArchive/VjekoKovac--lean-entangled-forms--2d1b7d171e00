@@ -7,7 +7,7 @@ public import Entangled.ContinuousGrid
 # Real tests suffice for the shifted Gaussian estimate on finite grids
 
 Use the expansion from the finite-grid argument of `GridReal`, restricted to
-the edge variables. The masks in Proposition 3 are already real. The choice
+the edge variables. The Gaussian masks are already real. The choice
 of real or imaginary part is fixed throughout the integrations in center,
 shift and scale. The resulting factor is independent of every mesh and scale.
 -/

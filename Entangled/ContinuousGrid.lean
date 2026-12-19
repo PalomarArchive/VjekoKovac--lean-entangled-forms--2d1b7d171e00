@@ -4,7 +4,7 @@ public import Entangled.ContinuousGridInterpolation
 public import Entangled.ContinuousGridCells
 
 /-!
-# Reduction of (1.7) to arrays on bounded squares
+# Reduction of the continuous graph bound to arrays on bounded squares
 
 The test inputs are constant on a finite dyadic mesh of a square and vanish
 outside it. We interpolate the tests on the finite space of cells, take a

@@ -117,7 +117,7 @@ theorem piFourier_prod (f : V → ℝ → ℂ) (ξ : V → ℝ) :
 open Classical
 variable [DecidableEq V]
 
-/-- At every positive scale the Gaussian product in Proposition 3 has
+/-- At every positive scale the Gaussian product has
 the multiplier used for the dyadic frequency partition of §6.3. -/
 theorem piFourier_kernel (P : Set V) {t : ℝ} (ht : 0 < t) (ξ : V → ℝ) :
     piFourier (fun x => (kernel P t x : ℂ)) ξ = Heat.q P.toFinset (t • ξ) := by

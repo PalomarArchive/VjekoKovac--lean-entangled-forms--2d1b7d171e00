@@ -3,7 +3,7 @@ module
 public import Entangled.Parameters
 
 /-!
-# Completed joint measurability in Theorem 2
+# Completed joint measurability in the continuous graph bound
 
 A family measurable for the completion of the product measure has a
 jointly Borel version. Select one Borel set of parameters of full measure

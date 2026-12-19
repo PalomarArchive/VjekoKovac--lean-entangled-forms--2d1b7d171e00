@@ -11,7 +11,7 @@ public import Mathlib.Tactic.Ring
 /-!
 # Uniform interval measures and digit multipliers
 
-The intervals in §1.1 are half open, including at the rightmost child.
+The subdivision intervals are half open, including at the rightmost child.
 These results concern the independent average *inside* a box. No law of
 the digit vector used to select the next box occurs here.
 -/

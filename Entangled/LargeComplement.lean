@@ -5,8 +5,7 @@ public import Entangled.LargeProjection
 /-!
 # A triangle with one of its two ordinary edges above the threshold
 
-Section 3.4 of V. Kovač, *Entangled singular integral forms associated
-with undirected graphs*. The functions below absorb the square root of
+The functions below absorb the square root of
 each outside cell mass into both U and Q. In particular, the hypothesis
 on U is a weighted bound on the outside integral for each fixed input pair.
 

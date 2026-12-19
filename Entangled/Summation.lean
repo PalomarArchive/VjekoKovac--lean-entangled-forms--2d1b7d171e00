@@ -15,8 +15,7 @@ public import Mathlib.Tactic.Ring
 # Weighted summation for graph forms
 
 These results isolate the probabilistic and analytic summation arguments in
-Sections 2, 5 and 6 of V. Kovač, *Entangled singular integral forms associated
-with undirected graphs*. The hypotheses that require local functional estimates
+the finite and continuous models. The hypotheses that require local functional estimates
 and maximal-function bounds appear explicitly in the statements.
 -/
 
@@ -28,7 +27,7 @@ section Tree
 variable {D : Type*} [Fintype D]
 
 /-- Expected value of a function on descendants at depth `n` below `t`.
-For the paper, `D = V → Fin q`, the root is `[]`, and the head is the newest digit.
+For the finite model, `D = V → Fin q`, the root is `[]`, and the head is the newest digit.
 Only the path probabilities use `p`. The measures inside each box are independent
 of these transition probabilities. -/
 def level (p : List D → D → ℝ) : ℕ → List D → (List D → ℝ) → ℝ
@@ -128,7 +127,7 @@ theorem tree_telescope {p : List D → D → ℝ} (hp : ∀ s d, 0 ≤ p s d)
       exact level_mono hp k [] fun s hs => h s (by simpa [hs] using Finset.mem_range.mp hk)
     _ = _ := by rw [Finset.sum_range_sub (fun k => level p k [] Ψ), level]
 
-/-- Section 5, equation `dyadinc`, with explicit constants. `E'` is the frozen
+/-- Dyadic increment with explicit constants. `E'` is the frozen
 functional after refinement, `Δ` is the increase in weights and `B` is the
 budget. The bounds on the leaves give the uniform estimate by taking `N = n+1`,
 `C = C₁ℓ`, `R = C₂ℓ n₀ H²`, `S = C₃ n₀ H²`. -/
@@ -194,7 +193,7 @@ theorem tilt_probability (σ : D → ℝ)
     simp only [tilt, ← Finset.sum_div, Finset.sum_add_distrib, ← Finset.mul_sum, hz]
     simp [hc]
 
-/-- Section 5, final Jensen step. The two tilted row laws jointly recover
+/-- Final Jensen step for the dyadic increment. The two tilted row laws jointly recover
 the uniform law, even when the row child measures `x d` have unequal masses. -/
 theorem tilted_row_jensen {M : Type*} [AddCommGroup M] [Module ℝ M]
     (σ : D → ℝ) (hσ : ∀ d, |σ d| ≤ 1) (hz : ∑ d, σ d = 0)
@@ -288,8 +287,8 @@ theorem budget_balance (p : D → ℝ) (hu : ∑ d, p d = 1) (r j : D → Fin q)
   ring
 
 /-- Weighted row estimate through every nonleaf level of a finite tree.
-The error `T` is the weighted total of the column losses, controlled in
-the paper by the separate single-edge estimates. The other three constants
+The error `T` is the weighted total of the column losses, controlled
+by the separate single-edge estimates. The other three constants
 are exactly those in `dyadic_increment`. -/
 theorem dyadic_test {p : List D → D → ℝ} (hp : ∀ s d, 0 ≤ p s d)
     (hprob : ∀ s, ∑ d, p s d = 1) (N : ℕ)
@@ -552,7 +551,7 @@ theorem heat_absorb (m c u q : ℝ) (hm : 0 ≤ m) (hu : 0 ≤ u) (hq : 0 ≤ q)
       Real.sq_sqrt hq, congrArg (fun z => c^2 * z) (Real.sq_sqrt hu)]
   linarith only [mul_le_mul_of_nonneg_left hh hm]
 
-/-- From the a.e. differential inequality to equation `heat` in Section 6.
+/-- From the a.e. differential inequality to the integrated heat bound.
 Here `F = ⟨mE⟩`, `Q` is the averaged Hessian expression with column cross
 terms, `e = ⟨me⟩`, and `C` includes the factor `(1+β)²ℓ`. No sign of the
 mixed terms or everywhere differentiability is needed. -/
@@ -591,7 +590,7 @@ theorem frequency_cost : HasSum (fun j : ℕ => ((1 : ℝ) / 2)^j) 2 := by
     (by norm_num : (1:ℝ)/2 < 1) using 1
   norm_num
 
-/-- Quantitative version of the final shift-variance integral in Section 6.
+/-- Quantitative version of the final shift-variance integral.
 Integrability is part of the conclusion, independently of Lean's convention
 for the value of an integral when the integrand is not integrable. -/
 theorem variance_cost (A C : ℝ) (hC : 0 ≤ C) (hA : C < A) :

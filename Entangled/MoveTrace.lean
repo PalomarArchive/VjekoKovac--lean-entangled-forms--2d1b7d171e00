@@ -17,8 +17,8 @@ open scoped Topology
 
 variable {I J X : Type*} [Fintype I] [DecidableEq I] [Fintype J]
 
-/-- The derivative of the first measure variation. In the notation of
-the paper, D is the weight change in G and W the weight change in V. -/
+/-- The derivative of the first measure variation. Here
+D is the weight change in G and W the weight change in V. -/
 theorem logPair_hasDerivAt {δ s : ℝ} {F : ℝ → Matrix I J ℝ}
     {V : ℝ → Matrix I I ℝ} {D W : Matrix I I ℝ} (hd : 0 < δ)
     (hg : ∀ i j, HasDerivAt (fun t => (F t * (F t)ᵀ) i j) (D i j) s)

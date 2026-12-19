@@ -20,8 +20,7 @@ open scoped ENNReal
 
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
 
-/-- Sum of magnitudes of all entries of the gradient, in the coordinates
-of the manuscript. At a nondifferentiability point the total Fréchet
+/-- Sum of magnitudes of all coordinate entries of the gradient. At a nondifferentiability point the total Fréchet
 derivative has value zero by convention. -/
 def gradientSize (f : ℝ × (ι → ℝ) → ℝ) (t : ℝ) (p : ι → ℝ) : ℝ :=
   let A := fderiv ℝ (fun z : ℝ × (ι → ℝ) => envelope f z.1 z.2) (t,p)

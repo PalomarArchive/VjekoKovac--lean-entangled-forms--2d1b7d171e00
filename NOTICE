@@ -1,8 +1,6 @@
 Entangled graph forms
 Formalization author: Vjekoslav Kovač
-Source: Vjekoslav Kovač, Entangled singular integral forms associated with
-undirected graphs, manuscript dated 16 December 2026.
-The supplied paper credits ChatGPT-6.3 Astra with its mathematical proofs.
+ChatGPT-6.3 Astra orchestrated by Vjekoslav Kovač discovered the proof formalized in Lean.
 OpenAI GPT-6 (Codex) wrote the Lean development and documentation and
 performed the identified AI reviews.
 

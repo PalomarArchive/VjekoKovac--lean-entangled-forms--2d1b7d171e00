@@ -3,7 +3,7 @@ module
 public import Entangled.MoveEdgeProjection
 
 /-!
-# Uniform Hilbert–Schmidt endpoint budget for Theorem 2
+# Uniform Hilbert–Schmidt endpoint budget for the continuous graph bound
 
 The cone excesses are integrated using the two maximal estimates of
 §6.1. The original, unweighted term has an exact projection in the
@@ -142,7 +142,7 @@ theorem edgeHS_budget (J : Plane → Fin (m+2) → Fin (m+2) → ℝ)
       unfold edgeBudget
       ring
 
-/-- The assertion for the real kernels in (2.6), including the exact S/K
+/-- The assertion for the real kernels in the block test, including the exact S/K
 normalization on the least-area edge. -/
 theorem boundedHS_budget {K : ℝ} (hK : 4/τ^2 ≤ K) :
     (∫⁻ z, let W := coneWeights G e U n (center L z + y) ht hτ hU

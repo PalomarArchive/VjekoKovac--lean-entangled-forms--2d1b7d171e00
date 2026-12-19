@@ -7,7 +7,7 @@ public import Entangled.AtomPair
 /-!
 # The actual weighted graph integral of §2.2
 
-As in the manuscript the distinguished edge and the cutoff are chosen
+The distinguished edge and the cutoff are chosen
 before integration. We package the parameters so the graph lemmas of §3
 can use a single measure. The outer measure includes the local normalizer.
 -/

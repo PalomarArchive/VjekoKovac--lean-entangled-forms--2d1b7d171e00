@@ -19,8 +19,7 @@ public import Mathlib.Tactic.Ring
 /-!
 # Continuous summation
 
-Calculations from §§6.2–6.3 of Vjekoslav Kovač, *Entangled singular integral
-forms associated with undirected graphs*. The heat equation here is for the
+The heat equation used in the continuous estimates (§§6.2–6.3) is for the
 one-dimensional density with **variance** `α * t ^ 2`. Plane covectors and
 vectors are both represented by coordinate pairs. The frequency argument is
 pointwise and uses an explicit extension across all coordinate hyperplanes.
@@ -38,7 +37,7 @@ open scoped BigOperators Topology
 /-- The Gaussian density with variance `s > 0`. -/
 def g (s x : ℝ) : ℝ := Real.exp (-(x ^ 2) / (2 * s)) / √(2 * π * s)
 
-/-- The normalized odd kernel of §1.4. -/
+/-- The normalized odd Gaussian derivative. -/
 def h (s x : ℝ) : ℝ := √s * deriv (g s) x
 
 theorem g_pos {s : ℝ} (hs : 0 < s) (x : ℝ) : 0 < g s x := by
@@ -464,8 +463,8 @@ end Mixtures
 
 /-! ## The random shifts in the center-plane argument
 
-The following statements concern `β > 0`. At zero variance the paper uses
-a point mass and omits the derivatives of the shift density. -/
+The following statements concern `β > 0`. A shift of zero variance
+would have point mass law and no density to differentiate. -/
 
 section Shifts
 

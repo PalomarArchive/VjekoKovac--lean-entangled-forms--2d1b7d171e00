@@ -5,7 +5,7 @@ public import Entangled.Interval
 
 @[expose] public section
 
-/-! The tree of Section 1.1. The newest digit vector is at the head of the list. -/
+/-! The finite digit tree. The newest digit vector is at the head of the list. -/
 noncomputable section
 namespace Entangled
 open MeasureTheory

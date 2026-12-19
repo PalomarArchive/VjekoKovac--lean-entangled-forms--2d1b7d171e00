@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.MeasureTheory.Function.Floor
 
 /-!
-# Theorem 2 of Entangled singular integral forms associated with undirected graphs
+# Continuous graph bound for entangled singular integral forms
 
 An independent Mathlib-only specification. The family has jointly
 Lebesgue measurable evaluation on the positive scales. Cancellations
@@ -82,7 +82,7 @@ structure AdmissibleAE (P : Set V) (φ : Family V) : Prop where
 def Controlled (φ : Family V) (d : ℕ) (B : ℝ) : Prop :=
   ∀ k ≤ d, ∀ n ≤ d, ∀ z T, 0 < T → SchwartzMap.seminorm ℝ k n (φ z T) ≤ B
 
-/-- Direct x-variable formula of the paper. -/
+/-- Local integrand in the vertex coordinates. -/
 def localForm (G : Graph V E) (L : Forms V) (φ : Family V) (F : E → Plane → ℂ)
     (z : Plane) (T : ℝ) (x : V → ℝ) : ℂ :=
   ((T ^ Fintype.card V)⁻¹ : ℝ) •

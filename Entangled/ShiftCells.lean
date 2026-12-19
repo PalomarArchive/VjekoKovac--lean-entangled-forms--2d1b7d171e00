@@ -7,7 +7,7 @@ public import Entangled.Atom
 /-!
 # Shifted Gaussians on the continuous grid
 
-The shifts, centres and scales in Proposition 3 remain continuous. For a finite
+The shifts, centres and scales remain continuous. For a finite
 input array, each vertex can be integrated separately on each grid cell. This
 gives exactly the finite graph form with probability masses and, on selected
 vertices, centred real multipliers bounded by √2. The outside label carries
@@ -22,7 +22,7 @@ open scoped ENNReal
 
 variable {V E : Type}
 
-/-- One factor of the Proposition 3 kernel, before translation. -/
+/-- One factor of the Gaussian product kernel, before translation. -/
 def shiftFactor (P : Set V) (t : ℝ) (i : V) (x : ℝ) : ℝ :=
   if i ∈ P then Heat.h (t^2) x else Heat.g (((2:ℕ):ℝ)*t^2) x
 

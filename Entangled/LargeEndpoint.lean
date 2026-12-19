@@ -6,7 +6,7 @@ public import Entangled.LargeComplement
 # Endpoint estimate for a truncated triangle
 
 For a high projection at one edge and a low projection at another, the
-singular-coordinate estimate (3.3) can be applied directly to blocks of (3.2).
+singular-coordinate estimate applies directly to the split blocks.
 Projecting first avoids division by individual singular values and choosing
 a measurable basis. The two outside groups can be correlated through the
 weight w. Their cell masses are incorporated into U and V by square roots.
@@ -86,7 +86,7 @@ theorem col_attach (F : Matrix A B ℝ) (U : G → A → ℝ) (k : G) :
   rfl
 
 omit [Fintype G] [Fintype H] [Fintype B] [Fintype C] in
-/-- Extract a fixed pair of outside cells from the decomposition (3.2). -/
+/-- Extract a fixed pair of outside cells from the block decomposition. -/
 theorem block_split (F : Matrix A C ℝ) (J : Matrix A B ℝ) (D : Matrix A A ℝ)
     (U : H → A → ℝ) (V : G → A → ℝ)
     (T : Matrix A (G × B) ℝ) (R : Matrix A (H × C) ℝ) (Z : Matrix (H × C) (G × B) ℝ)

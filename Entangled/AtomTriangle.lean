@@ -5,7 +5,7 @@ public import Entangled.AtomSplit
 /-!
 # Exact extraction of a finite triangle
 
-The triangle vertices are r, s and t (a, b and c in the paper).
+The triangle vertices are r, s and t.
 The edge matrices have orders (s,r), (s,t) and (r,t). Each original edge
 input is evaluated in its given order. The proof works over both ℂ and ℝ.
 When a side is absent its kernel is the constant one.

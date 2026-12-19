@@ -4,8 +4,7 @@ public import Entangled.GraphCompletion
 public import Entangled.GraphConclusion
 
 /-!
-# Theorem 2 of Vjekoslav Kovač, Entangled singular integral forms
-associated with undirected graphs
+# Proof of the continuous graph bound
 
 The uniform real Gaussian estimate is proved by the graph argument.
 The general-kernel expansion and finite-grid limit give the complex

@@ -10,7 +10,7 @@ is the pure coefficient for the exceptional edge. The mixed sum allows
 any set of ordinary pairs with distinct indices, for example the pairs
 i < j in any fixed ordering. All directions here are unrestricted.
 
-These theorems estimate the explicit coefficients in the paper. They
+These theorems estimate the explicit Hessian coefficients. They
 do not assert differentiability of a function of matrix entries.
 -/
 

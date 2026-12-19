@@ -25,8 +25,8 @@ cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5  /workspace/scr
 60f4ca9fb9436c323789fa49aae33af6dcd1b9b54b43a66b461779ce79fd8eec  /workspace/scratch/be319553ebee/lean-4.35.0-linux/bin/con-ron
 Exit status 0
 $ sha256sum Challenge.lean Solution.lean comparator.json lean-toolchain lake-manifest.json
-ba994e0a456dd52a05b45f67a3a82149aeb100b531f16a68fe7b85c577a54936  Challenge.lean
-f8bd3029db599c52ade8906ac6ade12aa297de2594e1f59dc15d2cad08bd4375  Solution.lean
+b47986da08a34744ca1adac71bca991004a58b9371f3968c9d7c6c6e0b67f7f7  Challenge.lean
+06d88d579d75945d858f80a0cbe83e6a9f450d4b41fa7373448cc6ca97e31287  Solution.lean
 be500c554af5e6fc15d6fd54e12ab630a493585894534ae9a963e7bac4407842  comparator.json
 ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c  lean-toolchain
 422791665e557f2de28e9e0ec62ac8a5c9136765c89a09735a5e804a3d14014e  lake-manifest.json
@@ -41,4 +41,16 @@ Exit status 0
 $ bash -n scripts/verify-comparator.sh
 Exit status 0
 $ bash -n scripts/cache.sh
+Exit status 0
+$ python3 scripts/check-revisions.py
+mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+plausible dfa4f38190d07c37e315953e08b90fe2d95b3c24
+LeanSearchClient d6b4c7be5be75ec4917c873ac50c756dc1436372
+importGraph a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93
+proofwidgets df72b022e558978a1c50264cfc4d7fec86fa8e04
+aesop 4a174c490d8707121c4a9290800489f105d85e07
+Qq dce0ad79c486cb1fb504af04f953c3466b0c6db8
+batteries 66e469188fe07963e5cf666c7d4433f45b8131c5
+Cli c24fe6078c630e89b489bffe59b3e20ac30d12c8
+All manifest revisions matched.
 Exit status 0
