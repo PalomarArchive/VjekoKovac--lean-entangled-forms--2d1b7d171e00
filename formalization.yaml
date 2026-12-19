@@ -73,15 +73,6 @@ review:
   status: "agent-reviewed"
   reviewers: ["Codex AI statement reviewer", "Codex AI analysis reviewer", "Codex AI graph reviewer"]
   notes: "Challenge.lean contains one deliberate specification placeholder. It is not imported by the solution or its dependencies."
-fidelity:
-  divergences: >-
-    The proof uses real finite Gaussian tables with continuous scales and centres.
-    The transfer needs only β>1 and restores the normalization of all vertex masks.
-    The row Gram comparison controls repeated columns and the incident triangle
-    cutoff is 4⁸/K. The resolvent argument uses a finite inverse identity.
-    The vertex argument rescales shifts by y=tu. Fourier division precedes interpolation
-    and exhaustion. Joint measurability is interpreted for the completed Lebesgue
-    product on positive scales. No Gaussian estimate is assumed.
 alignment:
   namespace: Entangled
   statements:
