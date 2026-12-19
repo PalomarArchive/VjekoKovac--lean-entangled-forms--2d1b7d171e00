@@ -1284,6 +1284,841 @@ import Entangled
 #print axioms Entangled.shifted_integrable
 #print axioms Entangled.localForm_integrable
 
+-- Entangled/PlaneAdmissible.lean
+#print axioms Entangled.ContinuousGrid.measurable_regular
+#print axioms Entangled.ContinuousGrid.WindowData.regular_scaled
+#print axioms Entangled.ContinuousGrid.WindowData.Admissible.good
+#print axioms Entangled.ContinuousGrid.WindowData.Admissible.regularity
+
+-- Entangled/PlaneBalance.lean
+#print axioms Entangled.ContinuousGrid.Transport.Model.integrand_eq
+#print axioms Entangled.ContinuousGrid.Transport.Model.residual
+#print axioms Entangled.ContinuousGrid.Transport.Model.FiniteWindow.div_integrable
+#print axioms Entangled.ContinuousGrid.Transport.Model.balance
+
+-- Entangled/PlaneBoundedPair.lean
+#print axioms Entangled.ContinuousGrid.WindowData.tailDelta_weight
+#print axioms Entangled.ContinuousGrid.WindowData.bounded_pair_test
+#print axioms Entangled.ContinuousGrid.WindowData.exterior_pair_test
+
+-- Entangled/PlaneCharge.lean
+#print axioms Entangled.ContinuousGrid.WindowData.MotionBound.excess
+#print axioms Entangled.ContinuousGrid.WindowData.cost_finite
+#print axioms Entangled.ContinuousGrid.WindowData.MotionBound.charge
+
+-- Entangled/PlaneColumn.lean
+#print axioms Entangled.ContinuousGrid.Column.cancel
+#print axioms Entangled.ContinuousGrid.Column.heat_le
+#print axioms Entangled.ContinuousGrid.Column.heat_le_graph
+#print axioms Entangled.ContinuousGrid.Column.diagonal_split
+#print axioms Entangled.ContinuousGrid.Column.single
+
+-- Entangled/PlaneColumnAdmissible.lean
+#print axioms Entangled.ContinuousGrid.WindowData.starOperator_smooth
+#print axioms Entangled.ContinuousGrid.WindowData.admissible_star
+#print axioms Entangled.ContinuousGrid.WindowData.admissible_join
+
+-- Entangled/PlaneColumnChain.lean
+#print axioms Entangled.ContinuousGrid.Column.Jet.compose
+#print axioms Entangled.ContinuousGrid.Column.log_compose
+
+-- Entangled/PlaneColumnDom.lean
+#print axioms Entangled.ContinuousGrid.WindowData.dominated_of_roots
+#print axioms Entangled.ContinuousGrid.WindowData.log_domination
+
+-- Entangled/PlaneColumnEndpoint.lean
+#print axioms Entangled.ContinuousGrid.WindowData.starKernel_data
+#print axioms Entangled.ContinuousGrid.WindowData.starOperator_data
+#print axioms Entangled.ContinuousGrid.WindowData.star_endpoint_model
+#print axioms Entangled.ContinuousGrid.WindowData.join_endpoint_model
+
+-- Entangled/PlaneColumnField.lean
+#print axioms Entangled.ContinuousGrid.Reference.fieldCost_nonneg
+#print axioms Entangled.ContinuousGrid.Reference.velocityCost_one
+#print axioms Entangled.ContinuousGrid.Reference.field_split
+#print axioms Entangled.ContinuousGrid.Reference.field_bound
+#print axioms Entangled.ContinuousGrid.Reference.velocity_bound
+#print axioms Entangled.ContinuousGrid.Reference.velocity_pair_bound
+
+-- Entangled/PlaneColumnGrowth.lean
+#print axioms Entangled.ContinuousGrid.WindowData.starOperator_jet
+
+-- Entangled/PlaneColumnImage.lean
+#print axioms Entangled.ContinuousGrid.Reference.corr_image
+#print axioms Entangled.ContinuousGrid.Reference.columnZ_absent
+#print axioms Entangled.ContinuousGrid.Reference.columnZ_image
+#print axioms Entangled.ContinuousGrid.Reference.columnZ_image_pair
+#print axioms Entangled.ContinuousGrid.Reference.star_words
+
+-- Entangled/PlaneColumnInactive.lean
+#print axioms Entangled.ContinuousGrid.Reference.inactive_of_ignore
+#print axioms Entangled.ContinuousGrid.WindowData.data_coeff_pos
+#print axioms Entangled.ContinuousGrid.WindowData.model_mass_pos
+#print axioms Entangled.ContinuousGrid.WindowData.data_mass
+
+-- Entangled/PlaneColumnIntegral.lean
+#print axioms Entangled.ContinuousGrid.Column.Diagonal.total
+#print axioms Entangled.ContinuousGrid.Column.Diagonal.of_majorant
+#print axioms Entangled.ContinuousGrid.Column.Budget.single_edge
+#print axioms Entangled.ContinuousGrid.Column.Budget.absorb
+
+-- Entangled/PlaneColumnJet.lean
+#print axioms Entangled.ContinuousGrid.Column.Jet.mono
+#print axioms Entangled.ContinuousGrid.Column.Jet.const
+#print axioms Entangled.ContinuousGrid.Column.Jet.mul
+#print axioms Entangled.ContinuousGrid.Column.Jet.prod
+#print axioms Entangled.ContinuousGrid.Column.Jet.root
+#print axioms Entangled.ContinuousGrid.Column.Jet.matrix
+
+-- Entangled/PlaneColumnLocation.lean
+#print axioms Entangled.ContinuousGrid.Column.Words.join
+#print axioms Entangled.ContinuousGrid.Reference.join_words
+
+-- Entangled/PlaneColumnLog.lean
+#print axioms Entangled.ContinuousGrid.Column.log_columns
+#print axioms Entangled.ContinuousGrid.Column.Budget.log_row
+#print axioms Entangled.ContinuousGrid.Column.log_coefficient
+
+-- Entangled/PlaneColumnModel.lean
+#print axioms Entangled.ContinuousGrid.WindowData.starOperator_frozen
+#print axioms Entangled.ContinuousGrid.WindowData.starOperator_ignore
+
+-- Entangled/PlaneColumnNorm.lean
+#print axioms Entangled.ContinuousGrid.WindowData.op_rowSq
+#print axioms Entangled.ContinuousGrid.WindowData.join_rowSq
+#print axioms Entangled.ContinuousGrid.WindowData.arm_rowSq
+
+-- Entangled/PlaneColumnProduct.lean
+#print axioms Entangled.ContinuousGrid.Column.productSize_nonneg
+#print axioms Entangled.ContinuousGrid.Column.pair_le_one
+#print axioms Entangled.ContinuousGrid.Column.pair_root
+#print axioms Entangled.ContinuousGrid.Column.product_entry
+#print axioms Entangled.ContinuousGrid.Column.product_jet_noedge
+#print axioms Entangled.ContinuousGrid.Column.product_jet
+#print axioms Entangled.ContinuousGrid.Column.Jet.join
+
+-- Entangled/PlaneColumnRare.lean
+#print axioms Entangled.ContinuousGrid.Column.rare_columns
+#print axioms Entangled.ContinuousGrid.Column.Diagonal.add
+#print axioms Entangled.ContinuousGrid.Column.Budget.rare_row
+
+-- Entangled/PlaneColumnScalar.lean
+#print axioms Entangled.ContinuousGrid.Reference.scalar_Q_mixed
+#print axioms Entangled.ContinuousGrid.Reference.scalar_heat
+#print axioms Entangled.ContinuousGrid.Column.Budget.scalar
+
+-- Entangled/PlaneColumnScale.lean
+#print axioms Entangled.Spectral.enlarged_edge
+#print axioms Entangled.Spectral.block_enlarge
+#print axioms Entangled.Spectral.word_enlarge
+#print axioms Entangled.Spectral.row_enlarge
+#print axioms Entangled.Spectral.edgeCost_enlarge
+
+-- Entangled/PlaneColumnTrace.lean
+#print axioms Entangled.Spectral.log_column_deriv
+#print axioms Entangled.Spectral.corr_join
+#print axioms Entangled.Spectral.corr_zero
+#print axioms Entangled.Spectral.polarization_flip
+#print axioms Entangled.ContinuousGrid.Reference.Joint.join
+#print axioms Entangled.ContinuousGrid.Reference.TraceBlock.Q_mixed
+#print axioms Entangled.ContinuousGrid.Reference.TraceBlock.Q_nonneg
+
+-- Entangled/PlaneColumnWord.lean
+#print axioms Entangled.ContinuousGrid.Column.enlarged_edge_uniform
+#print axioms Entangled.ContinuousGrid.Column.Words.pure
+#print axioms Entangled.ContinuousGrid.Column.Words.pair_log
+#print axioms Entangled.ContinuousGrid.Column.Words.mixed
+
+-- Entangled/PlaneDensity.lean
+#print axioms Entangled.ContinuousGrid.shiftDensity_eq
+
+-- Entangled/PlaneFinite.lean
+#print axioms Entangled.ContinuousGrid.WindowData.Admissible.finite
+
+-- Entangled/PlaneGridHeat.lean
+#print axioms Entangled.ContinuousGrid.WindowData.grid_heat
+
+-- Entangled/PlaneGrowth.lean
+#print axioms Entangled.ContinuousGrid.Transport.Model.current_le
+#print axioms Entangled.ContinuousGrid.Transport.Model.excess_le_time
+#print axioms Entangled.ContinuousGrid.Transport.Model.excess_le_space
+#print axioms Entangled.ContinuousGrid.Transport.Model.rate_bound
+#print axioms Entangled.ContinuousGrid.Transport.Model.flow_bound
+#print axioms Entangled.ContinuousGrid.Transport.Model.heat_bound
+
+-- Entangled/PlaneHeat.lean
+#print axioms Entangled.ContinuousGrid.Transport.Model.endpoint_bound
+#print axioms Entangled.ContinuousGrid.Transport.Model.integrated_heat
+
+-- Entangled/PlaneIBP.lean
+#print axioms Entangled.ContinuousGrid.absCont_translate
+#print axioms Entangled.ContinuousGrid.translate_measure
+#print axioms Entangled.ContinuousGrid.ae_translate
+#print axioms Entangled.ContinuousGrid.integral_direction_zero
+
+-- Entangled/PlaneIBPAC.lean
+#print axioms Entangled.ContinuousGrid.time_primitive
+#print axioms Entangled.ContinuousGrid.integral_time_regular
+
+-- Entangled/PlaneIBPBalance.lean
+#print axioms Entangled.ContinuousGrid.integral_flux_zero
+#print axioms Entangled.ContinuousGrid.integral_plane_balance
+
+-- Entangled/PlaneIBPEntries.lean
+#print axioms Entangled.ContinuousGrid.WindowData.Admissible.weightedQ_integrable
+#print axioms Entangled.ContinuousGrid.WindowData.Admissible.originalQ_integrable
+
+-- Entangled/PlaneIBPEnvelope.lean
+#print axioms Entangled.ContinuousGrid.boundedPair_scaled_measurable
+#print axioms Entangled.ContinuousGrid.boundedPair_current
+#print axioms Entangled.ContinuousGrid.boundedPair_window
+
+-- Entangled/PlaneIBPIntegrated.lean
+#print axioms Entangled.ContinuousGrid.Transport.Model.integral_boundary_ac
+
+-- Entangled/PlaneIBPMeasurable.lean
+#print axioms Entangled.ContinuousGrid.WindowData.Admissible.energy_continuous
+#print axioms Entangled.ContinuousGrid.WindowData.Admissible.current_continuous
+#print axioms Entangled.ContinuousGrid.WindowData.Admissible.change_aesm
+#print axioms Entangled.ContinuousGrid.WindowData.Admissible.current_aesm
+#print axioms Entangled.ContinuousGrid.WindowData.Admissible.flow_aesm
+
+-- Entangled/PlaneIBPPair.lean
+#print axioms Entangled.ContinuousGrid.boundedPair_nonneg
+#print axioms Entangled.ContinuousGrid.boundedPair_comm
+#print axioms Entangled.ContinuousGrid.enlargedMass_time_measurable
+#print axioms Entangled.ContinuousGrid.boundedPair_measurable
+#print axioms Entangled.ContinuousGrid.boundedPair_projection
+#print axioms Entangled.ContinuousGrid.boundedPair_budget
+
+-- Entangled/PlaneIBPPairBounds.lean
+#print axioms Entangled.ContinuousGrid.enlargedMass_product_le_boundedPair
+#print axioms Entangled.ContinuousGrid.boundedPair_pos
+#print axioms Entangled.ContinuousGrid.boundedPair_le_one
+
+-- Entangled/PlaneIBPProfile.lean
+#print axioms Entangled.ContinuousGrid.scaled_aesm_of_continuous
+#print axioms Entangled.ContinuousGrid.scaled_deriv_aesm
+#print axioms Entangled.ContinuousGrid.Transport.Model.spatial_measurable
+
+-- Entangled/PlaneIBPQ.lean
+#print axioms Entangled.ContinuousGrid.WeightData.Q_continuousAt
+#print axioms Entangled.ContinuousGrid.WindowData.data_ctsAt
+#print axioms Entangled.ContinuousGrid.WindowData.Admissible.Q_continuous
+#print axioms Entangled.ContinuousGrid.WindowData.Admissible.weightedQ_aesm
+#print axioms Entangled.ContinuousGrid.WindowData.Admissible.heat_aesm
+
+-- Entangled/PlaneIBPRare.lean
+#print axioms Entangled.ContinuousGrid.WindowData.rare_row_bound
+
+-- Entangled/PlaneIBPRareEdge.lean
+#print axioms Entangled.ContinuousGrid.RareStar.raw_bound
+#print axioms Entangled.ContinuousGrid.RareStar.special_edge
+#print axioms Entangled.ContinuousGrid.RareStar.special_other
+#print axioms Entangled.ContinuousGrid.RareStar.special_scaled
+#print axioms Entangled.ContinuousGrid.RareStar.ordinary_kernel
+#print axioms Entangled.ContinuousGrid.RareStar.special_functional
+
+-- Entangled/PlaneIBPRarePoint.lean
+#print axioms Entangled.ContinuousGrid.RareStar.assigned_special
+#print axioms Entangled.ContinuousGrid.RareStar.assigned_ordinary
+#print axioms Entangled.ContinuousGrid.RareStar.comparison_assigned
+
+-- Entangled/PlaneIBPRareUniform.lean
+#print axioms Entangled.ContinuousGrid.WindowData.rare_row_uniform
+
+-- Entangled/PlaneIBPResidual.lean
+#print axioms Entangled.ContinuousGrid.Transport.Model.integrable_of_error
+
+-- Entangled/PlaneIBPShift.lean
+#print axioms Entangled.ContinuousGrid.shiftDensity_smooth
+#print axioms Entangled.ContinuousGrid.shiftDensity_locallyLipschitz
+#print axioms Entangled.ContinuousGrid.shiftDensity_direction
+#print axioms Entangled.ContinuousGrid.integral_direction_shift
+
+-- Entangled/PlaneIBPTime.lean
+#print axioms Entangled.ContinuousGrid.integral_derivative_time
+#print axioms Entangled.ContinuousGrid.derivative_time_swap
+#print axioms Entangled.ContinuousGrid.integral_derivative_time_ae
+#print axioms Entangled.ContinuousGrid.integral_derivative_time_pos
+
+-- Entangled/PlaneIdentity.lean
+#print axioms Entangled.ContinuousGrid.Transport.Model.time_identity
+#print axioms Entangled.ContinuousGrid.Transport.Model.space_identity
+#print axioms Entangled.ContinuousGrid.Transport.Model.space_hasDerivAt
+#print axioms Entangled.ContinuousGrid.Transport.Model.rate_hasDerivAt
+#print axioms Entangled.ContinuousGrid.Transport.Model.pointwise
+
+-- Entangled/PlaneJet.lean
+#print axioms Entangled.ContinuousGrid.WindowData.jet_first
+#print axioms Entangled.ContinuousGrid.WindowData.jet_second
+
+-- Entangled/PlaneModel.lean
+#print axioms Entangled.ContinuousGrid.WindowData.data_pos
+
+-- Entangled/PlanePeel.lean
+#print axioms Entangled.ContinuousGrid.rowSum_peel
+#print axioms Entangled.ContinuousGrid.rowSum_single
+
+-- Entangled/PlaneRareBound.lean
+#print axioms Entangled.Spectral.kernelBound.enlarge
+#print axioms Entangled.ContinuousGrid.RareStar.pairs
+#print axioms Entangled.ContinuousGrid.RareStar.comparison
+
+-- Entangled/PlaneRareCalc.lean
+#print axioms Entangled.Spectral.PlaneRare.unit_of_small
+#print axioms Entangled.Spectral.PlaneRare.R_gram
+#print axioms Entangled.Spectral.PlaneRare.P_gram
+#print axioms Entangled.Spectral.PlaneRare.R_eq
+#print axioms Entangled.Spectral.PlaneRare.matrix_smooth
+#print axioms Entangled.Spectral.PlaneRare.entry_smooth
+#print axioms Entangled.Spectral.PlaneRare.gram_smooth
+#print axioms Entangled.Spectral.PlaneRare.smooth
+#print axioms Entangled.Spectral.PlaneRare.R_deriv
+#print axioms Entangled.Spectral.PlaneRare.P_deriv
+#print axioms Entangled.Spectral.PlaneRare.sandwich_deriv
+
+-- Entangled/PlaneRareColumn.lean
+#print axioms Entangled.Spectral.PlaneRare.gramAt_deriv
+#print axioms Entangled.Spectral.PlaneRare.gramAt_unit
+#print axioms Entangled.Spectral.PlaneRare.dot_right
+#print axioms Entangled.Spectral.PlaneRare.distinguished_curve
+#print axioms Entangled.ContinuousGrid.Reference.A_Q_rare_exceptional
+#print axioms Entangled.ContinuousGrid.Reference.A_Q_rare_ordinary
+
+-- Entangled/PlaneRareCompose.lean
+#print axioms Entangled.Spectral.PlaneRare.compose
+
+-- Entangled/PlaneRareData.lean
+#print axioms Entangled.ContinuousGrid.RareStar.smooth_joint
+#print axioms Entangled.ContinuousGrid.RareStar.E_eq_of_same
+#print axioms Entangled.ContinuousGrid.RareStar.inactive
+
+-- Entangled/PlaneRareDual.lean
+#print axioms Entangled.Spectral.PlaneRare.dual_deriv
+#print axioms Entangled.Spectral.PlaneRare.dual_second
+#print axioms Entangled.Spectral.PlaneRare.dual_curve
+#print axioms Entangled.Spectral.PlaneRare.dual_unit
+#print axioms Entangled.Spectral.PlaneRare.dual_opt
+#print axioms Entangled.Spectral.PlaneRare.dual_value
+#print axioms Entangled.Spectral.PlaneRare.dual_lower
+
+-- Entangled/PlaneRareEndpoint.lean
+#print axioms Entangled.ContinuousGrid.RareStar.endpoint
+
+-- Entangled/PlaneRareEstimate.lean
+#print axioms Entangled.ContinuousGrid.RareStar.ballSize_one
+#print axioms Entangled.ContinuousGrid.RareStar.estimate
+
+-- Entangled/PlaneRareGrowth.lean
+#print axioms Entangled.ContinuousGrid.RareStar.domination
+
+-- Entangled/PlaneRareJet.lean
+#print axioms Entangled.ContinuousGrid.Column.Jet.divide
+#print axioms Entangled.ContinuousGrid.Column.Jet.pair
+#print axioms Entangled.ContinuousGrid.Column.Jet.compose_scaled
+
+-- Entangled/PlaneRareJoint.lean
+#print axioms Entangled.ContinuousGrid.Reference.sqrt_mass_plane
+#print axioms Entangled.ContinuousGrid.Reference.joint_block
+#print axioms Entangled.ContinuousGrid.Reference.joint_edge
+
+-- Entangled/PlaneRareLine.lean
+#print axioms Entangled.Spectral.PlaneRare.hessian_plane
+#print axioms Entangled.Spectral.PlaneRare.hessian_line
+#print axioms Entangled.Spectral.PlaneRare.gram_line
+#print axioms Entangled.ContinuousGrid.Reference.rare_smooth
+#print axioms Entangled.ContinuousGrid.Reference.line_Q
+#print axioms Entangled.ContinuousGrid.Reference.plane_Q
+#print axioms Entangled.ContinuousGrid.Reference.TraceBlock.row_eq
+#print axioms Entangled.ContinuousGrid.Reference.TraceBlock.col_eq
+
+-- Entangled/PlaneRareMixed.lean
+#print axioms Entangled.ContinuousGrid.Reference.Q_rare_mixed
+
+-- Entangled/PlaneRareModel.lean
+#print axioms Entangled.ContinuousGrid.RareStar.joined_special
+#print axioms Entangled.ContinuousGrid.RareStar.S_path
+#print axioms Entangled.ContinuousGrid.RareStar.op
+#print axioms Entangled.ContinuousGrid.RareStar.admissible
+
+-- Entangled/PlaneRareMotion.lean
+#print axioms Entangled.ContinuousGrid.RareStar.avoids
+#print axioms Entangled.ContinuousGrid.RareStar.change_bound
+#print axioms Entangled.ContinuousGrid.RareStar.motion
+
+-- Entangled/PlaneRarePath.lean
+#print axioms Entangled.ContinuousGrid.RareStar.varied_apply
+#print axioms Entangled.ContinuousGrid.RareStar.varied_edge
+#print axioms Entangled.ContinuousGrid.RareStar.varied_block
+#print axioms Entangled.ContinuousGrid.RareStar.derivative_near
+
+-- Entangled/PlaneRareRaw.lean
+#print axioms Entangled.ContinuousGrid.RareStar.reweighted_left
+#print axioms Entangled.ContinuousGrid.RareStar.reweighted_right
+#print axioms Entangled.ContinuousGrid.RareStar.reweighted_bound
+
+-- Entangled/PlaneRareRow.lean
+#print axioms Entangled.Spectral.PlaneRare.dual_affine
+#print axioms Entangled.Spectral.PlaneRare.row_curve
+#print axioms Entangled.ContinuousGrid.Reference.A_Q_rare_row
+#print axioms Entangled.ContinuousGrid.Reference.Q_rare_row
+
+-- Entangled/PlaneRareStar.lean
+#print axioms Entangled.ContinuousGrid.RareStar.ordinary_ne_row
+#print axioms Entangled.ContinuousGrid.RareStar.ordinary_ne_exceptional
+#print axioms Entangled.ContinuousGrid.RareStar.C_eq
+#print axioms Entangled.ContinuousGrid.RareStar.special_zero
+#print axioms Entangled.ContinuousGrid.RareStar.special_self
+#print axioms Entangled.ContinuousGrid.RareStar.ordinary_zero
+#print axioms Entangled.ContinuousGrid.RareStar.trace_S
+#print axioms Entangled.ContinuousGrid.RareStar.trace_C
+#print axioms Entangled.ContinuousGrid.RareStar.smooth
+#print axioms Entangled.ContinuousGrid.RareStar.symmetric
+#print axioms Entangled.ContinuousGrid.RareStar.Q_ordinary
+#print axioms Entangled.ContinuousGrid.RareStar.Q_special
+#print axioms Entangled.ContinuousGrid.RareStar.Q_pair
+#print axioms Entangled.ContinuousGrid.RareStar.Q_ordinary_pair
+#print axioms Entangled.ContinuousGrid.RareStar.Q_special_pair
+#print axioms Entangled.ContinuousGrid.RareStar.Q_missing
+#print axioms Entangled.ContinuousGrid.RareStar.Q_support
+#print axioms Entangled.ContinuousGrid.RareStar.Q_nonneg
+
+-- Entangled/PlaneRareWeighted.lean
+#print axioms Entangled.ContinuousGrid.RareStar.weighted_schur
+#print axioms Entangled.ContinuousGrid.RareStar.weighted_exceptional
+#print axioms Entangled.ContinuousGrid.RareStar.comparison_weighted
+
+-- Entangled/PlaneRareWord.lean
+#print axioms Entangled.Spectral.corr_block
+#print axioms Entangled.Spectral.massBlock_eq_block
+#print axioms Entangled.ContinuousGrid.Reference.columnZ_prod
+#print axioms Entangled.ContinuousGrid.Reference.columnZ_pair
+#print axioms Entangled.Spectral.corr_weighted_near
+
+-- Entangled/PlaneRecovery.lean
+#print axioms Entangled.ContinuousGrid.WindowData.switched_rare
+#print axioms Entangled.ContinuousGrid.WindowData.exceptional_test
+
+-- Entangled/PlaneRegular.lean
+#print axioms Entangled.ContinuousGrid.coneData_line
+#print axioms Entangled.ContinuousGrid.coneData_reference
+#print axioms Entangled.ContinuousGrid.coneData_lipschitz
+#print axioms Entangled.ContinuousGrid.coneData_diff
+
+-- Entangled/PlaneRegularCell.lean
+#print axioms Entangled.ContinuousGrid.WeightData.mass_C1
+#print axioms Entangled.ContinuousGrid.WeightData.first_C1
+
+-- Entangled/PlaneRegularCompact.lean
+#print axioms Entangled.Spectral.quadratic_compact
+#print axioms Entangled.Spectral.potential_compact
+
+-- Entangled/PlaneRegularFourth.lean
+#print axioms Entangled.Heat.gaussian_fourth_le_enlarged
+#print axioms Entangled.ContinuousGrid.gaussianCell_higher_moments
+
+-- Entangled/PlaneRegularGaussian.lean
+#print axioms Entangled.ContinuousGrid.sum_cellMass
+#print axioms Entangled.ContinuousGrid.sum_cellFirst
+#print axioms Entangled.ContinuousGrid.cellMass_C1
+#print axioms Entangled.ContinuousGrid.cellFirst_C1
+
+-- Entangled/PlaneRegularJet.lean
+#print axioms Entangled.ContinuousGrid.edge_jet
+
+-- Entangled/PlaneRegularModel.lean
+#print axioms Entangled.ContinuousGrid.WindowData.scalar_admissible
+#print axioms Entangled.ContinuousGrid.WindowData.scalar_model_bounds
+
+-- Entangled/PlaneRegularMoment.lean
+#print axioms Entangled.ContinuousGrid.rootCost_nonneg
+#print axioms Entangled.ContinuousGrid.coneData_roots
+
+-- Entangled/PlaneRegularMotion.lean
+#print axioms Entangled.ContinuousGrid.WindowData.scalar_motion
+#print axioms Entangled.ContinuousGrid.WindowData.scalarKernel_bound
+#print axioms Entangled.ContinuousGrid.WindowData.scalarKernel_left
+#print axioms Entangled.ContinuousGrid.WindowData.scalarKernel_right
+#print axioms Entangled.ContinuousGrid.WindowData.scalar_joined
+#print axioms Entangled.ContinuousGrid.WindowData.scalar_endpoint_model
+
+-- Entangled/PlaneRegularProfile.lean
+#print axioms Entangled.ContinuousGrid.WeightData.energy_C1
+#print axioms Entangled.ContinuousGrid.WeightData.current_C1
+
+-- Entangled/PlaneRegularScalar.lean
+#print axioms Entangled.ContinuousGrid.coneData_weight_bounds
+#print axioms Entangled.ContinuousGrid.coneData_density_bounds
+#print axioms Entangled.ContinuousGrid.Reference.scalar_bound
+#print axioms Entangled.ContinuousGrid.coneData_scalar_bound
+
+-- Entangled/PlaneRegularTransport.lean
+#print axioms Entangled.ContinuousGrid.Transport.pull_diff
+#print axioms Entangled.ContinuousGrid.Transport.point_C1
+#print axioms Entangled.ContinuousGrid.Transport.pull_lip
+#print axioms Entangled.ContinuousGrid.Transport.pull_continuousOn
+#print axioms Entangled.ContinuousGrid.Transport.pull_ac
+
+-- Entangled/PlaneRegularTriple.lean
+#print axioms Entangled.ContinuousGrid.Reference.scalar_second_variation
+#print axioms Entangled.ContinuousGrid.Reference.scalarTriple_pair
+#print axioms Entangled.ContinuousGrid.Reference.scalar_dom
+
+-- Entangled/PlaneReindex.lean
+#print axioms Entangled.ContinuousGrid.WindowData.asRare_fits
+#print axioms Entangled.ContinuousGrid.WindowData.asRare_raw
+#print axioms Entangled.ContinuousGrid.WindowData.asRare_ordinary
+#print axioms Entangled.ContinuousGrid.WindowData.asRare_gram
+#print axioms Entangled.ContinuousGrid.WindowData.asRare_functional
+
+-- Entangled/PlaneRemainder.lean
+#print axioms Entangled.ContinuousGrid.WindowData.tail_row
+
+-- Entangled/PlaneResolvent.lean
+#print axioms Entangled.ContinuousGrid.WindowData.rare_heat
+#print axioms Entangled.ContinuousGrid.WindowData.rare_heat_law
+
+-- Entangled/PlaneRowAssign.lean
+#print axioms Entangled.ContinuousGrid.WindowData.assignedKernel_eq
+#print axioms Entangled.ContinuousGrid.WindowData.assignedKernel_bound
+#print axioms Entangled.ContinuousGrid.WindowData.assignedCost_eq
+#print axioms Entangled.ContinuousGrid.WindowData.assignedCost_bound
+
+-- Entangled/PlaneRowBase.lean
+#print axioms Entangled.Spectral.SameColumns.join
+#print axioms Entangled.Spectral.SameColumns.smul
+#print axioms Entangled.Spectral.RowSwitch.order
+#print axioms Entangled.Spectral.RowSwitch.signed_product
+#print axioms Entangled.Spectral.RowSwitch.energy_eq
+#print axioms Entangled.Spectral.RowSwitch.hessian
+
+-- Entangled/PlaneRowBound.lean
+#print axioms Entangled.ContinuousGrid.Column.Diagonal.lintegral_mono
+#print axioms Entangled.ContinuousGrid.WindowData.weighted_Q
+#print axioms Entangled.ContinuousGrid.WindowData.integrated_recovery
+
+-- Entangled/PlaneRowColumns.lean
+#print axioms Entangled.Spectral.marginal_prod
+#print axioms Entangled.Spectral.massBlock_col
+#print axioms Entangled.Spectral.weighted_massBlock_col
+
+-- Entangled/PlaneRowEdge.lean
+#print axioms Entangled.ContinuousGrid.Reference.trace_edge
+
+-- Entangled/PlaneRowExterior.lean
+#print axioms Entangled.ContinuousGrid.WindowData.weighted_columns
+#print axioms Entangled.ContinuousGrid.WindowData.exterior_point
+#print axioms Entangled.ContinuousGrid.WindowData.exterior_of_join
+
+-- Entangled/PlaneRowGain.lean
+#print axioms Entangled.ContinuousGrid.Reference.TraceBlock.scale
+#print axioms Entangled.ContinuousGrid.Reference.recover_rows
+#print axioms Entangled.ContinuousGrid.cone_recover_rows
+
+-- Entangled/PlaneRowGrid.lean
+#print axioms Entangled.ContinuousGrid.rowVariance_self
+#print axioms Entangled.ContinuousGrid.rowVariance_other
+#print axioms Entangled.ContinuousGrid.rowVariance_mem
+#print axioms Entangled.ContinuousGrid.ShiftWeights.multiplier_pos
+#print axioms Entangled.ContinuousGrid.ShiftWeights.massAt_multiplier
+#print axioms Entangled.ContinuousGrid.ShiftWeights.μ_multiplier
+#print axioms Entangled.ContinuousGrid.ShiftWeights.rowReference_mass
+#print axioms Entangled.ContinuousGrid.ShiftWeights.massAt_other
+#print axioms Entangled.ContinuousGrid.ShiftWeights.switch
+#print axioms Entangled.ContinuousGrid.ShiftWeights.unit_switch
+#print axioms Entangled.ContinuousGrid.ShiftWeights.same_edge
+#print axioms Entangled.ContinuousGrid.ShiftWeights.same_block
+#print axioms Entangled.ContinuousGrid.IncidentBlock.same
+#print axioms Entangled.ContinuousGrid.IncidentBlock.switch_hessian
+
+-- Entangled/PlaneRowIntegral.lean
+#print axioms Entangled.ContinuousGrid.WindowData.originalQ_aesm
+#print axioms Entangled.ContinuousGrid.WindowData.originalQ_nonneg
+#print axioms Entangled.ContinuousGrid.WindowData.absorb_log
+
+-- Entangled/PlaneRowLaw.lean
+#print axioms Entangled.ContinuousGrid.parameterEquiv_pos
+#print axioms Entangled.ContinuousGrid.parameterEquiv_map
+#print axioms Entangled.ContinuousGrid.scaled_transfer
+#print axioms Entangled.ContinuousGrid.scaled_transfer_diagonal
+
+-- Entangled/PlaneRowMixed.lean
+#print axioms Entangled.ContinuousGrid.WindowData.op_energy
+#print axioms Entangled.ContinuousGrid.WindowData.mixedCoeff_nonneg
+#print axioms Entangled.ContinuousGrid.WindowData.star_mixed
+#print axioms Entangled.ContinuousGrid.WindowData.join_mixed
+
+-- Entangled/PlaneRowModel.lean
+#print axioms Entangled.ContinuousGrid.WindowData.weightedQ_eq
+#print axioms Entangled.ContinuousGrid.WindowData.weighted_heat_eq
+#print axioms Entangled.ContinuousGrid.WindowData.budget_law
+#print axioms Entangled.ContinuousGrid.WindowData.diagonal_law
+
+-- Entangled/PlaneRowOriginal.lean
+#print axioms Entangled.ContinuousGrid.WindowData.columnCost_eq
+#print axioms Entangled.ContinuousGrid.WindowData.auxiliary_column
+#print axioms Entangled.ContinuousGrid.WindowData.starOperator_original
+#print axioms Entangled.ContinuousGrid.WindowData.star_row_scaled
+#print axioms Entangled.ContinuousGrid.WindowData.join_row_scaled
+
+-- Entangled/PlaneRowPath.lean
+#print axioms Entangled.ContinuousGrid.matrixOf_size
+#print axioms Entangled.ContinuousGrid.ShiftWeights.path_scaled_eq
+#print axioms Entangled.ContinuousGrid.ShiftWeights.pathOp_massAt
+#print axioms Entangled.ContinuousGrid.ShiftWeights.path_ne
+#print axioms Entangled.ContinuousGrid.ShiftWeights.path_same
+#print axioms Entangled.ContinuousGrid.ShiftWeights.path_scaled_size
+#print axioms Entangled.ContinuousGrid.pathOp_estimates
+
+-- Entangled/PlaneRowRecovery.lean
+#print axioms Entangled.Spectral.RowSwitch.unit_energy
+#print axioms Entangled.Spectral.RowSwitch.unit_recover
+
+-- Entangled/PlaneRowScalar.lean
+#print axioms Entangled.ContinuousGrid.WindowData.data_multiplier
+#print axioms Entangled.ContinuousGrid.WindowData.model_row_reference
+#print axioms Entangled.ContinuousGrid.WindowData.originalQ_switch
+#print axioms Entangled.ContinuousGrid.WindowData.switched_diagonal
+#print axioms Entangled.ContinuousGrid.WindowData.scalar_row_budget
+
+-- Entangled/PlaneRowSingle.lean
+#print axioms Entangled.Spectral.potential_eq_gram
+#print axioms Entangled.Spectral.potential_unit
+#print axioms Entangled.ContinuousGrid.Reference.single_off
+#print axioms Entangled.ContinuousGrid.WindowData.single_functional
+#print axioms Entangled.ContinuousGrid.WindowData.single_edge_diagonal
+
+-- Entangled/PlaneRowStars.lean
+#print axioms Entangled.ContinuousGrid.WindowData.star_diagonal_bound
+#print axioms Entangled.ContinuousGrid.WindowData.join_diagonal_bound
+#print axioms Entangled.ContinuousGrid.WindowData.star_row_budget
+#print axioms Entangled.ContinuousGrid.WindowData.join_row_budget
+
+-- Entangled/PlaneRowSteps.lean
+#print axioms Entangled.ContinuousGrid.WindowData.K_ge_two
+#print axioms Entangled.ContinuousGrid.WindowData.log_K
+#print axioms Entangled.ContinuousGrid.WindowData.interpolation_steps
+#print axioms Entangled.ContinuousGrid.WindowData.interpolation_rate
+#print axioms Entangled.ContinuousGrid.WindowData.tailDelta_bounds
+#print axioms Entangled.ContinuousGrid.WindowData.tailDelta_log
+
+-- Entangled/PlaneRowTrace.lean
+#print axioms Entangled.ContinuousGrid.ShiftWeights.rowReference_pos
+#print axioms Entangled.ContinuousGrid.ShiftWeights.scalar_unit_Q
+#print axioms Entangled.ContinuousGrid.ShiftWeights.trace_unit_Q
+#print axioms Entangled.ContinuousGrid.IncidentBlock.heatOp_trace
+#print axioms Entangled.ContinuousGrid.IncidentBlock.heatOp_same
+#print axioms Entangled.ContinuousGrid.IncidentBlock.unit_Q
+#print axioms Entangled.ContinuousGrid.IncidentBlock.join_unit_Q
+
+-- Entangled/PlaneRowTwo.lean
+#print axioms Entangled.Spectral.pairEnergy_transpose
+#print axioms Entangled.Spectral.pairEnergy_aux
+#print axioms Entangled.Spectral.pairEnergy_three
+#print axioms Entangled.Spectral.pairEnergy_hessian
+#print axioms Entangled.Spectral.plain_pair_hessian
+
+-- Entangled/PlaneRowWindow.lean
+#print axioms Entangled.ContinuousGrid.WindowData.star_row
+#print axioms Entangled.ContinuousGrid.WindowData.join_row
+#print axioms Entangled.ContinuousGrid.WindowData.scalar_row_test
+#print axioms Entangled.ContinuousGrid.WindowData.exceptional_row
+
+-- Entangled/PlaneScalar.lean
+#print axioms Entangled.ContinuousGrid.WindowData.scalar_heat
+#print axioms Entangled.ContinuousGrid.WindowData.scalar_test
+
+-- Entangled/PlaneScale.lean
+#print axioms Entangled.ContinuousGrid.shiftDensity_pos
+#print axioms Entangled.ContinuousGrid.shiftDensity_measurable
+#print axioms Entangled.ContinuousGrid.shiftDensity_integrable
+#print axioms Entangled.ContinuousGrid.shiftDensity_mass
+#print axioms Entangled.ContinuousGrid.shiftDensity_lintegral
+#print axioms Entangled.ContinuousGrid.shiftDensity_moment
+#print axioms Entangled.ContinuousGrid.shiftForce_nonneg
+#print axioms Entangled.ContinuousGrid.shiftForce_integral
+#print axioms Entangled.ContinuousGrid.shiftForce_lintegral
+#print axioms Entangled.ContinuousGrid.shiftForce_cost
+#print axioms Entangled.ContinuousGrid.density_scale
+#print axioms Entangled.ContinuousGrid.integral_density_scale
+#print axioms Entangled.ContinuousGrid.lintegral_density_scale
+
+-- Entangled/PlaneScaleAreas.lean
+#print axioms Entangled.ContinuousGrid.WindowData.row_log_one
+#print axioms Entangled.ContinuousGrid.WindowData.cost_eq
+#print axioms Entangled.ContinuousGrid.WindowData.cost_two_eq
+#print axioms Entangled.ContinuousGrid.WindowData.cost_four_eq
+
+-- Entangled/PlaneScaleBound.lean
+#print axioms Entangled.ContinuousGrid.shiftLoss_bound
+#print axioms Entangled.ContinuousGrid.shiftForce_measurable
+#print axioms Entangled.ContinuousGrid.plane_weight_lintegral
+#print axioms Entangled.ContinuousGrid.plane_endpoint_lintegral
+#print axioms Entangled.ContinuousGrid.plane_force_lintegral
+#print axioms Entangled.ContinuousGrid.plane_force_window
+#print axioms Entangled.ContinuousGrid.plane_endpoint_integral
+#print axioms Entangled.ContinuousGrid.plane_force_integral
+
+-- Entangled/PlaneScaleCompact.lean
+#print axioms Entangled.Spectral.PlaneRare.partial_derivative
+#print axioms Entangled.Spectral.PlaneRare.compact_fiber
+#print axioms Entangled.Spectral.PlaneRare.res_bound
+#print axioms Entangled.Spectral.PlaneRare.Ψ_bound
+
+-- Entangled/PlaneScaleCost.lean
+#print axioms Entangled.ContinuousGrid.shiftLoss_lintegral
+#print axioms Entangled.ContinuousGrid.scaled_cost_of_majorant
+#print axioms Entangled.ContinuousGrid.WindowData.scaled_cost
+
+-- Entangled/PlaneScaleIntegrable.lean
+#print axioms Entangled.ContinuousGrid.scaled_cost_finite
+#print axioms Entangled.ContinuousGrid.WindowData.scaled_cost_integrable
+
+-- Entangled/PlaneScaleLog.lean
+#print axioms Entangled.ContinuousGrid.IncidentBlock.limit_le
+#print axioms Entangled.ContinuousGrid.IncidentBlock.limit_double
+#print axioms Entangled.ContinuousGrid.IncidentBlock.limit_pair
+#print axioms Entangled.ContinuousGrid.WindowData.logBase_nonneg
+#print axioms Entangled.ContinuousGrid.WindowData.logBase_mono
+#print axioms Entangled.ContinuousGrid.WindowData.logBase_growth
+#print axioms Entangled.ContinuousGrid.WindowData.logCost_growth
+#print axioms Entangled.ContinuousGrid.WindowData.logCoeff_nonneg
+#print axioms Entangled.ContinuousGrid.WindowData.log_total_le
+#print axioms Entangled.ContinuousGrid.WindowData.star_total_le
+#print axioms Entangled.ContinuousGrid.WindowData.join_total_le
+
+-- Entangled/PlaneScaleMotion.lean
+#print axioms Entangled.ContinuousGrid.scaled_error_window
+#print axioms Entangled.ContinuousGrid.scaled_motion_window
+#print axioms Entangled.ContinuousGrid.scaled_force_window
+
+-- Entangled/PlaneScalePsi.lean
+#print axioms Entangled.Spectral.PlaneRare.scaled_gram
+#print axioms Entangled.Spectral.PlaneRare.Ψ_scale
+#print axioms Entangled.Spectral.PlaneRare.Ψ_smooth
+#print axioms Entangled.Spectral.PlaneRare.Ψ_scale_near
+
+-- Entangled/PlaneScaleRare.lean
+#print axioms Entangled.ContinuousGrid.WindowData.rareMixed_growth
+#print axioms Entangled.ContinuousGrid.WindowData.rareColumnCoeff_nonneg
+#print axioms Entangled.ContinuousGrid.WindowData.rareColumnCost_le
+#print axioms Entangled.ContinuousGrid.WindowData.rareRowCoeff_nonneg
+#print axioms Entangled.ContinuousGrid.WindowData.rare_row_coeff_bound
+
+-- Entangled/PlaneScaleRecovery.lean
+#print axioms Entangled.ContinuousGrid.WindowData.recoveryCoeff_nonneg
+#print axioms Entangled.ContinuousGrid.WindowData.recovery_coeff_bound
+
+-- Entangled/PlaneScaleResidual.lean
+#print axioms Entangled.ContinuousGrid.Transport.Model.integral_residual_le
+
+-- Entangled/PlaneScaleRowCost.lean
+#print axioms Entangled.ContinuousGrid.WindowData.mixedBase_nonneg
+#print axioms Entangled.ContinuousGrid.WindowData.rowCoeff_nonneg
+#print axioms Entangled.ContinuousGrid.WindowData.log_row_coeff_bound
+#print axioms Entangled.ContinuousGrid.WindowData.log_row_tail_bound
+
+-- Entangled/PlaneScaleRows.lean
+#print axioms Entangled.ContinuousGrid.WindowData.star_row_uniform
+#print axioms Entangled.ContinuousGrid.WindowData.join_row_uniform
+#print axioms Entangled.ContinuousGrid.WindowData.star_row_tail
+#print axioms Entangled.ContinuousGrid.WindowData.join_row_tail
+#print axioms Entangled.ContinuousGrid.WindowData.log_row_test_bound
+#print axioms Entangled.ContinuousGrid.WindowData.star_test
+#print axioms Entangled.ContinuousGrid.WindowData.join_test
+
+-- Entangled/PlaneScaleTest.lean
+#print axioms Entangled.Motion.logCost_nonneg
+#print axioms Entangled.Motion.starLimit_nonneg
+#print axioms Entangled.Motion.Test.Identifies.time_cost
+#print axioms Entangled.Motion.Test.Identifies.space_cost
+#print axioms Entangled.ContinuousGrid.WindowData.curve_data_zero
+#print axioms Entangled.ContinuousGrid.WindowData.curve_model_Q
+
+-- Entangled/PlaneScaleTotal.lean
+#print axioms Entangled.ContinuousGrid.WindowData.heatCoeff_nonneg
+#print axioms Entangled.ContinuousGrid.WindowData.shiftLoss_nonneg
+#print axioms Entangled.ContinuousGrid.WindowData.restrictedCost_two_nonneg
+#print axioms Entangled.ContinuousGrid.WindowData.total_le
+#print axioms Entangled.ContinuousGrid.WindowData.scalarCoeff_nonneg
+#print axioms Entangled.ContinuousGrid.WindowData.scalar_total_le
+
+-- Entangled/PlaneScaleTrace.lean
+#print axioms Entangled.ContinuousGrid.WindowData.star_motion
+#print axioms Entangled.ContinuousGrid.WindowData.join_motion
+
+-- Entangled/PlaneScaleUniform.lean
+#print axioms Entangled.ContinuousGrid.WindowData.pathCost_nonneg
+#print axioms Entangled.ContinuousGrid.WindowData.pathCost_bound
+#print axioms Entangled.ContinuousGrid.WindowData.rareCoeff_nonneg
+#print axioms Entangled.ContinuousGrid.WindowData.rare_total_le
+
+-- Entangled/PlaneScaleVelocity.lean
+#print axioms Entangled.ContinuousGrid.shiftForce_one
+#print axioms Entangled.ContinuousGrid.shiftForce_pos
+#print axioms Entangled.ContinuousGrid.coord_le_shiftForce
+#print axioms Entangled.ContinuousGrid.WindowData.normalized_component
+#print axioms Entangled.ContinuousGrid.WindowData.velocityBound
+#print axioms Entangled.ContinuousGrid.WindowData.time_weight
+#print axioms Entangled.ContinuousGrid.WindowData.space_weight
+
+-- Entangled/PlaneScaleWindow.lean
+#print axioms Entangled.ContinuousGrid.toParameter_measurable
+#print axioms Entangled.ContinuousGrid.shifted_scaled
+#print axioms Entangled.ContinuousGrid.window_scaled
+#print axioms Entangled.ContinuousGrid.scaledWeight_measurable
+#print axioms Entangled.ContinuousGrid.scaledWeight_finite
+#print axioms Entangled.ContinuousGrid.scaledBase_pos
+#print axioms Entangled.ContinuousGrid.scaled_map
+#print axioms Entangled.ContinuousGrid.scaled_integrable_iff
+#print axioms Entangled.ContinuousGrid.scaled_integral
+
+-- Entangled/PlaneSquare.lean
+#print axioms Entangled.Spectral.arm_square
+#print axioms Entangled.Spectral.arm_relabel
+#print axioms Entangled.ContinuousGrid.IncidentBlock.rest_disjoint
+#print axioms Entangled.ContinuousGrid.IncidentBlock.rest_unmarked
+
+-- Entangled/PlaneStarCost.lean
+#print axioms Entangled.ContinuousGrid.WindowData.star_heat_of_growth
+#print axioms Entangled.ContinuousGrid.WindowData.join_heat_of_growth
+#print axioms Entangled.ContinuousGrid.WindowData.rare_heat_of_growth
+
+-- Entangled/PlaneStarSum.lean
+#print axioms Entangled.ContinuousGrid.WindowData.arm_bounded
+#print axioms Entangled.ContinuousGrid.WindowData.arm_raw
+#print axioms Entangled.ContinuousGrid.WindowData.peel_energy
+#print axioms Entangled.ContinuousGrid.WindowData.op_single
+#print axioms Entangled.ContinuousGrid.WindowData.op_rest
+#print axioms Entangled.ContinuousGrid.WindowData.starSquare_bounded
+#print axioms Entangled.ContinuousGrid.WindowData.starSquare_exceptional
+
+-- Entangled/PlaneStars.lean
+#print axioms Entangled.ContinuousGrid.WindowData.star_heat
+#print axioms Entangled.ContinuousGrid.WindowData.join_heat
+#print axioms Entangled.ContinuousGrid.WindowData.auxiliary_bound
+
+-- Entangled/PlaneTransport.lean
+#print axioms Entangled.ContinuousGrid.Transport.weight_line
+#print axioms Entangled.ContinuousGrid.Transport.mass_line
+#print axioms Entangled.ContinuousGrid.Transport.weight_scaled
+#print axioms Entangled.ContinuousGrid.Transport.time_deriv
+#print axioms Entangled.ContinuousGrid.Transport.time_scaled
+#print axioms Entangled.ContinuousGrid.Transport.point_direction
+#print axioms Entangled.ContinuousGrid.Transport.space_deriv
+#print axioms Entangled.ContinuousGrid.Transport.frozen_time
+#print axioms Entangled.ContinuousGrid.Transport.frozen_space
+
+-- Entangled/PlaneVertex.lean
+#print axioms Entangled.ContinuousGrid.WindowData.single_arm_test
+#print axioms Entangled.ContinuousGrid.WindowData.vertex_test
+
+-- Entangled/PlaneVertexCost.lean
+#print axioms Entangled.ContinuousGrid.WindowData.vertexCoeff_nonneg
+#print axioms Entangled.ContinuousGrid.WindowData.cost_five_eq
+#print axioms Entangled.ContinuousGrid.WindowData.vertex_cost
+
 -- Entangled/RealShift.lean
 #print axioms Entangled.ContinuousGrid.complex_shift_of_real
 
@@ -1573,12 +2408,23 @@ import Entangled
 #print axioms Entangled.Triangle.geom_summable
 #print axioms Entangled.Triangle.short_sum
 
+-- Entangled/WindowEntries.lean
+#print axioms Entangled.ContinuousGrid.WindowData.graph_μ_measurable
+#print axioms Entangled.ContinuousGrid.WindowData.graph_σ_measurable
+#print axioms Entangled.ContinuousGrid.WindowData.graph_F_measurable
+#print axioms Entangled.ContinuousGrid.WindowData.graph_bounded_measurable
+#print axioms Entangled.ContinuousGrid.WindowData.graph_op_measurable
+
 -- Entangled/WindowGraph.lean
 #print axioms Entangled.ContinuousGrid.WindowData.mass_measurable
 #print axioms Entangled.ContinuousGrid.WindowData.integral_eq
 #print axioms Entangled.ContinuousGrid.WindowData.pair_cost
 #print axioms Entangled.ContinuousGrid.WindowData.bound
 #print axioms Entangled.ContinuousGrid.realWindows_of_vertex_tests
+
+-- Entangled/WindowHessian.lean
+#print axioms Entangled.Spectral.continuous_rowHessian_entries
+#print axioms Entangled.Spectral.measurable_rowHessian_of_entries
 
 -- Entangled/WindowMeasure.lean
 #print axioms Entangled.ContinuousGrid.positiveScale_pos
@@ -1592,3 +2438,13 @@ import Entangled
 #print axioms Entangled.ContinuousGrid.WindowData.regularization_bounds
 #print axioms Entangled.ContinuousGrid.WindowData.regularization_log
 #print axioms Entangled.ContinuousGrid.WindowData.exterior_from_log
+
+-- Entangled/WindowVertex.lean
+#print axioms Entangled.ContinuousGrid.Column.Diagonal.of_lintegral
+#print axioms Entangled.ContinuousGrid.WindowData.starSquare_measurable
+#print axioms Entangled.ContinuousGrid.WindowData.starSquare_nonneg
+#print axioms Entangled.ContinuousGrid.WindowData.star_hessian_measurable
+#print axioms Entangled.ContinuousGrid.WindowData.join_hessian_measurable
+#print axioms Entangled.ContinuousGrid.WindowData.vertex_integral
+#print axioms Entangled.ContinuousGrid.WindowData.star_hessian_integral
+#print axioms Entangled.ContinuousGrid.WindowData.join_hessian_integral

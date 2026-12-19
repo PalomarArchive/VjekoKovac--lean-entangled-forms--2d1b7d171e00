@@ -103,4 +103,4 @@ Young's inequality gives this last bound even when $Q_{ii}=0$.
 | [resolvent_cone_errors_sup](../Entangled/MovePathIntegral.lean) | $8\mathcal B\cdot7P$ |
 | [log_cone_errors_sup](../Entangled/MoveStarWindow.lean) | $8\mathcal B\cdot((1+k)A_R+k^2B_R/2)\ell$ |
 
-These are upper bounds for nonnegative errors. Arbitrary choices of shift or velocity need no additional measurability assumption for the majorization. For §6.2 the particular signed integrands must still be shown measurable and integrable, and the varying-weight differentiation and integrations by parts must be proved. The derivative estimate alone gives no such interchange. The full shifted Gaussian estimate and hence the unconditional Theorem 2 remain open in this repository.
+These are upper bounds for nonnegative errors. Arbitrary choices of shift or velocity need no additional measurability assumption for the majorization. [Section 6.2](section62.md) proves the signed integrability, differentiation and integration by parts on the positive-variance grid. The remaining graph estimates are listed in the [proof guide](proof.md).

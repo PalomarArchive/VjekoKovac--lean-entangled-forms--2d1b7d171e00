@@ -1,7 +1,37 @@
-$ export LEAN_NUM_THREADS=3
-$ bash scripts/cache.sh
-Current branch: HEAD
-Using cache from origin: (some leanprover-community/mathlib4)
-No files to download
-Already decompressed 3311 file(s)
+$ python3 scripts/check-revisions.py
+mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+plausible dfa4f38190d07c37e315953e08b90fe2d95b3c24
+LeanSearchClient d6b4c7be5be75ec4917c873ac50c756dc1436372
+importGraph a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93
+proofwidgets df72b022e558978a1c50264cfc4d7fec86fa8e04
+aesop 4a174c490d8707121c4a9290800489f105d85e07
+Qq dce0ad79c486cb1fb504af04f953c3466b0c6db8
+batteries 66e469188fe07963e5cf666c7d4433f45b8131c5
+Cli c24fe6078c630e89b489bffe59b3e20ac30d12c8
+All manifest revisions matched.
+Exit status 0
+$ sha256sum ../public.list ../publicMathlib.lean ../public_get.py ../public_unpack.py
+85c9b5d40074a2ef8e468af2059c1f8c3b123c5fa0896492363b9840829d9faa  ../public.list
+f1de490a1bab53da41209c73e1c3d2222602769d4fd101d8b8b2faa837280e69  ../publicMathlib.lean
+c3246491261154c2db7bf750ff310b4922e174039965120b52f7db83f5f3bd3f  ../public_get.py
+64bcc63e7aa3de0f636af6b7da064efb577143af58597918e8833e00c66acf50  ../public_unpack.py
+Exit status 0
+$ wc -l ../public.list
+9031 ../public.list
+Exit status 0
+$ cat ../getPublic.log
+/workspace/scratch/be319553ebee/publiclib/../public_get.py:5: SyntaxWarning: invalid escape sequence '\.'
+  assert len(src)==9031 and all(re.fullmatch('[a-f0-9]{16}\.ltar',f) for f in files)
+Remaining release assets: 9030
+Remaining release assets: 0
+missing 0
+Exit status 0
+$ tail -n 1 ../unpack62.log
+9031
+Exit status 0
+$ python3 -c from pathlib import Path
+files = [line.split()[1] for line in Path("../public.list").read_text().splitlines()]
+assert len(files)==9031 and all((Path("../publiclib")/f).stat().st_size>0 for f in files)
+print(len(files), "public dependency archives present")
+9031 public dependency archives present
 Exit status 0

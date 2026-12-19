@@ -24,3 +24,11 @@ Hessian proofs, including the potential estimate in MixedTree at
 94c93c1b70c447f17277b9004d08dab8fbed470a. The additional replay script
 follows the primitive and quotient root list of Lean 4.35.0's
 Lake/CLI/Check.lean. See blueprints/section43.md.
+
+The continuous §6.2 proofs reuse the existing spectral split, Gram
+comparison, Chebyshev interpolation and the weight bounds in this
+repository. The proof of spatial integration by parts uses mathlib's
+absolute continuity, translation invariance and product integration.
+The §6.2 proof replay follows scripts/replay-section43.sh.
+See blueprints/section62.md for the proof and docs/review.md for
+the independent AI checks.

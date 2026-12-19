@@ -1,0 +1,9 @@
+$ lake env leanchecker -v Entangled.WindowHessian
+replaying Entangled.WindowHessian
+Exit status 0
+$ lake env leanchecker -v Entangled.WindowEntries
+replaying Entangled.WindowEntries
+Exit status 0
+$ lake env leanchecker -v Entangled.WindowVertex
+replaying Entangled.WindowVertex
+Exit status 0

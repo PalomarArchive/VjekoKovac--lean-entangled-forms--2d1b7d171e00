@@ -1,0 +1,12 @@
+$ bash scripts/replay-section62.sh
+✔ [3636/3637] Built Entangled (3.3s)
+Build completed successfully (3637 jobs).
+Exporting 555 public §6.2 proofs listed in Axioms.lean
+Running con-ron in verified mode
+con-ron: accepted 59416 declarations (--verified)
+Running NanoDa with unpermitted_axiom_hard_error enabled
+NanoDa exited successfully
+Running the Lean kernel on the same export
+Lean default kernel accepts the solution
+All three kernels accepted the §6.2 export
+Exit status 0

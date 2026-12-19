@@ -28,7 +28,7 @@ project:
     F_e∈L^{p_e}(ℝ²) and all jointly Borel measurable uniformly Schwartz
     families with coordinatewise cancellation on P and seminorms of orders 0≤k,n≤d bounded by B. The formalization
     proves the general-kernel expansion and the passage to arbitrary inputs.
-    Supporting results for §4.3 use real tables, a least-area edge ab,
+    Supporting results for §4.3 use real tables, a least-area edge,
     τ=s_min/(2s_max), K=4/τ², the §6.1 cone weights m,w_a,w_b, and Gaussian
     cell masses of variances α_i t² with 1≤α_i≤2. For the scalar energy,
     the distinguished-edge resolvent with 0<λ·(4⁸)²≤1/4, and the trace
@@ -36,12 +36,31 @@ project:
     first two cases and ℓ=log(2/δ) in the third. Uniformly for t>0 and
     shifts y, ∫_{ℝ²} mE dz ≤ Cℓ s_min log²(4s_max/s_min). At regular points
     let dots vary only the weights, at scaled time and centre speeds ≤t in
-    absolute value, and set e=(|ṁ|+∑_{j=a,b}∫|ẇ_j|dν̄_j)/m using the
+    absolute value, and set e=(|ṁ|+∑_{j=left,right}∫|ẇ_j|dν̄_j)/m using the
     enlarged cell masses. For first and second variations A_i,Q_ii in the
     signed cell direction given by the Gaussian average of (x_i−p_i)/(α_i t),
     |∂(mE)|≤Cℓme and |∂(mA_i)|≤Cm(ℓe+√(ℓeQ_ii)), with the square-root
     term unnecessary for the scalar and resolvent estimates. These bounds
     are uniform in the mesh and cutoff apart from the displayed factors.
+    For §6.2 the real tables may have any positive integer number of equal cells
+    per axis on [−n,n), n≥1 an integer. Put H=log(4s_max/s_min), take
+    any β>0, 0<a≤b, p_i=L_i z+y_i,
+    and integrate over (a,b]×ℝ²×ℝ^V with dΛ=m dz (∏_i g_{βt²}(y_i)) dy dt/t.
+    Let μ_i(x)=γ_i(x)∫_x g_{2t²}(v−p_i)dv on every cell including the exterior,
+    with γ_i=w_i/m at each distinguished endpoint and γ_i=1 elsewhere.
+    For a selected row r set d(x)=∫_x h_{t²}(v−p_r)dv/(√2∫_x g_{2t²}(v−p_r)dv).
+    For any nonempty fixed star with neighbour set I, write M_i for its
+    row-first real kernels, with S=mU/(w_left w_right) at the distinguished
+    edge. Then ∫ ∑_{v∈cells^I}(∏_i μ_i(v_i))(∑_x μ_r(x)d(x)∏_i M_i(x,v_i))² dΛ
+    ≤ C_V(1+β)^4 s_min H^5. For each partition into one or two nonempty
+    groups A use B_i=M_i except B_i=S/K on the distinguished edge.
+    Concatenate the blocks J_A(x,y)=√μ_r(x) ∏_{i∈A}(B_i(x,y_i)√μ_i(y_i))
+    as J. For 0<δ≤1/2 the integrated trace-log Hessian
+    ∫ b^δ_{J*J}(J*diag(d)J) dΛ ≤ C_R(1+β)^3 log²(2/δ) s_min H²,
+    with b^δ_X(V)=∫_δ^∞ tr(((λI+X)⁻¹V)²) dλ.
+    Here J* denotes the transpose. Both constants depend only on G,L.
+    These vertex estimates are proved
+    without the Gaussian graph hypothesis.
 classification:
   arxiv: ["math.CA"]
   msc2020: ["42B20", "42B25"]
@@ -78,11 +97,11 @@ automation:
     - method: agent
       models: ["OpenAI GPT-6 (Codex)"]
       framework: "Codex Work Mode, parallel Lean formalization, documentation and verification."
-      tool_setup: "Lean 4.35.0, mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Local Comparator with Lean, NanoDa and con-ron in trusted-tree mode. The same three kernels replayed a separate export of all 325 public §4.3 theorems."
+      tool_setup: "Lean 4.35.0, mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Local Comparator with Lean, NanoDa and con-ron in trusted-tree mode. Separate three-kernel proof exports cover the 325 Move theorems of §4.3 and 555 Plane theorems of §6.2."
     - method: agent
       models: ["OpenAI GPT-6 (Codex)"]
       framework: "AI statement and proof reviews."
-      tool_setup: "Separate agents checked the specification, Gaussian grid reduction, Fourier estimates and §4.3 weight calculations. See docs/review.md for the division of work."
+      tool_setup: "Separate agents checked the specification, Gaussian grid reduction, Fourier estimates and §4.3 weight calculations, then the §6.2 heat argument, normalization, row tests and interpolation costs. See docs/review.md for the division of work."
   notes: "The formalization author is Vjekoslav Kovač. AI agents wrote the Lean code. No independent human review is claimed."
 review:
   status: "agent-reviewed"
@@ -93,10 +112,10 @@ fidelity:
     The graph estimate is an explicit hypothesis. The conclusion uses joint
     Borel evaluation, coordinatewise cancellation and almost-everywhere
     measurable inputs. The Fourier division argument works in frequency
-    variables. Only β>1 is used. Interpolation follows the kernel expansion.
+    variables. The transfer uses only β>1. Interpolation follows the kernel expansion.
     In §4.3 a finite inverse identity sums the alternating resolvent paths.
     The trace-log differentiation proof uses an integrated resolvent identity.
-    These library lemmas lie outside the conditional entry point’s proof closure.
+    Section 6.2 rescales shifts by y=tu before differentiating and covers every β>0. The grid row mask is divided by √2, so the two quadratic tests are halved. These library lemmas lie outside the conditional entry point’s proof closure.
 alignment:
   namespace: Entangled
   statements:
