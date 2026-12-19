@@ -349,7 +349,7 @@ For the problem formulation see Thiele’s Problem 13 in the first reference and
 - OpenAI, [The maximal triangular Hilbert transform at the symmetric point](https://github.com/openai/math/tree/main/preprints/The-maximal-triangular-Hilbert-transform-at-the-symmetric-point-September-24-2026), 24 September 2026.
 - OpenAI, [An $`L^3`$ bound for the dyadic triangular Hilbert form](https://github.com/openai/math/tree/main/preprints/An-L3-bound-for-the-dyadic-triangular-Hilbert-form-October-5-2026), 5 October 2026.
 - OpenAI, [Annular variation of the triangular Hilbert transform at the symmetric point](https://github.com/openai/math/tree/main/preprints/Annular-variation-of-the-triangular-Hilbert-transform-at-the-symmetric-point-October-5-2026), 5 October 2026.
-- W. Li, B. Liu, H. Wang and S. Wu, [The triangular Hilbert transform: the full Hölder range and maximal truncations](https://arxiv.org/abs/2612.22040), preprint, 14 December 2026. Theorem B treats the full open scalar range. Theorem A treats maximal truncations for both input exponents strictly above two.
+- W. Li, B. Liu, H. Wang and S. Wu, [The triangular Hilbert transform: the full Hölder range and maximal truncations](https://arxiv.org/abs/2612.22040), preprint, 14 December 2026.
 
 ### Entangled forms, graphs and hypergraphs
 
