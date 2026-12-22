@@ -36,7 +36,7 @@ sources:
   - title: "Continuous bound for entangled singular integral forms on finite simple graphs"
     type: "original-proof"
     location: "README.md, Main theorem"
-    relationship: formalizes
+    relationship: other
     note: "The result is stated independently in Challenge.lean and proved in Solution.lean."
 related_formalizations:
   - relationship: independent
