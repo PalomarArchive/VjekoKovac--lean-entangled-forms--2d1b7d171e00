@@ -52,7 +52,7 @@ def audit_source():
     if set(MAIN["permitted_axioms"]) != ALLOWED:
         sys.exit("Unexpected Comparator axiom list")
     files = [ROOT / "Solution.lean", *sorted((ROOT / "Entangled").glob("*.lean"))]
-    blocks = ["import Solution\nimport Entangled\n"]
+    blocks = ["module\n\nimport Solution\nimport Entangled\n"]
     expected = []
     for path in files:
         ns = list(names(path))
