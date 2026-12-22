@@ -1,3 +1,5 @@
+module
+
 import Solution
 
 /- Read the elaborated statement and its local definitions without importing Challenge. -/
